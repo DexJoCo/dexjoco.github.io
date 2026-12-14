@@ -232,11 +232,11 @@ h1 {
 }
 
 /* MuJoCo benchmark */
-.benchmark-intro, .site-footer { background: #171716; color: white; }
+.benchmark-intro, .site-footer { background: var(--stage); }
 .benchmark-intro { padding-block: var(--space); }
 .split { grid-template-columns: 0.85fr 1.15fr; }
 .benchmark-intro img { width: min(78%, 370px); }
-.benchmark-intro p { color: #e6e5e1; margin: 28px 0 36px; font-size: clamp(23px, 2.05vw, 32px); line-height: 1.25; letter-spacing: -0.036em; }
+.benchmark-intro p { color: var(--ink); margin: 28px 0 36px; font-size: clamp(23px, 2.05vw, 32px); line-height: 1.25; letter-spacing: -0.036em; }
 .article-layout > section + section { border-top: 1px solid var(--line); }
 .split > *, .section-intro > * { min-width: 0; }
 .article-layout video, .hero-media video { aspect-ratio: 16 / 9; object-fit: contain; }
