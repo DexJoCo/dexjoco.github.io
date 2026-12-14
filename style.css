@@ -166,9 +166,9 @@ h1 {
 .period { display: inline-block; margin-left: .05em; width: .14em; height: .14em; border-radius: 50%; background: var(--orange); }
 .intro-copy .actions { margin-top: clamp(24px, 2.25vw, 42px); justify-content: center; }
 
-/* Task viewer */
-.dataset, .article-layout > section { padding-block: var(--space); }
-.section-intro, .split, .dataset-gallery {
+/* Shared sections and benchmark carousels */
+.article-layout > section { padding-block: var(--space); }
+.section-intro, .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 6%;
@@ -176,59 +176,126 @@ h1 {
 }
 .section-intro { margin-bottom: clamp(38px, 4vw, 68px); }
 .section-intro h2 { text-wrap: initial; }
-.dataset .section-intro { grid-template-columns: 1.25fr 1fr; }
 .article-layout h2[id] { scroll-margin-top: 50px; }
-.task-list { display: grid; align-self: stretch; }
-.task-list:empty { display: none; }
-.task-list button {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  font-size: clamp(21px, 2.15vw, 36px);
-  text-align: left;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  font-weight: 500;
-  color: var(--secondary);
-  border-bottom: 1px solid var(--line);
-  transition: color 180ms;
-}
-.task-list button:first-child { border-top: 1px solid var(--line); }
-.task-list button::before {
-  content: "";
-  width: 0;
-  height: .42em;
-  border-radius: 50%;
-  background: var(--orange);
-  transition: width 180ms, margin 180ms;
-}
-.task-list [aria-pressed="true"] { font-weight: 620; color: var(--ink); }
-.task-list [aria-pressed="true"]::before { width: .42em; margin-right: .42em; }
-.visuotactile-grid, .thumb-viewport {
+.thumb-viewport {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
-.visuotactile-grid::-webkit-scrollbar, .thumb-viewport::-webkit-scrollbar { display: none; }
-.visuotactile-grid, .thumb-rail { display: flex; gap: 20px; }
-.visuotactile-card, .thumb-card { scroll-snap-align: start; flex: 0 0 100%; min-width: 0; }
-.visuotactile-card video { aspect-ratio: 8 / 9; }
-.visuotactile-card-copy { margin-top: 16px; }
-.visuotactile-card-copy h3, .dataset-gallery-controls { display: none; }
-.visuotactile-card-copy p, .thumb-card p, .dataset-notes p { font-size: 17px; }
-.dataset-notes {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 54px;
-}
-.dataset-notes p { max-width: 58ch; }
+.thumb-viewport::-webkit-scrollbar { display: none; }
+.thumb-rail { display: flex; gap: 20px; }
+.thumb-card { flex-shrink: 0; scroll-snap-align: start; min-width: 0; }
+.thumb-card p, .dataset-notes p { font-size: 17px; }
 .thumb-arrow { background: #eaeae6; }
 @media (hover: hover) {
-  .task-list button:hover { color: var(--ink); }
   .thumb-arrow:enabled:hover, .intro-controls button:hover { background: var(--orange); }
+}
+
+/* DexJoCo2 task viewer */
+.dataset { padding-block: clamp(40px, 4.2vw, 76px); }
+.dataset-heading, .dataset-notes, .task-controls:not([hidden]), .task-index {
+  display: flex;
+  align-items: center;
+}
+.dataset-heading, .dataset-notes { justify-content: space-between; gap: 20px; }
+.dataset-heading { margin-bottom: clamp(30px, 3vw, 54px); }
+.dataset-heading h2 { font-size: clamp(36px, 3.6vw, 58px); }
+.dataset-heading p { font-size: clamp(16px, 1.3vw, 21px); color: var(--ink); white-space: nowrap; }
+.dataset-heading span {
+  display: inline-block;
+  width: .32em;
+  height: .32em;
+  vertical-align: middle;
+  margin: 0 .3em .1em;
+  background: var(--orange);
+  border-radius: 50%;
+}
+
+/* With scripts disabled, the same videos and captions remain scrollable. */
+.task-viewer:not(.is-ready) {
+  display: flex;
+  overflow-x: auto;
+  gap: 24px;
+  scroll-snap-type: x mandatory;
+}
+.task-viewer:not(.is-ready) article { flex: none; width: min(100%, 470px); scroll-snap-align: start; }
+.task-viewer.is-ready {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  grid-template-areas: "video controls" "video caption" "video picker";
+  grid-template-rows: auto 1fr auto;
+  column-gap: 6%;
+  align-items: center;
+}
+.task-viewer.is-ready article:not([hidden]) { display: contents; }
+.task-viewer video {
+  grid-area: video;
+  aspect-ratio: 8 / 9;
+  object-fit: contain;
+  background: var(--stage);
+}
+.task-controls { grid-area: controls; gap: 10px; }
+.task-index {
+  position: relative;
+  gap: 7px;
+  margin-right: auto;
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.task-index select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+  font: 16px "DM Sans", Arial, sans-serif;
+}
+.task-index:focus-within { outline: 3px solid #b94500; outline-offset: 4px; }
+.task-copy { grid-area: caption; padding: 22px 0; }
+.task-copy h3 {
+  max-width: 21ch;
+  font-size: clamp(30px, 3.1vw, 52px);
+  letter-spacing: -.05em;
+}
+.task-copy p { max-width: 48ch; margin-top: 16px; text-wrap: pretty; }
+.task-picker:not([hidden]) {
+  grid-area: picker;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1vw, 16px);
+}
+.task-picker button {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--stage);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.task-picker img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform .22s ease;
+}
+.task-picker [aria-pressed="true"] { outline: 3px solid var(--orange); outline-offset: 3px; }
+.task-picker button:focus-visible { outline-color: var(--ink); }
+@media (hover: hover) {
+  .task-picker button:hover img { transform: scale(1.07); }
+  .task-index:hover .arrow { color: #da5600; }
+}
+.dataset-notes { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 24px; }
+.dataset-notes p { max-width: 64ch; }
+
+@media (min-width: 801px) and (min-aspect-ratio: 5/3) {
+  .dataset { padding-top: 1.6vw; }
+  .dataset-heading { margin-bottom: 1.6vw; }
 }
 
 /* MuJoCo benchmark */

@@ -1,7 +1,9 @@
 @media (max-width: 1040px) {
   .split { grid-template-columns: 1fr 1fr; gap: 36px; }
   .benchmark-intro .actions { gap: 20px; }
-  .dataset .section-intro { grid-template-columns: 1fr 1fr; }
+  .task-viewer.is-ready { column-gap: 4%; }
+  .task-copy { padding-block: 16px; }
+  .task-copy h3 { font-size: 28px; }
   .section-intro h2 { font-size: clamp(32px, 4.1vw, 42px); }
   .thumb-card { flex-basis: calc((100% - 20px) / 2); }
   .robot-grid, .vision-strip { grid-template-columns: 1fr 1fr; row-gap: 32px; }
@@ -11,18 +13,39 @@
 
 @media (max-width: 800px) {
   :root { --space: 60px; --nav-height: 64px; }
-  .section-intro, .dataset .section-intro, .split, .dataset-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .dataset-gallery, .section-intro { margin-inline: auto; }
-  .dataset-gallery { max-width: 550px; gap: 18px; }
+  .section-intro, .split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .section-intro h2, h2 { font-size: clamp(30px, 7vw, 48px); }
   .section-intro { margin-bottom: 30px; }
   .intro-copy { padding-top: 22px; }
   h1 { font-size: clamp(23px, 7.35vw, 38px); }
   .intro-controls:not([hidden]) { top: 8px; bottom: auto; right: 4vw; gap: 5px; }
-  .task-list { display: none; }
-  .visuotactile-card-copy h3 { display: block; margin-bottom: 7px; }
-  .dataset-gallery-controls { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 17px; font-variant-numeric: tabular-nums; }
-  .dataset-notes { display: block; margin-top: 34px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .dataset { padding-block: 36px; max-width: 550px; }
+  .dataset-heading { display: block; margin-bottom: 22px; }
+  .dataset-heading h2 { font-size: clamp(28px, 7.6vw, 42px); }
+  .dataset-heading p { margin-top: 10px; font-size: clamp(15px, 4vw, 18px); white-space: normal; }
+  .task-viewer.is-ready {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "video" "picker" "controls" "caption";
+    grid-template-rows: auto;
+    row-gap: 12px;
+  }
+  .task-picker:not([hidden]) {
+    display: flex;
+    overflow-x: auto;
+    padding: 6px;
+    margin-inline: -6px;
+    gap: 12px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .task-picker::-webkit-scrollbar { display: none; }
+  .task-picker button { flex: 0 0 clamp(66px, 19vw, 96px); scroll-snap-align: center; }
+  .task-index { font-size: 17px; }
+  .task-copy { padding: 0; }
+  .task-copy h3 { max-width: none; font-size: clamp(24px, 6.7vw, 34px); }
+  .task-copy p { margin-top: 10px; }
+  .dataset-notes { display: block; margin-top: 28px; padding-top: 22px; }
   .dataset-notes a { margin-top: 6px; }
   .benchmark-intro img { width: min(62%, 285px); }
   .benchmark-intro p { margin: 20px 0 24px; }
@@ -75,7 +98,6 @@
   .actions, .benchmark-intro .actions { gap: 12px; }
   .action, .text-link { font-size: 15px; }
   .action { padding-inline: 14px; }
-  .dataset .section-intro h2 { font-size: 28px; }
   .intro-copy { padding-inline: 10px; }
 }
 

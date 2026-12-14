@@ -1,6 +1,6 @@
 # DexJoCo Homepage
 
-Static homepage for the DexJoCo2 visuotactile dataset and the DexJoCo benchmark and toolkit.
+Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and toolkit in MuJoCo.
 
 ## Structure
 
@@ -10,7 +10,8 @@ Static homepage for the DexJoCo2 visuotactile dataset and the DexJoCo benchmark 
 - `scripts/intro.js` - one-shot opening film, playback and audio controls, and final still
 - `scripts/videos.js` - nearby demo video preloading, visible playback, and reduced-motion handling
 - `scripts/navigation.js` - mobile menu state and closing after navigation
-- `scripts/carousels.js` - demo carousel scrolling and arrow availability
+- `scripts/tasks.js` - DexJoCo2 task selection, thumbnail navigation, keyboard and swipe input
+- `scripts/carousels.js` - MuJoCo demo carousel scrolling and arrow availability
 - `scripts/coming-soon.js` - temporary notice for links marked `data-coming-soon`
 - `scripts/citation.js` - BibTeX clipboard action and result feedback
 - `assets/` - images, videos, and the locally hosted DM Sans font with its SIL Open Font License
@@ -29,6 +30,7 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Intro | `data-intro` layers the video over a matching image and includes playback and sound controls |
 | Demo videos | Other native `video` elements follow visibility and reduced-motion preferences |
 | Navigation | `data-navigation` contains `data-nav-toggle` and `data-nav-menu` |
+| Task viewer | `data-task-viewer` contains one `data-task` article per video, a name selector, previous/next controls, and `data-task-picker` |
 | Carousels | `data-carousel` contains `data-carousel-viewport`, `data-carousel-prev`, `data-carousel-next`, and cards marked `data-carousel-item`; optional `data-carousel-status` shows the current position |
 | Coming soon | `data-coming-soon` links display the shared `data-coming-soon-toast` status element |
 | Citations | `data-citation` contains a `data-copy-bibtex` button and `data-bibtex` code element |
@@ -45,11 +47,21 @@ poster shows the first frame. At the end, the video fades away once the matching
 PNG has decoded. Both layers share the same centered crop. Reduced motion, data
 saver, or blocked autoplay leave the still visible with a manual play option.
 
+## DexJoCo2 tasks
+
+The task viewer uses the order, titles and descriptions in `index.html`. The 18
+videos live in `assets/video/dexjoco2/` and their matching WebP posters in
+`assets/image/video-posters/dexjoco2/`. The picker crops each poster to its top
+4:3 camera view. The main video retains the full 960 × 1080 frame and tactile maps.
+
+Select a preview or open the numbered menu to jump to a task. With a preview
+focused, arrow keys move within the grid and Home/End select the first/last task.
+At widths up to 800px the grid becomes a horizontal strip. Swiping across the
+scene or caption switches tasks. Without JavaScript the videos scroll horizontally.
+
 ## Mobile behavior
 
-The desktop task list uses the heading from each demonstration in the gallery.
-At widths up to 800px, the list gives way to a swipeable viewer with previous/
-next buttons and a position indicator. The benchmark demo rows also support touch,
+The original benchmark demo rows also support touch,
 buttons, and arrow keys when their viewport is focused. Carousel steps use the
 rendered card width and CSS gap, so spacing changes do not require script edits.
 
