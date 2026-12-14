@@ -1,7 +1,7 @@
 @media (max-width: 1040px) {
   .split { grid-template-columns: 1fr 1fr; gap: 36px; }
   .benchmark-intro .actions { gap: 20px; }
-  .task-viewer.is-ready { column-gap: 4%; }
+  .task-viewer.is-ready, .dataset-notes { column-gap: 4%; }
   .task-copy { padding-block: 16px; }
   .task-copy h3 { font-size: 28px; }
   .section-intro h2 { font-size: clamp(32px, 4.1vw, 42px); }
@@ -45,8 +45,7 @@
   .task-copy { padding: 0; }
   .task-copy h3 { max-width: none; font-size: clamp(24px, 6.7vw, 34px); }
   .task-copy p { margin-top: 10px; }
-  .dataset-notes { display: block; margin-top: 28px; padding-top: 22px; }
-  .dataset-notes a { margin-top: 6px; }
+  .dataset-notes { grid-template-columns: 1fr; row-gap: 12px; margin-top: 28px; padding-top: 22px; }
   .benchmark-intro img { width: min(62%, 285px); }
   .benchmark-intro p { margin: 20px 0 24px; }
   .split { gap: 34px; }

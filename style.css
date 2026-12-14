@@ -194,12 +194,11 @@ h1 {
 
 /* DexJoCo2 task viewer */
 .dataset { padding-block: clamp(40px, 4.2vw, 76px); }
-.dataset-heading, .dataset-notes, .task-controls:not([hidden]), .task-index {
+.dataset-heading, .task-controls:not([hidden]), .task-index {
   display: flex;
   align-items: center;
 }
-.dataset-heading, .dataset-notes { justify-content: space-between; gap: 20px; }
-.dataset-heading { margin-bottom: clamp(30px, 3vw, 54px); }
+.dataset-heading { justify-content: space-between; gap: 20px; margin-bottom: clamp(30px, 3vw, 54px); }
 .dataset-heading h2 { font-size: clamp(36px, 3.6vw, 58px); }
 .dataset-heading p { font-size: clamp(16px, 1.3vw, 21px); color: var(--ink); white-space: nowrap; }
 .dataset-heading span {
@@ -220,12 +219,14 @@ h1 {
   scroll-snap-type: x mandatory;
 }
 .task-viewer:not(.is-ready) article { flex: none; width: min(100%, 470px); scroll-snap-align: start; }
-.task-viewer.is-ready {
+.task-viewer.is-ready, .dataset-notes {
   display: grid;
   grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  column-gap: 6%;
+}
+.task-viewer.is-ready {
   grid-template-areas: "video controls" "video caption" "video picker";
   grid-template-rows: auto 1fr auto;
-  column-gap: 6%;
   align-items: center;
 }
 .task-viewer.is-ready article:not([hidden]) { display: contents; }
@@ -291,7 +292,10 @@ h1 {
   .task-index:hover .arrow { color: #da5600; }
 }
 .dataset-notes { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 24px; }
-.dataset-notes p { max-width: 64ch; }
+.dataset-notes p { margin: 0; text-wrap: pretty; }
+.dataset-notes strong, .dataset-notes a { color: var(--ink); font-weight: 590; }
+.dataset-notes a { white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--orange); }
+.dataset-notes .arrow { width: .85em; height: .85em; margin-left: 3px; }
 
 @media (min-width: 801px) and (min-aspect-ratio: 5/3) {
   .dataset { padding-top: 1.6vw; }
