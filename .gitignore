@@ -35,3 +35,6 @@ venv/
 
 # Raw assets
 assets_raw/
+
+# Reference
+reference/

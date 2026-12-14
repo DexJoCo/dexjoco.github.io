@@ -2,7 +2,7 @@
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const videos = document.querySelectorAll("video");
+  const videos = document.querySelectorAll("video:not([data-intro-video])");
   const manualPlayback = reduceMotion
     || window.matchMedia("(max-width: 720px), (pointer: coarse)").matches
     || navigator.connection?.saveData;

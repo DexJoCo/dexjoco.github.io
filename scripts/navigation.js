@@ -2,6 +2,12 @@
   "use strict";
 
   document.querySelectorAll("[data-navigation]").forEach((navigation) => {
+    const header = navigation.closest("header");
+    if (header) {
+      const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 16);
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      updateHeader();
+    }
     const navToggle = navigation.querySelector("[data-nav-toggle]");
     const siteNav = navigation.querySelector("[data-nav-menu]");
 
