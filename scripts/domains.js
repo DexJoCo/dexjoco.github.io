@@ -57,8 +57,12 @@
     if (!start) return;
     pendingSeek = null;
     video.removeAttribute("data-user-paused");
-    video.poster = link.dataset.poster;
-    video.src = link.href;
+    if (video.src === link.href && !video.error) {
+      video.currentTime = 0;
+    } else {
+      video.poster = link.dataset.poster;
+      video.src = link.href;
+    }
     updatePosition();
     video.play().catch(updatePlayButton);
   }

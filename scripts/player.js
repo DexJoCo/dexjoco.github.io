@@ -74,6 +74,10 @@
     });
     video.addEventListener("play", updatePlayback);
     video.addEventListener("pause", updatePlayback);
+    video.addEventListener("emptied", () => {
+      seek.disabled = true;
+      hide();
+    });
     video.addEventListener("loadedmetadata", progress);
     video.addEventListener("timeupdate", progress);
     video.addEventListener("error", fallback);

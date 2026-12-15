@@ -10,7 +10,8 @@
   const playback = intro.querySelector("[data-intro-playback]");
   const sound = intro.querySelector("[data-intro-sound]");
   let shouldPlay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    && !navigator.connection?.saveData;
+    && !navigator.connection?.saveData
+    && !["slow-2g", "2g"].includes(navigator.connection?.effectiveType);
   let inView = !("IntersectionObserver" in window);
 
   function setLabel(button, label) {
@@ -45,7 +46,7 @@
   video.addEventListener("ended", async () => {
     shouldPlay = false;
     updatePlayback();
-    // Keep the final video frame visible until the matching PNG is ready to paint.
+    // Keep the final video frame visible until the matching still is ready to paint.
     try {
       await still.decode();
       if (video.ended) intro.classList.add("is-still");
@@ -53,11 +54,14 @@
       // Leave the video on its final frame if the image cannot be decoded.
     }
   });
-  video.addEventListener("error", () => {
+  // With multiple sources the final failure can be reported on the source itself.
+  video.querySelector("source:last-child").addEventListener("error", useStill);
+  video.addEventListener("error", useStill);
+  function useStill() {
     shouldPlay = false;
     video.hidden = true;
     controls.hidden = true;
-  });
+  }
 
   playback.addEventListener("click", () => {
     shouldPlay = video.paused;

@@ -51,12 +51,19 @@
   });
   window.matchMedia("(max-width: 720px)").addEventListener("change", () => openMenu(false));
 
+  let startY = 0;
+  let distance = 1;
+
+  function measurePage() {
+    startY = start.getBoundingClientRect().top + scrollY - header.offsetHeight;
+    distance = Math.max(1, document.documentElement.scrollHeight - innerHeight - startY);
+    updateHeader();
+  }
+
   function updateHeader() {
-    header.classList.toggle("is-scrolled", window.scrollY > 16);
-    const top = start.getBoundingClientRect().top - header.offsetHeight;
-    const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
-    const progress = top < 0 ? Math.min(1, -top / (remaining - top)) : 0;
-    header.style.setProperty("--read", progress);
+    const y = window.scrollY;
+    header.classList.toggle("is-scrolled", y > 16);
+    header.style.setProperty("--read", Math.max(0, Math.min(1, (y - startY) / distance)));
   }
 
   function markChapter() {
@@ -77,9 +84,9 @@
     updateHeader();
     if (chapters.open) markChapter();
   }, { passive: true });
-  window.addEventListener("resize", updateHeader);
-  if ("ResizeObserver" in window) new ResizeObserver(updateHeader).observe(document.body);
-  updateHeader();
+  window.addEventListener("resize", measurePage);
+  if ("ResizeObserver" in window) new ResizeObserver(measurePage).observe(document.body);
+  measurePage();
 
   const stats = document.querySelector(".dataset-stats");
   if (stats && !reduced.matches && "IntersectionObserver" in window) {

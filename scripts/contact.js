@@ -65,9 +65,11 @@
 
   let automatic = !reduced.matches && !navigator.connection?.saveData;
   let animation;
+  let visibility;
   function stop() {
     automatic = false;
     cancelAnimationFrame(animation);
+    visibility?.disconnect();
   }
   section.addEventListener("pointerdown", stop);
   section.addEventListener("focusin", stop);
@@ -77,12 +79,16 @@
     if (target.name === "upper-plate") showPlate(target.value === "on");
   });
 
-  function whenVisible(element, options, callback) {
+  function whenVisible(element, options, callback, delay = 0) {
     if (!("IntersectionObserver" in window)) return callback();
+    let timer;
     const observer = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
       if (!entry.isIntersecting || entry.intersectionRatio < (options.threshold || 0)) return;
-      observer.disconnect();
-      callback();
+      timer = setTimeout(() => {
+        observer.disconnect();
+        callback();
+      }, delay);
     }, options);
     observer.observe(element);
   }
@@ -165,19 +171,26 @@
     slider.parentElement.hidden = false;
     if (automatic) whenVisible(panels, { threshold: 0.65 }, () => {
       if (!automatic || far.checked) return;
+      if ("IntersectionObserver" in window) {
+        visibility = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) stop();
+        });
+        visibility.observe(panels);
+      }
       const start = performance.now();
       function advance(now) {
         const t = Math.min(1, Math.max(0, (now - start) / 3800));
         slider.value = min + (max - min) * t * t * (3 - 2 * t);
         update();
         if (t < 1) animation = requestAnimationFrame(advance);
+        else visibility?.disconnect();
       }
       animation = requestAnimationFrame(advance);
     });
   }
 
   // Keep each experiment's static comparison if its own interactive assets can't load.
-  whenVisible(section, { rootMargin: "500px 0px" }, () => {
+  whenVisible(section, { rootMargin: "260px 0px" }, () => {
     Promise.all([load("plate-motion.webp"), load("depth-maps.webp")]).then(
       ([motion, maps]) => prepareSlider(motion, maps), () => {}
     );
@@ -185,5 +198,5 @@
       section.querySelector(".contact-steps").hidden = false;
       if (section.querySelector('[value="off"]').checked) showPlate(false);
     }, () => {});
-  });
+  }, 160);
 })();

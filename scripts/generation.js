@@ -81,8 +81,12 @@
     if (!load) return;
 
     selectedChapter = null;
-    video.poster = link.dataset.poster;
-    video.src = link.href;
+    if (video.src === link.href && !video.error) {
+      video.currentTime = 0;
+    } else {
+      video.poster = link.dataset.poster;
+      video.src = link.href;
+    }
     updateProgress();
     start();
   }

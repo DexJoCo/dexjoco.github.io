@@ -9,7 +9,7 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `styles/mobile.css` - phone layout, typography, touch controls, and reduced-motion scrolling
 - `scripts/intro.js` - one-shot opening film, playback and audio controls, and final still
 - `scripts/player.js` - shared play, seek and fullscreen controls for both generations of demo videos
-- `scripts/videos.js` - nearby demo video preloading, visible playback, and reduced-motion handling
+- `scripts/videos.js` - visibility-based playback, single-player coordination and data saving
 - `scripts/navigation.js` - chapter navigation, scroll progress and the summary entrance animation
 - `scripts/tasks.js` - DexJoCo2 task selection, thumbnail navigation, keyboard and swipe input
 - `scripts/trajectory.js` - linked pipette camera, tactile depth, plunger and liquid readings
@@ -52,17 +52,27 @@ separate script and declare it with `defer` in `index.html`.
 
 ## Opening film
 
-The seven-second DexJoCo2 intro plays muted once on desktop and mobile. Its WebP
-poster shows the first frame. At the end, the video fades away once the matching
-PNG has decoded. Both layers share the same centered crop. Reduced motion, data
-saver, or blocked autoplay leave the still visible with a manual play option.
+The seven-second DexJoCo2 intro plays muted once on desktop and mobile.
+The browser selects a single MP4 at startup. Viewports up to 1024, 1920 and
+2880 CSS pixels use the 1280, 1920 and 2560 pixel encodes respectively.
+Larger viewports use the 3492 pixel original. The poster shows the first frame.
+At the end, the video fades away after the matching WebP still has decoded,
+with the original PNG as a fallback. Both layers share the same centered crop.
+Reduced motion, data saver, reported 2G speeds or blocked autoplay leave the
+still visible with a manual play option.
+
+When replacing the opening, update all three H.264 encodes with fast-start MP4
+metadata and the original audio, the poster, the still in both formats and the
+share preview.
 
 ## DexJoCo2 tasks
 
 The task viewer uses the order, titles and descriptions in `index.html`. The 18
 videos live in `assets/video/dexjoco2/` and their matching WebP posters in
-`assets/image/video-posters/dexjoco2/`. The picker crops each poster to its top
-4:3 camera view. The main video retains the full 960 × 1080 frame and tactile maps.
+`assets/image/video-posters/dexjoco2/`. The picker loads 224 × 252 previews from
+the adjacent `thumbs/` folder as the viewer approaches. Each preview has the
+same filename as its poster and is cropped to its top 4:3 camera view by CSS.
+When replacing a recording, refresh both images. The main video retains the full 960 × 1080 frame and tactile maps.
 
 Select a preview or open the numbered menu to jump to a task. With a preview
 focused, arrow keys move within the grid and Home/End select the first/last task.
@@ -156,8 +166,9 @@ The original benchmark demo rows also support touch,
 buttons, and arrow keys when their viewport is focused. Carousel steps use the
 rendered card width and CSS gap, so spacing changes do not require script edits.
 
-On small screens, devices with a coarse primary pointer, reduced-motion settings,
-or data saver enabled, demo videos keep their posters until played. The shared player keeps
+On small screens and devices with a coarse pointer, reduced motion, data saver
+or a reported connection of 3G or slower, demos wait for manual playback.
+The shared player keeps
 controls above the task tactile maps and at the lower left on MuJoCo videos.
 Use the left and right arrows on a focused demo seek bar to move by one second.
 The MuJoCo overview includes a sound toggle.
@@ -165,8 +176,11 @@ Native controls remain available without JavaScript.
 Demonstrations pause when another starts, when they leave the viewport or when
 the page is hidden. In manual mode they stay paused on return. The original
 MuJoCo demo grids and the interactive trajectory always start paused. Other
-desktop players warm up near the viewport and play once 55% visible. The
-playback mode is selected when the page loads.
+desktop players wait until at least 55% visible and scrolling has settled for
+160 ms. Direct playback bypasses the wait. Non-intro videos request native
+lazy loading and use `preload="none"`. The task viewer releases buffers beyond
+the three most recently played recordings and restores their positions when
+played again. Playback mode is selected when the page loads.
 
 Keep the main article grid constrained with `minmax(0, 1fr)` and its children with
 `min-width: 0`; long code blocks must scroll within their own container instead of

@@ -18,6 +18,25 @@
   let matches = [];
   let current = 0;
 
+  // Keep quick back/forward switches warm without retaining all 18 recordings.
+  const recent = new Set();
+  viewer.addEventListener("play", event => {
+    const video = event.target;
+    if (!(video instanceof HTMLVideoElement) || video.paused) return;
+    recent.delete(video);
+    recent.add(video);
+    if (recent.size <= 3) return;
+
+    const oldest = recent.values().next().value;
+    recent.delete(oldest);
+    const position = oldest.currentTime;
+    // With preload="none", load() discards the buffered media until the next play.
+    oldest.load();
+    if (position > 0) {
+      oldest.addEventListener("loadedmetadata", () => { oldest.currentTime = position; }, { once: true });
+    }
+  }, true);
+
   const instructions = tasks.map(task => task.querySelector(".task-copy p").textContent);
   const previews = tasks.map((task, index) => {
     const title = task.querySelector("h3").textContent;
@@ -27,13 +46,25 @@
     button.title = title;
     const image = new Image();
     image.alt = "";
-    image.src = task.querySelector("video").poster;
+    image.decoding = "async";
+    image.loading = "lazy";
+    image.fetchPriority = "low";
     button.append(image);
     button.addEventListener("click", () => show(matches.indexOf(index)));
     picker.append(button);
     task.hidden = index !== current;
     return button;
   });
+
+  // The filmstrip only needs small previews, even on high-density screens.
+  function loadPreviews() {
+    previews.forEach((button, index) => {
+      const poster = tasks[index].querySelector("video").poster;
+      const image = button.querySelector("img");
+      image.addEventListener("error", () => { image.src = poster; }, { once: true });
+      image.src = new URL("thumbs/" + poster.split("/").pop(), poster).href;
+    });
+  }
 
   function centerPreview() {
     if (picker.scrollWidth <= picker.clientWidth) return;
@@ -141,5 +172,15 @@
   picker.hidden = false;
   viewer.classList.add("is-ready");
   filter("");
+  if ("IntersectionObserver" in window) {
+    const nearby = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      nearby.disconnect();
+      loadPreviews();
+    }, { rootMargin: "160px 0px" });
+    nearby.observe(viewer);
+  } else {
+    loadPreviews();
+  }
   window.addEventListener("resize", centerPreview);
 })();

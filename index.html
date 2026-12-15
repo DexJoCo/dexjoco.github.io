@@ -27,15 +27,15 @@
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
   <link rel="stylesheet" href="style.css?v=9">
   <link rel="stylesheet" href="styles/mobile.css?v=7">
-  <script defer src="scripts/intro.js"></script>
-  <script defer src="scripts/tasks.js?v=3"></script>
+  <script defer src="scripts/intro.js?v=2"></script>
+  <script defer src="scripts/tasks.js?v=4"></script>
   <script defer src="scripts/trajectory.js?v=3"></script>
-  <script defer src="scripts/contact.js?v=2"></script>
-  <script defer src="scripts/generation.js"></script>
-  <script defer src="scripts/domains.js"></script>
-  <script defer src="scripts/player.js"></script>
-  <script defer src="scripts/videos.js?v=4"></script>
-  <script defer src="scripts/navigation.js?v=2"></script>
+  <script defer src="scripts/contact.js?v=3"></script>
+  <script defer src="scripts/generation.js?v=2"></script>
+  <script defer src="scripts/domains.js?v=2"></script>
+  <script defer src="scripts/player.js?v=2"></script>
+  <script defer src="scripts/videos.js?v=5"></script>
+  <script defer src="scripts/navigation.js?v=3"></script>
   <script defer src="scripts/coming-soon.js"></script>
   <script defer src="scripts/carousels.js"></script>
   <script defer src="scripts/citation.js?v=3"></script>
@@ -118,11 +118,18 @@
     <section class="opening" id="dexjoco2" aria-labelledby="dataset-title">
       <div class="series-intro" data-intro>
         <div class="intro-film">
-          <img src="assets/image/dexjoco2/DexJoCo2_wide_elevated.png" width="3492" height="1200"
-               alt="Robotic hands performing manipulation tasks around the DexJoCo2 logo." fetchpriority="low">
+          <picture>
+            <source type="image/webp" srcset="assets/image/dexjoco2/DexJoCo2_wide_elevated.webp">
+            <img src="assets/image/dexjoco2/DexJoCo2_wide_elevated.png" width="3492" height="1200"
+                 alt="Robotic hands performing manipulation tasks around the DexJoCo2 logo." decoding="async" fetchpriority="low">
+          </picture>
           <video data-intro-video muted playsinline preload="none" width="3492" height="1200" aria-hidden="true"
-                 poster="assets/image/video-posters/dexjoco2/DexJoCo2_intro_sound.webp"
-                 src="assets/video/dexjoco2/DexJoCo2_intro_sound.mp4"></video>
+                 poster="assets/image/video-posters/dexjoco2/DexJoCo2_intro_sound.webp">
+            <source media="(max-width: 1024px)" src="assets/video/dexjoco2/intro-1280.mp4" type="video/mp4">
+            <source media="(max-width: 1920px)" src="assets/video/dexjoco2/intro-1920.mp4" type="video/mp4">
+            <source media="(max-width: 2880px)" src="assets/video/dexjoco2/intro-2560.mp4" type="video/mp4">
+            <source src="assets/video/dexjoco2/DexJoCo2_intro_sound.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="intro-controls" data-intro-controls hidden>
           <button type="button" data-intro-playback="play" aria-label="Play intro" title="Play intro">
@@ -194,7 +201,7 @@
                  data-contact="The thumb feels two plunger stops. The first sets the draw volume, and the second clears liquid from the tip."
                  data-force="The thumb holds the plunger at the first stop before drawing liquid, then presses past it to dispense the full dose."
                  data-fingers="The thumb moves the plunger while the other fingers keep the tip steady in the liquid.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-pipette_transfer"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-pipette_transfer"
                  poster="assets/image/video-posters/dexjoco2/pipette_transfer_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/pipette_transfer_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -206,7 +213,7 @@
         <article data-task
                  data-alignment="Align the hex socket with the flats of the screw head and keep it engaged as the screw advances."
                  data-fingers="One finger operates the trigger while the others keep the drill aligned with the screw.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-power_screwdriving"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-power_screwdriving"
                  poster="assets/image/video-posters/dexjoco2/power_screwdriving_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/power_screwdriving_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -219,7 +226,7 @@
                  data-alignment="The thin edge of the card must enter the slot and stay parallel to it throughout the swipe."
                  data-force="Apply enough force to overcome sliding resistance while keeping the card seated in the slot throughout the swipe."
                  data-contact="Contact with the sides of the slot constrains the card as it slides through the reader.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-card_swiping"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-card_swiping"
                  poster="assets/image/video-posters/dexjoco2/card_swiping_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/card_swiping_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -231,7 +238,7 @@
         <article data-task
                  data-alignment="The plug must match the port in both position and orientation before it can slide in."
                  data-contact="Resistance at the rim of the port distinguishes a blocked plug from one that can slide in.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-insert_usb"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-insert_usb"
                  poster="assets/image/video-posters/dexjoco2/insert_usb_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/insert_usb_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -243,7 +250,7 @@
         <article data-task
                  data-force="The cap must stay pressed down as it turns. Releasing pressure disengages the mechanism."
                  data-bimanual="One hand resists the torque on the bottle while the other presses and twists the cap.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-childproof_bottle"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-childproof_bottle"
                  poster="assets/image/video-posters/dexjoco2/childproof_bottle_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/childproof_bottle_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -255,7 +262,7 @@
         <article data-task
                  data-perception="The cabinet blocks the ego camera’s view. The hands must distinguish the corn from the apple by touch."
                  data-bimanual="The hands coordinate opening the cabinet and retrieving the corn while keeping the apple out of sight.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-cabinet_retrieval"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-cabinet_retrieval"
                  poster="assets/image/video-posters/dexjoco2/cabinet_retrieval_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/cabinet_retrieval_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -266,7 +273,7 @@
         </article>
         <article data-task
                  data-perception="Compare the weights of the two boxes to identify the empty one, then discard it in the bin.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-weigh_boxes"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-weigh_boxes"
                  poster="assets/image/video-posters/dexjoco2/weigh_boxes_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/weigh_boxes_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -279,7 +286,7 @@
                  data-force="The tongs must stay closed around the bun as it is lifted, then open to release it inside the microwave."
                  data-fingers="The fingers close the tongs around the bun and relax their grip to release it."
                  data-bimanual="The hands divide the work of handling the microwave door and moving the bun with the tongs.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-microwave_cook"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-microwave_cook"
                  poster="assets/image/video-posters/dexjoco2/microwave_cook_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/microwave_cook_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -291,7 +298,7 @@
         <article data-task
                  data-alignment="Both parts are free to move. The peg and socket must share an axis throughout insertion."
                  data-bimanual="Each hand holds one part. Their relative motion determines whether the peg seats in the socket.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-assembly"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-assembly"
                  poster="assets/image/video-posters/dexjoco2/assembly_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/assembly_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -302,7 +309,7 @@
         </article>
         <article data-task
                  data-fingers="The fingers squeeze the trigger while the grasp keeps the nozzle aimed at the plant.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-water_plant"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-water_plant"
                  poster="assets/image/video-posters/dexjoco2/water_plant_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/water_plant_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -314,7 +321,7 @@
         <article data-task
                  data-fingers="An extended fingertip taps three keys in sequence without activating neighboring keys."
                  data-bimanual="One hand holds the screen steady while the other enters the passcode.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-unlock_phone"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-unlock_phone"
                  poster="assets/image/video-posters/dexjoco2/unlock_phone_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/unlock_phone_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -325,7 +332,7 @@
         </article>
         <article data-task
                  data-bimanual="The two hands share a workspace as they move disks between pegs and build the stack on the right.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-hanoi"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-hanoi"
                  poster="assets/image/video-posters/dexjoco2/hanoi_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/hanoi_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -337,7 +344,7 @@
         <article data-task
                  data-fingers="A finger presses the shutter without disturbing the camera’s framing."
                  data-bimanual="Both hands must keep the entire statue in frame while the shutter is pressed.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-photograph"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-photograph"
                  poster="assets/image/video-posters/dexjoco2/photograph_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/photograph_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -349,7 +356,7 @@
         <article data-task
                  data-fingers="The hand switches from pressing individual keys to grasping and turning the handle."
                  data-contact="The handle resists rotation until the correct code has been confirmed.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-safe_unlocking"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-safe_unlocking"
                  poster="assets/image/video-posters/dexjoco2/safe_unlocking_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/safe_unlocking_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -360,7 +367,7 @@
         </article>
         <article data-task
                  data-fingers="The fingers fold each hinged arm inward while keeping the frames in place.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-fold_glasses"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-fold_glasses"
                  poster="assets/image/video-posters/dexjoco2/fold_glasses_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/fold_glasses_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -372,7 +379,7 @@
         <article data-task
                  data-fingers="One finger clicks the left button while the rest of the hand stabilizes the mouse."
                  data-contact="A short button stroke separates resting a finger on the mouse from registering a click.">
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-click_mouse"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-click_mouse"
                  poster="assets/image/video-posters/dexjoco2/click_mouse_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/click_mouse_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -382,7 +389,7 @@
           </div>
         </article>
         <article data-task>
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-pick_bucket"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-pick_bucket"
                  poster="assets/image/video-posters/dexjoco2/pick_bucket_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/pick_bucket_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -392,7 +399,7 @@
           </div>
         </article>
         <article data-task>
-          <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-hammer_nail"
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-hammer_nail"
                  poster="assets/image/video-posters/dexjoco2/hammer_nail_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/hammer_nail_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
@@ -417,7 +424,7 @@
           <p>Releasing the pipette plunger from the first stop draws in 200 µL. Pressing past that stop expels the remaining liquid.</p>
         </header>
         <figure class="trajectory-views">
-          <video muted playsinline controls preload="none" width="1320" height="360"
+          <video loading="lazy" muted playsinline controls preload="none" width="1320" height="360"
                  poster="assets/image/video-posters/dexjoco2/pipette-trajectory.webp"
                  src="assets/video/dexjoco2/pipette-trajectory.mp4"
                  aria-label="Pipette transfer with synchronized ego and right wrist cameras and the right thumb deformation map"></video>
@@ -476,7 +483,7 @@
           <select aria-label="Choose a task generation film"></select>
         </label>
         <figure class="generation-player">
-          <video data-generation-video muted controls playsinline preload="none" width="1280" height="720"
+          <video loading="lazy" data-generation-video muted controls playsinline preload="none" width="1280" height="720"
                  poster="assets/image/video-posters/dexjoco2/task-generation/microwave.webp"
                  src="assets/video/dexjoco2/task-generation/microwave.mp4"
                  aria-label="Heat Food in the Microwave. The tongs lift the bun and place it inside the microwave before the door closes." aria-describedby="generation-caption"></video>
@@ -504,43 +511,43 @@
           <a href="assets/video/dexjoco2/task-generation/microwave.mp4"
              data-poster="assets/image/video-posters/dexjoco2/task-generation/microwave.webp"
              data-description="The tongs lift the bun and place it inside the microwave before the door closes." aria-current="true">
-            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/microwave-thumb.webp" alt="">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/microwave-thumb.webp" alt="">
             <span>Heat Food in the Microwave</span>
           </a>
           <a href="assets/video/dexjoco2/task-generation/pipette.mp4"
              data-poster="assets/image/video-posters/dexjoco2/task-generation/pipette.webp"
              data-description="The pipette transfers liquid between beakers, and the mixture turns dark blue.">
-            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/pipette-thumb.webp" alt="">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/pipette-thumb.webp" alt="">
             <span>Transfer Liquid with a Pipette</span>
           </a>
           <a href="assets/video/dexjoco2/task-generation/card-reader.mp4"
              data-poster="assets/image/video-posters/dexjoco2/task-generation/card-reader.webp"
              data-description="The card slides through the reader and the display confirms the swipe.">
-            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/card-reader-thumb.webp" alt="">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/card-reader-thumb.webp" alt="">
             <span>Swipe the Bank Card</span>
           </a>
           <a href="assets/video/dexjoco2/task-generation/usb-drive.mp4"
              data-poster="assets/image/video-posters/dexjoco2/task-generation/usb-drive.webp"
              data-description="The laptop displays a notification when the drive is fully inserted.">
-            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/usb-drive-thumb.webp" alt="">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/usb-drive-thumb.webp" alt="">
             <span>Insert the USB Drive</span>
           </a>
           <a href="assets/video/dexjoco2/task-generation/power-drill.mp4"
              data-poster="assets/image/video-posters/dexjoco2/task-generation/power-drill.webp"
              data-description="The drill aligns with the screw and drives it into the workpiece.">
-            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/power-drill-thumb.webp" alt="">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/power-drill-thumb.webp" alt="">
             <span>Drive a Screw with a Power Drill</span>
           </a>
           <a href="assets/video/dexjoco2/task-generation/phone.mp4"
              data-poster="assets/image/video-posters/dexjoco2/task-generation/phone.webp"
              data-description="The phone wakes, registers three taps and displays the home screen.">
-            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/phone-thumb.webp" alt="">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/phone-thumb.webp" alt="">
             <span>Unlock the Phone</span>
           </a>
           <a href="assets/video/dexjoco2/task-generation/mouse.mp4"
              data-poster="assets/image/video-posters/dexjoco2/task-generation/mouse.webp"
              data-description="The mouse moves onto the pad and a left click wakes the monitor.">
-            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/mouse-thumb.webp" alt="">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/mouse-thumb.webp" alt="">
             <span>Move and Click the Mouse</span>
           </a>
         </nav>
@@ -691,7 +698,7 @@
           </section>
         </div>
         <figure class="domain-media">
-          <video data-domain-video muted controls playsinline preload="none" width="1600" height="900"
+          <video loading="lazy" data-domain-video muted controls playsinline preload="none" width="1600" height="900"
                  poster="assets/image/video-posters/dexjoco2/domain-randomization/01-initial-pose.webp"
                  src="assets/video/dexjoco2/domain-randomization/01-initial-pose.mp4"
                  aria-label="Initial pose" aria-describedby="domain-caption"></video>
@@ -733,7 +740,7 @@
                 <path class="sound-symbol" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
               </svg>
             </button>
-            <video controls muted loop playsinline preload="none" aria-label="DexJoCo benchmark and toolkit overview in MuJoCo." poster="assets/image/video-posters/DexJoCo-Video-refined_v1.4_HEVC_MP4_compressed.webp">
+            <video loading="lazy" controls muted loop playsinline preload="none" aria-label="DexJoCo benchmark and toolkit overview in MuJoCo." poster="assets/image/video-posters/DexJoCo-Video-refined_v1.4_HEVC_MP4_compressed.webp">
               <source src="assets/video/DexJoCo-Video-refined_v1.4_HEVC_MP4_compressed.mp4" type="video/mp4">
             </video>
           </figure>
@@ -756,42 +763,42 @@
                 <div class="thumb-viewport" data-carousel-viewport tabindex="0" role="region" aria-label="Manipulation demonstrations">
                   <div class="thumb-rail">
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Robot watering a plant." poster="assets/image/video-posters/tasks/water-plant_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot watering a plant." poster="assets/image/video-posters/tasks/water-plant_compressed.webp">
                         <source src="assets/video/tasks/water-plant_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Watering a plant</h3>
                       <p>Grasp the watering can and apply water to the plant.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Robot hammering a nail into a board." poster="assets/image/video-posters/tasks/hammer-nail_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot hammering a nail into a board." poster="assets/image/video-posters/tasks/hammer-nail_compressed.webp">
                         <source src="assets/video/tasks/hammer-nail_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Hammering a nail</h3>
                       <p>Use the hammer to drive the nail into the wooden board.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Robot moving a mouse and clicking." poster="assets/image/video-posters/tasks/click-mouse_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot moving a mouse and clicking." poster="assets/image/video-posters/tasks/click-mouse_compressed.webp">
                         <source src="assets/video/tasks/click-mouse_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Clicking a mouse</h3>
                       <p>Move the mouse to the purple mouse pad and click the left mouse button.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Robot picking up an item and lifting a basket." poster="assets/image/video-posters/tasks/pick-bucket_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot picking up an item and lifting a basket." poster="assets/image/video-posters/tasks/pick-bucket_compressed.webp">
                         <source src="assets/video/tasks/pick-bucket_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Lifting a bucket</h3>
                       <p>Place the boxed food into the bucket and then lift the bucket.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Robot using tongs to pinch an object." poster="assets/image/video-posters/tasks/pinch-tongs_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot using tongs to pinch an object." poster="assets/image/video-posters/tasks/pinch-tongs_compressed.webp">
                         <source src="assets/video/tasks/pinch-tongs_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Using tongs</h3>
                       <p>Grasp the tongs and perform three consecutive open-close motions.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Robot folding glasses and placing them into a case." poster="assets/image/video-posters/tasks/fold-glass_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot folding glasses and placing them into a case." poster="assets/image/video-posters/tasks/fold-glass_compressed.webp">
                         <source src="assets/video/tasks/fold-glass_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Folding glasses</h3>
@@ -812,35 +819,35 @@
                 <div class="thumb-viewport" data-carousel-viewport tabindex="0" role="region" aria-label="Manipulation demonstrations">
                   <div class="thumb-rail">
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot operating a microwave." poster="assets/image/video-posters/tasks/bimanual-microwave_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot operating a microwave." poster="assets/image/video-posters/tasks/bimanual-microwave_compressed.webp">
                         <source src="assets/video/tasks/bimanual-microwave_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Microwave</h3>
                       <p>Open the microwave door, place the food inside, close the door, and press the start button.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot unlocking an iPad." poster="assets/image/video-posters/tasks/bimanual-unlock-ipad_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot unlocking an iPad." poster="assets/image/video-posters/tasks/bimanual-unlock-ipad_compressed.webp">
                         <source src="assets/video/tasks/bimanual-unlock-ipad_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Unlocking an iPad</h3>
                       <p>Grasp the iPad and enter the password 123 to unlock the device.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot solving a Hanoi tower task." poster="assets/image/video-posters/tasks/bimanual-hanoi_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot solving a Hanoi tower task." poster="assets/image/video-posters/tasks/bimanual-hanoi_compressed.webp">
                         <source src="assets/video/tasks/bimanual-hanoi_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Tower of Hanoi</h3>
                       <p>Execute the final two moves of the three-level Tower of Hanoi.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot assembling an object." poster="assets/image/video-posters/tasks/bimanual-assembly_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot assembling an object." poster="assets/image/video-posters/tasks/bimanual-assembly_compressed.webp">
                         <source src="assets/video/tasks/bimanual-assembly_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Assembly</h3>
                       <p>Grasp the tray with the left hand and the peg with the right hand, then insert the peg into the hole.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot positioning a photograph." poster="assets/image/video-posters/tasks/bimanual-photograph_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot positioning a photograph." poster="assets/image/video-posters/tasks/bimanual-photograph_compressed.webp">
                         <source src="assets/video/tasks/bimanual-photograph_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Taking a photo</h3>
@@ -886,31 +893,31 @@
               <p>1,100 human demonstrations include wrist and external camera views, object states, hand joint angles and end-effector poses. The data converts to LeRobot v3.0 and Diffusion Policy Zarr.</p>
               <p>Replaying each trajectory with different object positions, viewpoints and lighting tests how well a policy adapts.</p>
             </div>
-            <video controls muted loop playsinline preload="none" aria-label="Domain randomization overview for garment folding." poster="assets/image/video-posters/random/random.webp">
+            <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Domain randomization overview for garment folding." poster="assets/image/video-posters/random/random.webp">
               <source src="assets/video/random/random_compressed.mp4" type="video/mp4">
             </video>
           </div>
           <section class="vision-strip">
             <article class="vision-card">
-              <video controls muted loop playsinline preload="none" aria-label="Camera angle randomization demo." poster="assets/image/video-posters/random/camera-pose.webp">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Camera angle randomization demo." poster="assets/image/video-posters/random/camera-pose.webp">
                 <source src="assets/video/random/camera-pose_compressed.mp4" type="video/mp4">
               </video>
               <h3>Camera angle</h3>
             </article>
             <article class="vision-card">
-              <video controls muted loop playsinline preload="none" aria-label="Lighting randomization demo." poster="assets/image/video-posters/random/light.webp">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Lighting randomization demo." poster="assets/image/video-posters/random/light.webp">
                 <source src="assets/video/random/light_compressed.mp4" type="video/mp4">
               </video>
               <h3>Lighting</h3>
             </article>
             <article class="vision-card">
-              <video controls muted loop playsinline preload="none" aria-label="Table height randomization demo." poster="assets/image/video-posters/random/table-height.webp">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Table height randomization demo." poster="assets/image/video-posters/random/table-height.webp">
                 <source src="assets/video/random/table-height_compressed.mp4" type="video/mp4">
               </video>
               <h3>Table height</h3>
             </article>
             <article class="vision-card">
-              <video controls muted loop playsinline preload="none" aria-label="Table texture variation demo." poster="assets/image/video-posters/random/table-texture.webp">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Table texture variation demo." poster="assets/image/video-posters/random/table-texture.webp">
                 <source src="assets/video/random/table-texture_compressed.mp4" type="video/mp4">
               </video>
               <h3>Surface texture</h3>
