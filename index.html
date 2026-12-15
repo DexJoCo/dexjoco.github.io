@@ -1,608 +1,1050 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#38455d">
+  <meta name="theme-color" content="#e8e6e0">
   <meta name="format-detection" content="telephone=no">
-  <title>DexJoCo — Benchmark & Toolkit for Dexterous Manipulation on MuJoCo</title>
-  <meta name="description" content="Explore the DexJoCo series: visuotactile demonstrations in Isaac Sim with DexJoCo2, and a benchmark and toolkit for dexterous manipulation in MuJoCo with DexJoCo.">
+  <title>DexJoCo — Benchmarks and Toolkits for Dexterous Manipulation</title>
+  <meta name="description" content="DexJoCo supports task-oriented dexterous manipulation in MuJoCo, and DexJoCo2 supports visuotactile dexterous manipulation in Isaac Sim.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="DexJoCo Series">
+  <meta property="og:site_name" content="DexJoCo">
   <meta property="og:url" content="https://dexjoco.github.io/">
-  <meta property="og:title" content="DexJoCo — Benchmark & Toolkit for Dexterous Manipulation on MuJoCo">
-  <meta property="og:description" content="Explore the DexJoCo series: visuotactile demonstrations in Isaac Sim with DexJoCo2, and a benchmark and toolkit for dexterous manipulation in MuJoCo with DexJoCo.">
-  <meta property="og:image" content="https://dexjoco.github.io/assets/image/icon/DexJoCo_logo_blue_v1.0.png">
+  <meta property="og:title" content="DexJoCo — Benchmarks and Toolkits for Dexterous Manipulation">
+  <meta property="og:description" content="DexJoCo supports task-oriented dexterous manipulation in MuJoCo, and DexJoCo2 supports visuotactile dexterous manipulation in Isaac Sim.">
+  <meta property="og:image" content="https://dexjoco.github.io/assets/image/dexjoco2/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="DexJoCo2 surrounded by robotic hands performing manipulation tasks">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DexJoCo — Benchmark & Toolkit for Dexterous Manipulation on MuJoCo">
-  <meta name="twitter:description" content="Explore the DexJoCo series: visuotactile demonstrations in Isaac Sim with DexJoCo2, and a benchmark and toolkit for dexterous manipulation in MuJoCo with DexJoCo.">
-  <meta name="twitter:image" content="https://dexjoco.github.io/assets/image/icon/DexJoCo_logo_blue_v1.0.png">
-  <link rel="icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png" type="image/png" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="assets/image/icon/DexJoCo_logo_D_white_v1.0_tpbg.png" type="image/png" media="(prefers-color-scheme: dark)">
+  <meta name="twitter:title" content="DexJoCo — Benchmarks and Toolkits for Dexterous Manipulation">
+  <meta name="twitter:description" content="DexJoCo supports task-oriented dexterous manipulation in MuJoCo, and DexJoCo2 supports visuotactile dexterous manipulation in Isaac Sim.">
+  <meta name="twitter:image" content="https://dexjoco.github.io/assets/image/dexjoco2/share.jpg">
+  <meta name="twitter:image:alt" content="DexJoCo2 surrounded by robotic hands performing manipulation tasks">
+  <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="styles/mobile.css">
-  <script defer src="scripts/videos.js"></script>
-  <script defer src="scripts/navigation.js"></script>
-  <script defer src="scripts/coming-soon.js"></script>
-  <script defer src="scripts/carousels.js"></script>
-  <script defer src="scripts/citation.js"></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="styles/mobile.css?v=7">
+  <script defer src="scripts/intro.js?v=2"></script>
+  <script defer src="scripts/tasks.js?v=4"></script>
+  <script defer src="scripts/trajectory.js?v=3"></script>
+  <script defer src="scripts/contact.js?v=3"></script>
+  <script defer src="scripts/generation.js?v=2"></script>
+  <script defer src="scripts/domains.js?v=2"></script>
+  <script defer src="scripts/player.js?v=2"></script>
+  <script defer src="scripts/videos.js?v=5"></script>
+  <script defer src="scripts/navigation.js?v=3"></script>
+  <script defer src="scripts/carousels.js?v=2"></script>
+  <script defer src="scripts/citation.js?v=3"></script>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="copied" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  </svg>
   <a class="skip-link" href="#top">Skip to content</a>
-  <div class="page-shell">
-    <header class="site-header">
-      <nav data-navigation class="top-nav" aria-label="Primary">
-        <a class="brand" href="#top" aria-label="DexJoCo Series home">
-          <img class="brand-logo" src="assets/image/icon/DexJoCo_logo_blue_v1.0.png" alt="DexJoCo">
-          <span class="brand-series">Series</span>
-        </a>
-        <button data-nav-toggle class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
+  <header class="site-header">
+    <nav data-navigation class="top-nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="DexJoCo home">
+        <img src="assets/image/icon/dexjoco_logo_light.svg" width="144" height="30" alt="DexJoCo">
+      </a>
+      <button data-nav-toggle class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <ul data-nav-menu class="site-nav" id="primary-nav">
+        <li>
+          <details class="chapters">
+            <summary>DexJoCo2<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="#dexjoco2">Overview</a></li>
+              <li><a href="#tasks-title">Demonstrations</a></li>
+              <li><a href="#trajectory">Multimodal trajectory</a></li>
+              <li><a href="#task-generation">Task generation</a></li>
+              <li><a href="#fingertip-contact">Fingertip simulation</a></li>
+              <li><a href="#domain-randomization">Domain randomization</a></li>
+              <li><a href="#citation">Citation</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="#dexjoco">DexJoCo</a></li>
+        <li class="nav-profiles">
+          <a href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener" aria-label="DexJoCo on GitHub" title="GitHub">
+            <!-- GitHub Primer Octicons, mark-github-24 -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+            </svg>
+          </a>
+          <a href="https://huggingface.co/DexJoCo" target="_blank" rel="noopener" aria-label="DexJoCo on Hugging Face" title="Hugging Face">
+            <!-- Hugging Face, hf-logo-monochrome.svg · https://huggingface.co/brand -->
+            <svg width="28" height="28" viewBox="0 0 1500 1500" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M1348.72 1168.37C1360.03 1142.67 1361.13 1113.74 1351.94 1087.55C1361.08 1064.58 1362.52 1038.87 1356.33 1014.97C1353.1 1002.63 1347.95 991.175 1341.12 980.965C1342.52 976.029 1343.6 970.929 1344.36 965.659C1349.44 930.378 1337.38 896.408 1313.59 870.403C1302.83 858.64 1289.91 849.894 1275.97 844.105C1284.44 805.888 1288.9 766.185 1288.9 725.475C1288.9 425.12 1046.33 181.36 746.772 181.36C447.213 181.36 204.644 425.12 204.644 725.475C204.644 767.136 209.317 807.743 218.176 846.781C206.46 852.482 195.618 860.354 186.431 870.403C162.65 896.406 150.585 930.384 155.658 965.659C156.415 970.926 157.505 976.031 158.904 980.965C152.074 991.175 146.922 1002.63 143.692 1014.97C137.445 1038.82 138.958 1064.63 148.078 1087.54C138.888 1113.74 139.992 1142.68 151.301 1168.37C171.605 1214.49 218.813 1243.21 283.614 1269C355.654 1297.68 435.229 1318.64 516.715 1318.64C582.532 1318.64 639.737 1302.62 681.509 1265.68C702.919 1268.26 724.699 1269.59 746.772 1269.59C770.797 1269.59 794.475 1268.02 817.706 1264.97C859.527 1302.39 917.048 1318.64 983.305 1318.64C1065.11 1318.64 1144.1 1297.79 1216.41 1269C1281.21 1243.21 1328.42 1214.49 1348.72 1168.37ZM1201.48 1231.5C1265.52 1206.01 1298.5 1182.26 1311.77 1152.11C1321.11 1130.89 1319.46 1106.41 1307.02 1086.84C1323.52 1061.54 1320.36 1036.98 1317.28 1025.19C1313.34 1010.15 1305.2 997.644 1294.14 988.661C1299.38 979.912 1302.89 970.461 1304.41 959.918C1307.59 937.779 1300.28 915.653 1283.81 897.648C1278.56 891.903 1272.36 887.26 1265.59 883.763C1253.45 877.49 1239.44 874.904 1225.67 876.26C1229.83 862.94 1233.45 849.38 1236.51 835.609C1244.38 800.161 1248.53 763.306 1248.53 725.476C1248.53 447.262 1023.89 221.726 746.772 221.726C469.656 221.726 245.01 447.262 245.01 725.476C245.01 763.44 249.193 800.424 257.122 835.988C260.135 849.506 263.69 862.818 267.762 875.901C254.074 875.791 240.392 879.604 228.93 886.961C224.276 889.948 219.988 893.519 216.214 897.648C199.743 915.653 192.427 937.779 195.613 959.918C197.128 970.461 200.637 979.912 205.881 988.661C194.823 997.644 186.678 1010.15 182.742 1025.19C179.66 1036.98 176.501 1061.54 192.997 1086.84C180.564 1106.41 178.908 1130.89 188.245 1152.11C201.517 1182.26 234.498 1206.01 298.542 1231.5C367.636 1259 441.978 1278.27 516.715 1278.27C584.432 1278.27 634.963 1259.67 667.239 1222.93C693.142 1227.07 719.707 1229.23 746.772 1229.23C775.811 1229.23 804.275 1226.75 831.964 1221.99C864.201 1259.36 915.014 1278.28 983.305 1278.28C1058.36 1278.28 1132.11 1259.11 1201.48 1231.5Z"/>
+              <path d="M635.221 1179.69C670.856 1127.23 668.331 1087.85 619.437 1038.79C570.542 989.739 542.081 917.979 542.081 917.979C542.081 917.979 531.45 876.301 507.236 880.136C483.022 883.971 465.244 946.254 515.964 984.357C566.684 1022.45 505.864 1048.33 486.35 1012.55C466.836 976.778 413.552 884.803 385.92 867.214C358.3 849.625 338.851 859.479 345.365 895.736C351.878 931.993 467.393 1019.87 456.154 1038.89C444.914 1057.9 405.304 1016.55 405.304 1016.55C405.304 1016.55 281.359 903.302 254.374 932.812C227.389 962.322 274.846 987.048 342.477 1028.15C410.121 1069.25 415.365 1080.1 405.77 1095.65C396.162 1111.2 246.864 984.825 232.84 1038.4C218.83 1091.97 385.208 1107.52 374.939 1144.5C364.671 1181.5 257.741 1074.5 235.87 1116.19C213.987 1157.89 386.762 1206.89 388.16 1207.25C443.969 1221.79 585.705 1252.59 635.221 1179.69Z"/>
+              <path d="M864.806 1179.69C829.171 1127.23 831.696 1087.85 880.591 1038.79C929.485 989.739 957.946 917.979 957.946 917.979C957.946 917.979 968.577 876.301 992.791 880.136C1017.01 883.971 1034.78 946.254 984.064 984.357C933.344 1022.45 994.164 1048.33 1013.68 1012.55C1033.19 976.778 1086.47 884.803 1114.11 867.214C1141.73 849.625 1161.18 859.479 1154.66 895.736C1148.15 931.993 1032.63 1019.87 1043.87 1038.89C1055.11 1057.9 1094.72 1016.55 1094.72 1016.55C1094.72 1016.55 1218.67 903.302 1245.65 932.812C1272.64 962.322 1225.18 987.048 1157.55 1028.15C1089.91 1069.25 1084.66 1080.1 1094.26 1095.65C1103.87 1111.2 1253.16 984.825 1267.19 1038.4C1281.2 1091.97 1114.82 1107.52 1125.09 1144.5C1135.36 1181.5 1242.29 1074.5 1264.16 1116.19C1286.04 1157.89 1113.27 1206.89 1111.87 1207.25C1056.06 1221.79 914.322 1252.59 864.806 1179.69Z"/>
+              <path d="M675.913 853.201C679.674 855.39 683.766 857.524 688.891 860.001C705.59 868.074 725.878 873.106 750.564 873.106C777.366 873.106 799.015 867.175 816.53 857.819C821.193 855.328 825.305 852.779 828.701 850.52C818.286 841.142 806.116 833.688 792.747 828.717C791.172 828.131 789.58 827.58 787.973 827.064C782.46 825.295 776.761 834.148 770.915 843.232C765.317 851.929 759.582 860.838 753.744 860.838C748.268 860.838 742.882 851.802 737.615 842.964C732.157 833.804 726.824 824.857 721.649 826.403C704.266 831.599 688.648 840.906 675.913 853.201Z"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M849.695 285.599C816.641 277.833 782.184 273.727 746.772 273.727C684.644 273.727 625.458 286.368 571.624 309.227C448.998 361.299 354.15 466.394 315.593 595.883C303.37 636.933 296.805 680.435 296.805 725.476C296.805 761.974 301.116 797.461 309.255 831.452C309.366 831.317 309.477 831.183 309.587 831.05C322.652 815.372 341.389 806.727 362.353 806.727C379.135 806.727 396.395 812.304 413.669 823.302C425.128 830.608 437.792 843.556 450.832 859.832C462.913 843.01 479.824 831.83 499.169 828.775C502.872 828.19 506.628 827.891 510.344 827.891H510.357C554.525 827.891 581.096 866.358 591.144 900.964C596.129 912.651 620.058 965.899 656.056 1002.01C710.873 1057.01 724.595 1113.75 697.461 1174.54C713.655 1176.32 730.108 1177.23 746.772 1177.23C747.445 1177.23 748.117 1177.22 748.789 1177.22L749.307 1177.22L750.29 1177.21C767.865 1177.08 785.2 1175.93 802.241 1173.83C775.534 1113.31 789.363 1056.8 843.964 1002.01C879.962 965.899 903.891 912.651 908.876 900.964C918.924 866.358 945.495 827.891 989.663 827.891H989.676C993.392 827.891 997.147 828.19 1000.85 828.775C1020.2 831.83 1037.11 843.01 1049.19 859.832C1062.23 843.556 1074.89 830.608 1086.35 823.302C1103.62 812.304 1120.89 806.727 1137.67 806.727C1156.17 806.727 1172.94 813.46 1185.6 825.819C1192.89 793.547 1196.74 759.963 1196.74 725.476C1196.74 709.883 1195.95 694.474 1194.42 679.288C1174.88 486.115 1034.11 328.922 849.695 285.599ZM652.93 884.744C603.394 843.337 581.677 781.979 581.677 742.068C581.677 711.101 602.797 721.605 636.467 738.35C666.402 753.238 706.256 773.059 750.01 773.059C793.763 773.059 833.618 753.238 863.553 738.35C897.223 721.605 918.343 711.101 918.343 742.068C918.343 780.4 900.71 842.529 852.745 880.809C827.567 900.728 794.093 914.485 750.509 914.485C709.56 914.485 677.534 902.691 652.93 884.744ZM919.726 619.809C914.761 612.591 909.541 605.002 902.523 602.514C896.04 600.216 887.549 603.626 879.395 606.901C868.994 611.078 859.142 615.035 854.701 606.649C837.914 574.953 849.899 535.595 881.471 518.742C913.042 501.889 952.244 513.922 969.031 545.618C985.818 577.315 973.833 616.672 942.261 633.525C932.68 638.64 926.437 629.564 919.726 619.809ZM597.494 602.514C590.477 605.002 585.256 612.591 580.291 619.809C573.581 629.564 567.337 638.64 557.756 633.525C526.185 616.672 514.2 577.315 530.986 545.618C547.773 513.922 586.975 501.889 618.547 518.742C650.118 535.595 662.103 574.953 645.317 606.649C640.876 615.035 631.023 611.078 620.623 606.901C612.468 603.626 603.977 600.216 597.494 602.514ZM1093.15 621.477C1093.15 644.811 1074.31 663.727 1051.07 663.727C1027.83 663.727 1008.98 644.811 1008.98 621.477C1008.98 598.143 1027.83 579.227 1051.07 579.227C1074.31 579.227 1093.15 598.143 1093.15 621.477ZM448.95 663.727C472.192 663.727 491.033 644.811 491.033 621.477C491.033 598.143 472.192 579.227 448.95 579.227C425.708 579.227 406.866 598.143 406.866 621.477C406.866 644.811 425.708 663.727 448.95 663.727Z"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <template id="demo-controls">
+    <div class="demo-controls">
+      <button type="button" class="demo-toggle" aria-label="Play video">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="arrow">
+          <path class="play-symbol" d="M6 4 19 12 6 20Z" fill="currentColor"/>
+          <path class="pause-symbol" d="M8 5v14M16 5v14" stroke-width="3.5"/>
+        </svg>
+      </button>
+      <div class="demo-tools">
+        <input type="range" aria-label="Video position" min="0" max="1" step="0.01" value="0" disabled>
+        <button type="button" class="demo-fullscreen" aria-label="View fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="arrow"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
         </button>
-        <ul data-nav-menu class="site-nav" id="primary-nav">
-          <li><a class="dataset-nav-link" href="#dexjoco2">DexJoCo2</a></li>
-          <li><a href="#dexjoco">DexJoCo</a></li>
-        </ul>
-      </nav>
-    </header>
+      </div>
+    </div>
+  </template>
 
-    <main id="top">
-      <section class="series-hero" aria-labelledby="series-title">
-        <p class="eyebrow">Dexterous robotic manipulation</p>
-        <h1 id="series-title">DexJoCo <span>Series</span></h1>
-        <p class="series-description">Datasets, benchmarks &amp; tools for dexterous manipulation.</p>
-        <p class="series-context">From task-oriented interaction to vision and touch.</p>
-        <nav class="series-project-links" aria-label="Explore the series">
-          <a class="series-link-primary" href="#dexjoco2">DexJoCo2 <span>VisuoTactile dataset</span> <span aria-hidden="true">&#8595;</span></a>
-          <a href="#dexjoco">DexJoCo <span>Benchmark &amp; toolkit</span> <span aria-hidden="true">&#8595;</span></a>
-        </nav>
-      </section>
+  <main id="top">
+    <section class="opening" id="dexjoco2" aria-labelledby="dataset-title">
+      <div class="series-intro" data-intro>
+        <div class="intro-film">
+          <picture>
+            <source type="image/webp" srcset="assets/image/dexjoco2/DexJoCo2_wide_elevated.webp">
+            <img src="assets/image/dexjoco2/DexJoCo2_wide_elevated.png" width="3492" height="1200"
+                 alt="Robotic hands performing manipulation tasks around the DexJoCo2 logo." decoding="async" fetchpriority="low">
+          </picture>
+          <video data-intro-video muted playsinline preload="none" width="3492" height="1200" aria-hidden="true"
+                 poster="assets/image/video-posters/dexjoco2/DexJoCo2_intro_sound.webp">
+            <source media="(max-width: 1024px)" src="assets/video/dexjoco2/intro-1280.mp4" type="video/mp4">
+            <source media="(max-width: 1920px)" src="assets/video/dexjoco2/intro-1920.mp4" type="video/mp4">
+            <source media="(max-width: 2880px)" src="assets/video/dexjoco2/intro-2560.mp4" type="video/mp4">
+            <source src="assets/video/dexjoco2/DexJoCo2_intro_sound.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="intro-controls" data-intro-controls hidden>
+          <button type="button" data-intro-playback="play" aria-label="Play intro" title="Play intro">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="intro-play" d="M7 4.5 19 12 7 19.5Z" fill="currentColor"/>
+              <path class="intro-pause" d="M8 5v14M16 5v14" stroke-width="3.5"/>
+              <path class="intro-replay" d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/>
+            </svg>
+          </button>
+          <button type="button" data-intro-sound aria-label="Unmute intro" title="Unmute intro">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+              <path class="intro-muted" d="m16 10 5 5m0-5-5 5"/>
+              <path class="intro-audible" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="intro-copy">
+        <h1 id="dataset-title"><span class="sr-only">DexJoCo2. </span>A Benchmark&nbsp;and&nbsp;Toolkit for&nbsp;Visuotactile Dexterous&nbsp;Manipulation<span class="period"></span></h1>
+        <div class="actions">
+          <a class="action" href="#tasks-title">Explore benchmark<svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="text-link" href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener">Code<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="text-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2" target="_blank" rel="noopener">Dataset<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </section>
 
-      <section class="dataset-section" id="dexjoco2" aria-labelledby="dexjoco2-title">
-        <header class="dataset-feature">
-          <div class="dataset-feature-copy">
-            <div class="dataset-feature-topline">
-              <p class="task-label">DexJoCo2 / Isaac Sim</p>
-              <span class="dataset-status-badge">Dataset available</span>
-            </div>
-            <h2 id="dexjoco2-title">DexJoCo2</h2>
-            <p class="dataset-feature-theme">A VisuoTactile Dataset for Dexterous Robotic Manipulation</p>
-            <a class="dataset-resource-link" href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
-            <a class="dataset-resource-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2" target="_blank" rel="noopener">Dataset on Hugging Face <span aria-hidden="true">&#8599;</span></a>
-            <div class="dataset-modalities-summary">
-              <p class="dataset-info-label">Recorded modalities</p>
-              <ul class="dataset-modality-tags" aria-label="Recorded data modalities">
-                <li>Multi-view vision</li>
-                <li>Tactile sensing</li>
-                <li>Proprioception</li>
-                <li>Robot actions</li>
-              </ul>
-            </div>
+    <section class="wrap dataset" id="tasks" aria-labelledby="tasks-title">
+      <dl class="dataset-stats" aria-label="DexJoCo2 benchmark and dataset">
+        <div><dt>Manipulation tasks</dt><dd>18</dd></div>
+        <div><dt>Human demonstrations</dt><dd>1,800</dd></div>
+        <div><dt>Asset variants</dt><dd>2,538</dd></div>
+        <div><dt>RGB videos</dt><dd>10,800</dd></div>
+      </dl>
+      <header class="dataset-heading">
+        <h2 id="tasks-title" tabindex="-1">Visuotactile <em>demonstrations</em></h2>
+        <p>100 demonstrations per task</p>
+      </header>
+      <div class="task-filters" data-filters hidden>
+        <div role="group" aria-label="Filter tasks by manipulation skill">
+          <button type="button" data-skill="" aria-pressed="true">All tasks</button>
+          <button type="button" data-skill="alignment">Precision alignment</button>
+          <button type="button" data-skill="force">Force regulation</button>
+          <button type="button" data-skill="contact">Contact sensing</button>
+          <button type="button" data-skill="perception">Active perception</button>
+          <button type="button" data-skill="fingers">Finger coordination</button>
+          <button type="button" data-skill="bimanual">Bimanual coordination</button>
+        </div>
+        <label>
+          <span>Filter by skill</span>
+          <select aria-label="Filter tasks by manipulation skill"></select>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+
+      <div class="task-viewer" data-task-viewer>
+        <div class="task-controls" hidden>
+          <label class="task-index">
+            <span data-task-position></span>
+            <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            <select aria-label="Choose a task by name"></select>
+          </label>
+          <button class="thumb-arrow" type="button" data-task-prev aria-label="Previous task"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg></button>
+          <button class="thumb-arrow" type="button" data-task-next aria-label="Next task"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+          <span class="sr-only" data-task-status aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <article data-task
+                 data-contact="The thumb feels two plunger stops. The first sets the draw volume, and the second clears liquid from the tip."
+                 data-force="The thumb holds the plunger at the first stop before drawing liquid, then presses past it to dispense the full dose."
+                 data-fingers="The thumb moves the plunger while the other fingers keep the tip steady in the liquid.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-pipette_transfer"
+                 poster="assets/image/video-posters/dexjoco2/pipette_transfer_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/pipette_transfer_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-pipette_transfer">Transfer Liquid with a Pipette</h3>
+            <p>Use the pipette to transfer liquid from the source container into the reaction beaker.</p>
           </div>
-          <div class="dataset-overview">
-            <p class="dataset-info-label">Current release</p>
-            <dl class="dataset-metrics">
-              <div><dt>Trajectories</dt><dd>2,200</dd></div>
-              <div><dt>Tasks</dt><dd>10</dd></div>
-              <div><dt>Per task</dt><dd>220</dd></div>
-            </dl>
-            <div class="dataset-origins" aria-label="200 human-teleoperated demonstrations plus 2,000 automatically generated demonstrations">
-              <div><strong>200</strong><span>Human-teleoperated</span></div>
-              <span class="dataset-origins-plus" aria-hidden="true">+</span>
-              <div><strong>2,000</strong><span>Automatically generated</span></div>
-            </div>
-            <p class="dataset-origins-note">Generated demonstrations are derived from the human-teleoperated data.</p>
-            <p class="dataset-growth-note">
-              <strong>More tasks. More demonstrations.</strong>
-              DexJoCo2 continues to grow. Future releases will expand both task coverage and demonstration volume.
-            </p>
+        </article>
+        <article data-task
+                 data-alignment="Align the hex socket with the flats of the screw head and keep it engaged as the screw advances."
+                 data-fingers="One finger operates the trigger while the others keep the drill aligned with the screw.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-power_screwdriving"
+                 poster="assets/image/video-posters/dexjoco2/power_screwdriving_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/power_screwdriving_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-power_screwdriving">Drive a Screw with a Power Drill</h3>
+            <p>Align the power drill with the screw and drive it into the workpiece.</p>
           </div>
+        </article>
+        <article data-task
+                 data-alignment="The thin edge of the card must enter the slot and stay parallel to it throughout the swipe."
+                 data-force="Apply enough force to overcome sliding resistance while keeping the card seated in the slot throughout the swipe."
+                 data-contact="Contact with the sides of the slot constrains the card as it slides through the reader.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-card_swiping"
+                 poster="assets/image/video-posters/dexjoco2/card_swiping_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/card_swiping_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-card_swiping">Swipe the Bank Card</h3>
+            <p>Insert the bank card into the card reader and swipe it in the indicated direction.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-alignment="The plug must match the port in both position and orientation before it can slide in."
+                 data-contact="Resistance at the rim of the port distinguishes a blocked plug from one that can slide in.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-insert_usb"
+                 poster="assets/image/video-posters/dexjoco2/insert_usb_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/insert_usb_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-insert_usb">Insert the USB Drive</h3>
+            <p>Align the USB drive with the USB port and insert it fully.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-force="The cap must stay pressed down as it turns. Releasing pressure disengages the mechanism."
+                 data-bimanual="One hand resists the torque on the bottle while the other presses and twists the cap.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-childproof_bottle"
+                 poster="assets/image/video-posters/dexjoco2/childproof_bottle_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/childproof_bottle_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
+            <h3 id="task-childproof_bottle">Open the Childproof Bottle</h3>
+            <p>Hold the bottle steady, press down on the cap, and twist it counterclockwise to remove it.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-perception="The cabinet blocks the ego camera’s view. The hands must distinguish the corn from the apple by touch."
+                 data-bimanual="The hands coordinate opening the cabinet and retrieving the corn while keeping the apple out of sight.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-cabinet_retrieval"
+                 poster="assets/image/video-posters/dexjoco2/cabinet_retrieval_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/cabinet_retrieval_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
+            <h3 id="task-cabinet_retrieval">Retrieve Corn from the Cabinet</h3>
+            <p>Retrieve the corn from the cabinet while keeping the apple out of sight.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-perception="Compare the weights of the two boxes to identify the empty one, then discard it in the bin.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-weigh_boxes"
+                 poster="assets/image/video-posters/dexjoco2/weigh_boxes_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/weigh_boxes_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-weigh_boxes">Weigh the Boxes</h3>
+            <p>Compare the weights of the two boxes and discard the empty one in the bin.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-force="The tongs must stay closed around the bun as it is lifted, then open to release it inside the microwave."
+                 data-fingers="The fingers close the tongs around the bun and relax their grip to release it."
+                 data-bimanual="The hands divide the work of handling the microwave door and moving the bun with the tongs.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-microwave_cook"
+                 poster="assets/image/video-posters/dexjoco2/microwave_cook_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/microwave_cook_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
+            <h3 id="task-microwave_cook">Heat Food in the Microwave</h3>
+            <p>Use the tongs to place the bun inside the microwave, close the door, and press the start button.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-alignment="Both parts are free to move. The peg and socket must share an axis throughout insertion."
+                 data-bimanual="Each hand holds one part. Their relative motion determines whether the peg seats in the socket.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-assembly"
+                 poster="assets/image/video-posters/dexjoco2/assembly_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/assembly_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
+            <h3 id="task-assembly">Assemble the Peg and Socket</h3>
+            <p>Pick up both parts and insert the peg fully into the socket while holding them above the table.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-fingers="The fingers squeeze the trigger while the grasp keeps the nozzle aimed at the plant.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-water_plant"
+                 poster="assets/image/video-posters/dexjoco2/water_plant_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/water_plant_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-water_plant">Water the Plant</h3>
+            <p>Aim the spray nozzle at the plant and squeeze the trigger to water it.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-fingers="An extended fingertip taps three keys in sequence without activating neighboring keys."
+                 data-bimanual="One hand holds the screen steady while the other enters the passcode.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-unlock_phone"
+                 poster="assets/image/video-posters/dexjoco2/unlock_phone_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/unlock_phone_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
+            <h3 id="task-unlock_phone">Unlock the Phone</h3>
+            <p>Pick up the phone and enter the passcode 123 on the touchscreen to unlock it.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-bimanual="The two hands share a workspace as they move disks between pegs and build the stack on the right.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-hanoi"
+                 poster="assets/image/video-posters/dexjoco2/hanoi_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/hanoi_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
+            <h3 id="task-hanoi">Stack the Hanoi Disks</h3>
+            <p>Stack the medium and small disks on top of the large disk on the rightmost peg.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-fingers="A finger presses the shutter without disturbing the camera’s framing."
+                 data-bimanual="Both hands must keep the entire statue in frame while the shutter is pressed.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-photograph"
+                 poster="assets/image/video-posters/dexjoco2/photograph_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/photograph_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
+            <h3 id="task-photograph">Photograph the Statue</h3>
+            <p>Frame the entire statue in the camera's view and press the shutter button to take a photograph.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-fingers="The hand switches from pressing individual keys to grasping and turning the handle."
+                 data-contact="The handle resists rotation until the correct code has been confirmed.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-safe_unlocking"
+                 poster="assets/image/video-posters/dexjoco2/safe_unlocking_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/safe_unlocking_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-safe_unlocking">Unlock the Safe</h3>
+            <p>Enter the passcode 12, press the confirm button, turn the handle clockwise, and open the safe door.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-fingers="The fingers fold each hinged arm inward while keeping the frames in place.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-fold_glasses"
+                 poster="assets/image/video-posters/dexjoco2/fold_glasses_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/fold_glasses_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-fold_glasses">Fold and Store the Glasses</h3>
+            <p>Fold both arms of the glasses, place them inside the glasses case, and close the lid.</p>
+          </div>
+        </article>
+        <article data-task
+                 data-fingers="One finger clicks the left button while the rest of the hand stabilizes the mouse."
+                 data-contact="A short button stroke separates resting a finger on the mouse from registering a click.">
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-click_mouse"
+                 poster="assets/image/video-posters/dexjoco2/click_mouse_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/click_mouse_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-click_mouse">Move and Click the Mouse</h3>
+            <p>Move the mouse onto the mouse pad and click the left mouse button.</p>
+          </div>
+        </article>
+        <article data-task>
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-pick_bucket"
+                 poster="assets/image/video-posters/dexjoco2/pick_bucket_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/pick_bucket_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-pick_bucket">Pick Up the Basket</h3>
+            <p>Lift the basket by its handle while keeping the soda can inside.</p>
+          </div>
+        </article>
+        <article data-task>
+          <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-hammer_nail"
+                 poster="assets/image/video-posters/dexjoco2/hammer_nail_ego_tactile_960x1080.webp"
+                 src="assets/video/dexjoco2/hammer_nail_ego_tactile_960x1080.mp4"></video>
+          <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
+            <h3 id="task-hammer_nail">Hammer the Nail</h3>
+            <p>Use the hammer to drive the nail into the wooden board.</p>
+          </div>
+        </article>
+        <div class="task-picker" data-task-picker role="group" aria-label="Task previews" hidden></div>
+      </div>
+
+      <div class="dataset-notes">
+        <p>Each step pairs robot and object states with forces, torques and deformation maps for all ten fingertips.</p>
+        <p>Conversion tools support the <strong>native DexJoCo2 format</strong>, <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3" target="_blank" rel="noopener">LeRobotDataset v3.0<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a> and <a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">Open-X-Tactile (OXT)<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>.</p>
+      </div>
+    </section>
+
+    <section class="trajectory" id="trajectory" aria-labelledby="trajectory-title" data-trajectory>
+      <div class="wrap trajectory-layout">
+        <header>
+          <h2 id="trajectory-title">Multimodal <em>trajectory</em></h2>
+          <p>Releasing the pipette plunger from the first stop draws in 200 µL. Pressing past that stop expels the remaining liquid.</p>
         </header>
-        <div class="dataset-gallery-heading">
-          <h3>VisuoTactile demonstrations</h3>
-          <p>10 videos <span aria-hidden="true">/</span> Pause, scrub, or view fullscreen</p>
-        </div>
-        <div class="dataset-reading-guide">
-          <span><i class="dataset-key dataset-key-vision" aria-hidden="true"></i><strong>Upper panel</strong> Task demonstration</span>
-          <span><i class="dataset-key dataset-key-touch" aria-hidden="true"></i><strong>Lower panel</strong> Ten-finger tactile maps</span>
-        </div>
-        <div class="dataset-gallery" data-carousel>
-          <div class="visuotactile-grid" data-carousel-viewport tabindex="0" role="region" aria-label="VisuoTactile demonstrations">
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/insert_usb_18_ego_tactile_960x1080.webp" aria-label="USB Insertion: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/insert_usb_18_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>USB Insertion</h3>
-                <p>Insert the USB flash drive fully into the laptop's USB port.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/card_swiping_12_ego_tactile_960x1080.webp" aria-label="Card Swiping: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/card_swiping_12_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Card Swiping</h3>
-                <p>Swipe the bank card through the POS terminal's card reader.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/power_screwdriving_09_ego_tactile_960x1080.webp" aria-label="Power Screwdriving: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/power_screwdriving_09_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Power Screwdriving</h3>
-                <p>Use the power drill to drive the screw into the board.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/pipette_transfer_17_ego_tactile_960x1080.webp" aria-label="Pipette Transfer: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/pipette_transfer_17_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Pipette Transfer</h3>
-                <p>Use the pipette to draw brown iodine solution from the source beaker and dispense it into the reaction beaker containing clear starch and vitamin C solution, turning the mixture dark blue-black.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/childproof_bottle_19_ego_tactile_960x1080.webp" aria-label="Childproof Bottle: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/childproof_bottle_19_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Childproof Bottle</h3>
-                <p>Hold the medicine bottle and press down while turning the childproof cap to unscrew and remove it.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/cabinet_retrieval_03_ego_tactile_960x1080.webp" aria-label="Cabinet Retrieval: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/cabinet_retrieval_03_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Cabinet Retrieval</h3>
-                <p>With the cabinet contents hidden from view, use touch alone to distinguish the corn from the apple. Take out the corn and leave the apple inside.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/safe_unlocking_02_ego_tactile_960x1080.webp" aria-label="Safe Unlocking: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/safe_unlocking_02_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Safe Unlocking</h3>
-                <p>Enter 1, then 2, and press Enter on the safe's keypad. Turn the handle and open the unlocked door.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/hammer_nail_19_ego_tactile_960x1080.webp" aria-label="Hammer Nail: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/hammer_nail_19_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Hammer Nail</h3>
-                <p>Use the hammer to drive the nail into the wooden board.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/fold_glasses_11_ego_tactile_960x1080.webp" aria-label="Fold Glasses: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/fold_glasses_11_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Fold Glasses</h3>
-                <p>Fold the glasses, place them inside the glasses case, and close the lid.</p>
-              </div>
-            </article>
-            <article class="visuotactile-card" data-carousel-item>
-              <video controls muted loop playsinline preload="none" width="960" height="1080" poster="assets/image/video-posters/dexjoco2/pick_bucket_18_ego_tactile_960x1080.webp" aria-label="Pick Bucket: task demonstration above and ten-finger tactile maps below.">
-                <source src="assets/video/dexjoco2/pick_bucket_18_ego_tactile_960x1080.mp4" type="video/mp4">
-              </video>
-              <div class="visuotactile-card-copy">
-                <h3>Pick Bucket</h3>
-                <p>Place the soda in the shopping basket, then lift the basket completely off the table and hold it up.</p>
-              </div>
-            </article>
+        <figure class="trajectory-views">
+          <video loading="lazy" muted playsinline controls preload="none" width="1320" height="360"
+                 poster="assets/image/video-posters/dexjoco2/pipette-trajectory.webp"
+                 src="assets/video/dexjoco2/pipette-trajectory.mp4"
+                 aria-label="Pipette transfer with synchronized ego and right wrist cameras and the right thumb deformation map"></video>
+          <figcaption><span>Ego view</span><span>Right wrist</span><span>Thumb deformation</span></figcaption>
+        </figure>
+        <div class="trajectory-inspector" hidden>
+          <div class="traces">
+            <div class="trace" data-signal="depth">
+              <div>Peak indentation <strong></strong></div>
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+            </div>
+            <div class="trace" data-signal="travel">
+              <div>Plunger travel <strong></strong></div>
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+            </div>
+            <div class="trace" data-signal="volume">
+              <div>Liquid in tip <strong></strong></div>
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+            </div>
+            <div class="trace-cursor">
+              <input aria-label="Pipette transfer time" type="range" min="0" value="500" step="1" max="742">
+            </div>
           </div>
-          <div class="dataset-gallery-controls">
-            <button class="thumb-arrow" type="button" data-carousel-prev aria-label="Previous VisuoTactile demonstration">&#8592;</button>
-            <p>Swipe to explore <span data-carousel-status aria-live="polite" aria-atomic="true">1 / 10</span></p>
-            <button class="thumb-arrow" type="button" data-carousel-next aria-label="Next VisuoTactile demonstration">&#8594;</button>
+          <div class="trace-tools">
+            <div class="trace-playback">
+              <button type="button" aria-label="Play trajectory">
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4 19 12 6 20Z" fill="currentColor"/>
+                  <path d="M8 5v14M16 5v14" stroke-width="3.5"/>
+                </svg>
+              </button>
+              <span data-time></span>
+            </div>
+            <div class="trace-events" role="group" aria-label="Inspect a moment in the demonstration">
+              <button type="button" data-frame="500">First stop</button>
+              <button type="button" data-frame="560">Aspiration</button>
+              <button type="button" data-frame="696">Second stop</button>
+            </div>
           </div>
         </div>
-        <footer class="dataset-footer">
-          <p><strong>OXT data format and dataset index:</strong> <a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">open-x-tactile.github.io</a></p>
-          <p><strong>Contact:</strong> <a href="mailto:wangxiangyu2025@ia.ac.cn">wangxiangyu2025@ia.ac.cn</a></p>
-        </footer>
-      </section>
+        <p class="trajectory-source"><a class="text-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2" target="_blank" rel="noopener">DexJoCo2 dataset<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+          <span>Adapted from DexJoCo2 contributors (2026) under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span>
+        </p>
+      </div>
+    </section>
 
-      <section class="original-project" id="dexjoco" aria-labelledby="dexjoco-title">
-        <section class="hero intro-block">
-          <div class="article-head">
-            <p class="task-label project-section-label">DexJoCo / MuJoCo</p>
-            <h2 id="dexjoco-title">DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo</h2>
-            <p class="dek">
-              DexJoCo is a benchmark and toolkit for task-oriented dexterous manipulation in MuJoCo, covering tool use, bimanual coordination, long-horizon execution, reasoning, human demonstration collection, and modern VLA evaluation.
-            </p>
+    <section class="wrap generation" id="task-generation" aria-labelledby="generation-title" data-generation>
+      <header class="dataset-heading">
+        <h2 id="generation-title">Automated task <em>generation</em></h2>
+      </header>
+      <p class="generation-intro">A scene generation agent builds the environment from text and images and assigns physical properties in Isaac Sim.</p>
+      <div class="generation-layout">
+        <label class="generation-choice" hidden>
+          <span></span>
+          <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          <select aria-label="Choose a task generation film"></select>
+        </label>
+        <figure class="generation-player">
+          <video loading="lazy" data-generation-video muted controls playsinline preload="none" width="1280" height="720"
+                 poster="assets/image/video-posters/dexjoco2/task-generation/microwave.webp"
+                 src="assets/video/dexjoco2/task-generation/microwave.mp4"
+                 aria-label="Heat Food in the Microwave. The tongs lift the bun and place it inside the microwave before the door closes." aria-describedby="generation-caption"></video>
+          <div class="generation-controls" hidden>
+            <button type="button" class="generation-play" aria-label="Play video">
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="play-symbol" d="M6 4 19 12 6 20Z" fill="currentColor"/>
+                <path class="pause-symbol" d="M8 5v14M16 5v14" stroke-width="3.5"/>
+              </svg>
+            </button>
+            <div class="generation-chapters" role="group" aria-label="Film chapters">
+              <button type="button" data-start="0">Room structure</button>
+              <button type="button" data-start="4.2">Workspace layout</button>
+              <button type="button" data-start="8.533">Scene props</button>
+              <button type="button" data-start="12.1">Core assets</button>
+              <button type="button" data-start="16.4">Interaction</button>
+            </div>
+            <button type="button" class="generation-fullscreen" aria-label="View fullscreen">
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+            </button>
           </div>
+          <figcaption id="generation-caption">Each film reconstructs the four layers of a scene, then replays object motion from a human demonstration.</figcaption>
+        </figure>
+        <nav class="generation-films" aria-label="Task generation films">
+          <a href="assets/video/dexjoco2/task-generation/microwave.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/microwave.webp"
+             data-description="The tongs lift the bun and place it inside the microwave before the door closes." aria-current="true">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/microwave-thumb.webp" alt="">
+            <span>Heat Food in the Microwave</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/pipette.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/pipette.webp"
+             data-description="The pipette transfers liquid between beakers, and the mixture turns dark blue.">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/pipette-thumb.webp" alt="">
+            <span>Transfer Liquid with a Pipette</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/card-reader.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/card-reader.webp"
+             data-description="The card slides through the reader and the display confirms the swipe.">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/card-reader-thumb.webp" alt="">
+            <span>Swipe the Bank Card</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/usb-drive.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/usb-drive.webp"
+             data-description="The laptop displays a notification when the drive is fully inserted.">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/usb-drive-thumb.webp" alt="">
+            <span>Insert the USB Drive</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/power-drill.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/power-drill.webp"
+             data-description="The drill aligns with the screw and drives it into the workpiece.">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/power-drill-thumb.webp" alt="">
+            <span>Drive a Screw with a Power Drill</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/phone.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/phone.webp"
+             data-description="The phone wakes, registers three taps and displays the home screen.">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/phone-thumb.webp" alt="">
+            <span>Unlock the Phone</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/mouse.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/mouse.webp"
+             data-description="The mouse moves onto the pad and a left click wakes the monitor.">
+            <img loading="lazy" decoding="async" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/mouse-thumb.webp" alt="">
+            <span>Move and Click the Mouse</span>
+          </a>
+        </nav>
+      </div>
+      <p class="generation-verification">Each task defines success through object states and contacts. We test these criteria in PhysX against both successful and failed trials.</p>
+    </section>
 
-          <dl class="meta-grid">
-            <div class="resource-card">
-              <dt>Code</dt>
-              <dd><a href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener">GitHub</a></dd>
-            </div>
-            <div class="resource-card">
-              <dt>Paper</dt>
-              <dd><a href="https://arxiv.org/pdf/2605.16257v2" target="_blank" rel="noopener">DexJoCo.pdf</a></dd>
-            </div>
-            <div class="resource-card">
-              <dt>Data</dt>
-              <dd><a href="https://huggingface.co/datasets/DexJoCo/DexJoCo-Datasets-LeRobot" target="_blank" rel="noopener">Hugging Face</a></dd>
-            </div>
-            <div class="authors">
-              <dt>Authors</dt>
-              <dd>
-                <span class="author-list">
-                  Hanwen Wang<sup>1,*</sup>,
-                  Weizhi Zhao<sup>1,*</sup>,
-                  Xiangyu Wang<sup>1,*</sup>,
-                  Siyuan Huang<sup>2,*</sup>,
-                  He Lin<sup>1</sup>,
-                  Boyuan Zheng<sup>1</sup>,
-                  Rongtao Xu<sup>3</sup>,
-                  Gang Wang<sup>4</sup>,
-                  Yao Mu<sup>2</sup>,
-                  He Wang<sup>5</sup>,
-                  Lue Fan<sup>1,&#8224;,&#9993;</sup>,
-                  Hongsheng Li<sup>6</sup>,
-                  Zhaoxiang Zhang<sup>1,&#9993;</sup>,
-                  Tieniu Tan<sup>1</sup>
-                </span>
-                <span class="affiliation-list">
-                  <strong><sup>1</sup> NLPR &amp; MAIS, CASIA</strong>,
-                  <strong><sup>2</sup> SJTU</strong>,
-                  <strong><sup>3</sup> MBZUAI</strong>,
-                  <strong><sup>4</sup> Beijing Institute of Basic Medical Sciences</strong>,
-                  <strong><sup>5</sup> PKU &amp; Galbot</strong>,
-                  <strong><sup>6</sup> CUHK</strong>
-                </span>
-                <span class="author-notes"><sup>*</sup> Equal contribution &nbsp;&nbsp;<sup>&#8224;</sup> Project lead &nbsp;&nbsp;<sup>&#9993;</sup> Corresponding authors</span>
-              </dd>
-            </div>
-          </dl>
+    <section class="wrap contact" id="fingertip-contact" aria-labelledby="contact-title">
+      <header class="dataset-heading">
+        <h2 id="contact-title">Fingertip contact <em>simulation</em></h2>
+        <div class="contact-switch" role="group" aria-label="Contact experiment">
+          <label><input type="radio" name="contact-case" value="thin" checked>Thin plate</label>
+          <label><input type="radio" name="contact-case" value="far">Far-side interference</label>
+        </div>
+      </header>
+      <p class="contact-intro">Local-Interval TacMap (TacMap-LI) uses fingertip geometry to detect thin objects and reject surfaces behind the finger pad. Each pixel records contact depth.</p>
 
+      <div class="contact-panels">
+        <figure>
+          <div class="contact-setup">
+            <img class="thin-case" data-map="simulation" src="assets/image/dexjoco2/fingertip-contact/200-simulation.png" width="900" height="900" loading="lazy" alt="An index finger pad pressed against a thin plate.">
+            <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-simulation.png" width="900" height="900" loading="lazy" alt="A second plate sits above the fingertip, clear of its upper surface.">
+          </div>
+          <figcaption>Simulation</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="reference" src="assets/image/dexjoco2/fingertip-contact/200-reference.png" width="240" height="240" loading="lazy" alt="The expected contact patch on the finger pad.">
+          <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-reference.png" width="240" height="240" loading="lazy" alt="Only the pressing plate touches the pad.">
+          <figcaption>Analytic reference</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="tacmap" src="assets/image/dexjoco2/fingertip-contact/200-tacmap.png" width="240" height="240" loading="lazy" alt="TacMap detects only the outer ring of contact.">
+          <img class="far-case" data-far-tacmap src="assets/image/dexjoco2/fingertip-contact/far-tacmap.png" width="240" height="240" loading="lazy" alt="TacMap shows a bright crescent of false contact.">
+          <figcaption>TacMap</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="tacmap-li" src="assets/image/dexjoco2/fingertip-contact/200-reference.png" width="240" height="240" loading="lazy" alt="TacMap-LI detects the entire reference contact patch.">
+          <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI excludes the far plate and retains the intended contact.">
+          <figcaption>TacMap-LI</figcaption>
+        </figure>
+      </div>
+
+      <div class="contact-settings">
+        <div class="thin-case depth-control">
+          <div class="indentation" hidden>
+            <label for="indentation">Indentation</label>
+            <span data-depth-reading aria-hidden="true">2.00 mm</span>
+            <input id="indentation" name="indentation" type="range" min="0.25" max="2" step="any" value="2" aria-valuetext="2.00 mm">
+          </div>
+          <span class="static-depth">2 mm indentation</span>
+        </div>
+        <div class="far-case">
+          <div class="contact-steps" role="group" aria-label="Upper plate" hidden>
+            <span>Upper plate</span>
+            <label><input type="radio" name="upper-plate" value="off">Off</label>
+            <label><input type="radio" name="upper-plate" value="on" checked>On</label>
+          </div>
+          <span class="static-depth">2 mm upper plate &middot; 0.20 mm clearance</span>
+        </div>
+        <div class="contact-scale">
+          <span>Contact depth (mm)</span>
+          <div class="depth-ramp">
+            <img src="assets/image/dexjoco2/fingertip-contact/scale.png" width="256" height="1" alt="Black indicates zero depth, increasing through purple and orange to yellow.">
+            <span>0</span><span>0.5</span><span>2</span><span>≥5.15</span>
+          </div>
+        </div>
+      </div>
+      <p class="thin-case contact-result">On the 0.76 mm plate, TacMap misses <strong>58.5%</strong> of the reference contact pixels. TacMap-LI detects all <span>9,838</span>.</p>
+      <p class="far-case contact-result" aria-live="polite" aria-atomic="true">A 2 mm plate sits 0.20 mm above the finger. TacMap reports <strong>1,888 false contacts</strong> in the test region. TacMap-LI rejects them all and retains all 4,550 true contact pixels.</p>
+    </section>
+
+    <section class="wrap domains" id="domain-randomization" aria-labelledby="domains-title" data-domains>
+      <header class="dataset-heading">
+        <h2 id="domains-title">Domain <em>randomization</em></h2>
+        <div class="domain-nav" hidden>
+          <span data-domain-count></span>
+          <label class="domain-choice">
+            <span data-domain-name></span>
+            <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            <select aria-label="Choose a randomization setting"></select>
+          </label>
+          <button class="thumb-arrow" type="button" data-domain-prev aria-label="Previous setting"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg></button>
+          <button class="thumb-arrow" type="button" data-domain-next aria-label="Next setting"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+      </header>
+      <p class="domain-intro">Each demonstration has a standard replay and a visually randomized replay. Both include an ego view and two wrist views.</p>
+      <div class="domain-layout">
+        <div class="domain-index">
+          <section>
+            <h3>Teleoperation</h3>
+            <ol start="1">
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/01-initial-pose.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/01-initial-pose.webp"
+                   data-caption="The initial positions and orientations of task objects vary across demonstrations.">Initial pose</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/02-relative-layout.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/02-relative-layout.webp"
+                   data-caption="Objects are rearranged to vary their positions relative to one another.">Relative layout</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/03-surface-height.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/03-surface-height.webp"
+                   data-caption="The height of the work surface varies relative to the robot base.">Surface height</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/04-physical-parameters.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/04-physical-parameters.webp"
+                   data-caption="Mechanically coupled parameters are perturbed together around their nominal values.">Physical parameters</a>
+              </li>
+            </ol>
+          </section>
+          <section>
+            <h3>Replay</h3>
+            <ol start="5">
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/05-object-appearance.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/05-object-appearance.webp"
+                   data-caption="For each core object, the original appearance and ten alternatives are equally likely.">Object appearance</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/06-tabletop-texture.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/06-tabletop-texture.webp"
+                   data-caption="The same motion is rendered with different tabletop textures.">Tabletop texture</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/07-background-appearance.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/07-background-appearance.webp"
+                   data-caption="The same task is rendered against different backgrounds.">Background appearance</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/08-indoor-lighting.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/08-indoor-lighting.webp"
+                   data-caption="The scene is rendered under different lighting conditions, including variations in color temperature.">Indoor lighting</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/09-camera-pose.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/09-camera-pose.webp"
+                   data-caption="Camera positions and orientations vary around their recorded poses.">Camera pose</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/10-instruction-wording.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/10-instruction-wording.webp"
+                   data-caption="Task instructions are rephrased while preserving the original goal and constraints.">Instruction wording</a>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <figure class="domain-media">
+          <video loading="lazy" data-domain-video muted controls playsinline preload="none" width="1600" height="900"
+                 poster="assets/image/video-posters/dexjoco2/domain-randomization/01-initial-pose.webp"
+                 src="assets/video/dexjoco2/domain-randomization/01-initial-pose.mp4"
+                 aria-label="Initial pose" aria-describedby="domain-caption"></video>
+          <div class="domain-playback" hidden>
+            <button type="button" data-domain-play aria-label="Play video">
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="play-symbol" d="M6 4 19 12 6 20Z" fill="currentColor"/>
+                <path class="pause-symbol" d="M8 5v14M16 5v14" stroke-width="3.5"/>
+              </svg>
+            </button>
+            <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Video position">
+            <span data-domain-count></span>
+            <button type="button" data-domain-fullscreen aria-label="View fullscreen">
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+            </button>
+          </div>
+          <figcaption id="domain-caption">The initial positions and orientations of task objects vary across demonstrations.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="original-project" id="dexjoco" aria-labelledby="dexjoco-title">
+      <div class="benchmark-intro">
+        <div class="wrap split">
+          <div>
+            <h2 id="dexjoco-title"><img src="assets/image/icon/dexjoco_logo_light.svg" alt="DexJoCo" width="350" height="74"></h2>
+            <p>A MuJoCo benchmark and toolkit for task-oriented dexterous manipulation.</p>
+            <div class="actions">
+              <a class="action" href="https://arxiv.org/pdf/2605.16257v2" target="_blank" rel="noopener">Read paper<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+              <a class="text-link" href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener">Code<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+              <a class="text-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo-Datasets-LeRobot" target="_blank" rel="noopener">Dataset<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </div>
           <figure class="hero-media hero-media-video">
-            <video controls muted loop playsinline preload="none" aria-label="DexJoCo benchmark and toolkit overview in MuJoCo." poster="assets/image/video-posters/DexJoCo-Video-refined_v1.4_HEVC_MP4_compressed.webp">
+            <button type="button" class="demo-sound" aria-label="Unmute video" hidden>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+                <path class="muted-symbol" d="m16 10 5 5m0-5-5 5"/>
+                <path class="sound-symbol" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+              </svg>
+            </button>
+            <video loading="lazy" controls muted loop playsinline preload="none" aria-label="DexJoCo benchmark and toolkit overview in MuJoCo." poster="assets/image/video-posters/DexJoCo-Video-refined_v1.4_HEVC_MP4_compressed.webp">
               <source src="assets/video/DexJoCo-Video-refined_v1.4_HEVC_MP4_compressed.mp4" type="video/mp4">
             </video>
           </figure>
-        </section>
+        </div>
+      </div>
 
-        <article id="article" class="article-layout">
-          <section class="prose intro-block">
-            <p>
-              Achieving human-level manipulation requires dexterous hands and standardized evaluation. Existing dexterous benchmarks often lack realistic manipulator-hand setups, tasks that reveal the unique capabilities of dexterous hands over parallel grippers, reliable demonstration acquisition tools, and unified pipelines for evaluating modern VLA models.
-            </p>
-            <p>
-              DexJoCo addresses these gaps with 11 functionally grounded tasks built around the Franka Panda and Allegro Hand. It provides a low-cost motion-capture data collection system, 1.1K human demonstration trajectories, replay-based domain randomization, and evaluation support for modern imitation learning and VLA policies.
-            </p>
-          </section>
-
-          <section class="prose">
-            <p class="task-label project-section-label">DexJoCo / MuJoCo</p>
-            <h2 id="benchmark">Benchmark for task-oriented dexterous manipulation</h2>
-            <p>
-              DexJoCo tasks are designed around functional interactions rather than isolated object relocation. Each task defines interactive objects and success constraints over execution order, object poses, articulated joint states, and contact, so completion requires meaningful progress toward an everyday objective.
-            </p>
-            <p>
-              The benchmark covers tool use, reasoning, bimanual coordination, and long-horizon execution. Its assets provide explicit visual interaction feedback, such as unlocking an iPad after entering a password, spraying water from a watering can, and waking a display by clicking a mouse.
-            </p>
-          </section>
-
+      <article id="article" class="wrap article-layout">
+        <section aria-labelledby="benchmark">
+          <div class="section-intro">
+            <h2 id="benchmark">11 manipulation tasks</h2>
+            <p>The tasks use one or two Franka Panda arms, each fitted with an Allegro Hand. The benchmark checks contact, object positions and the order of actions, from clicking a mouse to assembling parts.</p>
+          </div>
           <section class="thumb-showcase" aria-label="DexJoCo manipulation demos">
             <div class="thumb-row-block">
               <div class="thumb-row-head">
-                <p class="task-label">Single-arm demos</p>
+                <h3>Single arm</h3>
               </div>
               <div class="thumb-carousel" data-carousel>
-                <button class="thumb-arrow thumb-arrow-prev" type="button" data-carousel-prev aria-label="Scroll single-arm demos left">&#8592;</button>
+                <button class="thumb-arrow thumb-arrow-prev" type="button" data-carousel-prev aria-label="Scroll single-arm demos left"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg></button>
                 <div class="thumb-viewport" data-carousel-viewport tabindex="0" role="region" aria-label="Manipulation demonstrations">
                   <div class="thumb-rail">
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot watering a plant." poster="assets/image/video-posters/tasks/water-plant_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot watering a plant." poster="assets/image/video-posters/tasks/water-plant_compressed.webp">
                         <source src="assets/video/tasks/water-plant_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Water Plant</h3>
+                      <h3>Watering a plant</h3>
                       <p>Grasp the watering can and apply water to the plant.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot hammering a nail into a board." poster="assets/image/video-posters/tasks/hammer-nail_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot hammering a nail into a board." poster="assets/image/video-posters/tasks/hammer-nail_compressed.webp">
                         <source src="assets/video/tasks/hammer-nail_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Hammer Nail</h3>
+                      <h3>Hammering a nail</h3>
                       <p>Use the hammer to drive the nail into the wooden board.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot moving a mouse and clicking." poster="assets/image/video-posters/tasks/click-mouse_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot moving a mouse and clicking." poster="assets/image/video-posters/tasks/click-mouse_compressed.webp">
                         <source src="assets/video/tasks/click-mouse_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Click Mouse</h3>
+                      <h3>Clicking a mouse</h3>
                       <p>Move the mouse to the purple mouse pad and click the left mouse button.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot picking up an item and lifting a basket." poster="assets/image/video-posters/tasks/pick-bucket_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot picking up an item and lifting a basket." poster="assets/image/video-posters/tasks/pick-bucket_compressed.webp">
                         <source src="assets/video/tasks/pick-bucket_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Pick Bucket</h3>
+                      <h3>Lifting a bucket</h3>
                       <p>Place the boxed food into the bucket and then lift the bucket.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot using tongs to pinch an object." poster="assets/image/video-posters/tasks/pinch-tongs_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot using tongs to pinch an object." poster="assets/image/video-posters/tasks/pinch-tongs_compressed.webp">
                         <source src="assets/video/tasks/pinch-tongs_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Pinch Tongs</h3>
+                      <h3>Using tongs</h3>
                       <p>Grasp the tongs and perform three consecutive open-close motions.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot folding glasses and placing them into a case." poster="assets/image/video-posters/tasks/fold-glass_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Robot folding glasses and placing them into a case." poster="assets/image/video-posters/tasks/fold-glass_compressed.webp">
                         <source src="assets/video/tasks/fold-glass_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Fold Glasses</h3>
+                      <h3>Folding glasses</h3>
                       <p>Fold the glasses and place them into the case.</p>
                     </article>
                   </div>
                 </div>
-                <button class="thumb-arrow thumb-arrow-next" type="button" data-carousel-next aria-label="Scroll single-arm demos right">&#8594;</button>
+                <button class="thumb-arrow" type="button" data-carousel-next aria-label="Scroll single-arm demos right"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
               </div>
             </div>
 
             <div class="thumb-row-block">
               <div class="thumb-row-head">
-                <p class="task-label">Bimanual demos</p>
+                <h3>Two arms</h3>
               </div>
               <div class="thumb-carousel" data-carousel>
-                <button class="thumb-arrow thumb-arrow-prev" type="button" data-carousel-prev aria-label="Scroll bimanual demos left">&#8592;</button>
+                <button class="thumb-arrow thumb-arrow-prev" type="button" data-carousel-prev aria-label="Scroll bimanual demos left"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg></button>
                 <div class="thumb-viewport" data-carousel-viewport tabindex="0" role="region" aria-label="Manipulation demonstrations">
                   <div class="thumb-rail">
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot operating a microwave." poster="assets/image/video-posters/tasks/bimanual-microwave_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot operating a microwave." poster="assets/image/video-posters/tasks/bimanual-microwave_compressed.webp">
                         <source src="assets/video/tasks/bimanual-microwave_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Bimanual Microwave</h3>
+                      <h3>Microwave</h3>
                       <p>Open the microwave door, place the food inside, close the door, and press the start button.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot unlocking an iPad." poster="assets/image/video-posters/tasks/bimanual-unlock-ipad_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot unlocking an iPad." poster="assets/image/video-posters/tasks/bimanual-unlock-ipad_compressed.webp">
                         <source src="assets/video/tasks/bimanual-unlock-ipad_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Bimanual Unlock iPad</h3>
+                      <h3>Unlocking an iPad</h3>
                       <p>Grasp the iPad and enter the password 123 to unlock the device.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot solving a Hanoi tower task." poster="assets/image/video-posters/tasks/bimanual-hanoi_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot solving a Hanoi tower task." poster="assets/image/video-posters/tasks/bimanual-hanoi_compressed.webp">
                         <source src="assets/video/tasks/bimanual-hanoi_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Bimanual Hanoi</h3>
+                      <h3>Tower of Hanoi</h3>
                       <p>Execute the final two moves of the three-level Tower of Hanoi.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot assembling an object." poster="assets/image/video-posters/tasks/bimanual-assembly_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot assembling an object." poster="assets/image/video-posters/tasks/bimanual-assembly_compressed.webp">
                         <source src="assets/video/tasks/bimanual-assembly_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Bimanual Assembly</h3>
+                      <h3>Assembly</h3>
                       <p>Grasp the tray with the left hand and the peg with the right hand, then insert the peg into the hole.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot positioning a photograph." poster="assets/image/video-posters/tasks/bimanual-photograph_compressed.webp">
+                      <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Bimanual robot positioning a photograph." poster="assets/image/video-posters/tasks/bimanual-photograph_compressed.webp">
                         <source src="assets/video/tasks/bimanual-photograph_compressed.mp4" type="video/mp4">
                       </video>
-                      <h3>Bimanual Photograph</h3>
+                      <h3>Taking a photo</h3>
                       <p>Grasp the camera with the left hand, align it with the logo, and press the shutter button with the right hand.</p>
                     </article>
                   </div>
                 </div>
-                <button class="thumb-arrow thumb-arrow-next" type="button" data-carousel-next aria-label="Scroll bimanual demos right">&#8594;</button>
+                <button class="thumb-arrow" type="button" data-carousel-next aria-label="Scroll bimanual demos right"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
               </div>
             </div>
           </section>
+        </section>
 
-          <section class="prose">
-            <h2 id="toolkit">Data collection system, low-cost and user-friendly</h2>
-            <p>
-              DexJoCo provides a low-cost teleoperation system for efficient human demonstration collection. Rokoko Smartgloves capture hand motion without camera occlusion, while HTC Vive Trackers and Base Stations track wrist motion for Franka end-effector control in a unified setup of about $2,300 USD.
-            </p>
-            <p>
-              The software combines wrist tracking with retarget MLP, a lightweight self-supervised retargeting method that maps human fingertip poses to Allegro Hand joint configurations without paired human-robot annotations.
-            </p>
-          </section>
+        <section aria-labelledby="toolkit">
+          <div class="section-intro">
+            <h2 id="toolkit">Motion capture</h2>
+            <p>Gloves capture finger movements while trackers follow the wrists. A self-supervised MLP maps human fingertip motion to the Allegro Hand in real time. The full setup costs about $2,300.</p>
+          </div>
+          <div class="robot-grid">
+            <figure>
+              <img src="assets/image/system/rokoko-smartgloves.png" alt="Rokoko Smartgloves" loading="lazy" decoding="async">
+              <figcaption>Rokoko Smartgloves</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/image/system/htc-vive-trackers.png" alt="HTC Vive Trackers" loading="lazy" decoding="async">
+              <figcaption>HTC Vive Tracker</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/image/system/htc-base-stations.png" alt="HTC Base Stations" loading="lazy" decoding="async">
+              <figcaption>HTC Base Station</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/image/system/3d-printed-connector.png" alt="3D-printed wrist mount connector" loading="lazy" decoding="async">
+              <figcaption>3D-printed connector</figcaption>
+            </figure>
+          </div>
+        </section>
 
-          <section class="toolkit-card">
-            <div class="toolkit-note">
-              <p>DexJoCo is designed as a low-cost system for human demonstration data collection.</p>
+        <section aria-labelledby="policy">
+          <div class="split">
+            <div>
+              <h2 id="policy">Training data</h2>
+              <p>1,100 human demonstrations include wrist and external camera views, object states, hand joint angles and end-effector poses. The data converts to LeRobot v3.0 and Diffusion Policy Zarr.</p>
+              <p>Replaying each trajectory with different object positions, viewpoints and lighting tests how well a policy adapts.</p>
             </div>
-            <div class="toolkit-grid">
-              <article class="stage-card stage-card-wide">
-                <div class="stage-topline">
-                  <span class="stage-index">1</span>
-                  <h3>Hardware Design</h3>
-                </div>
-                <div class="robot-grid">
-                  <figure class="device-card">
-                    <span class="device-count">1 pair</span>
-                    <img src="assets/image/system/rokoko-smartgloves.png" alt="Rokoko Smartgloves" loading="lazy" decoding="async">
-                    <figcaption>Rokoko Smartgloves</figcaption>
-                  </figure>
-                  <figure class="device-card">
-                    <span class="device-count">2 units</span>
-                    <img src="assets/image/system/htc-vive-trackers.png" alt="HTC Vive Trackers" loading="lazy" decoding="async">
-                    <figcaption>HTC Vive Tracker</figcaption>
-                  </figure>
-                  <figure class="device-card">
-                    <span class="device-count">2 units</span>
-                    <img src="assets/image/system/htc-base-stations.png" alt="HTC Base Stations" loading="lazy" decoding="async">
-                    <figcaption>HTC Base Station</figcaption>
-                  </figure>
-                  <figure class="device-card">
-                    <span class="device-count">2 units</span>
-                    <img src="assets/image/system/3d-printed-connector.png" alt="3D-printed wrist mount connector" loading="lazy" decoding="async">
-                    <figcaption>3D-printed connector</figcaption>
-                  </figure>
-                </div>
-              </article>
-              <article class="stage-card stage-card-wide teleop-card">
-                <div class="stage-topline">
-                  <span class="stage-index">2</span>
-                  <h3>Teleoperation Algorithm</h3>
-                </div>
-                <p>
-                  The teleoperation system combines hand motion retargeting and wrist motion tracking. Because human
-                  and robotic hands have different structures, direct linear mapping is infeasible. DexJoCo uses
-                  <strong>retarget MLP</strong> to preserve fingertip motion directions, workspace coverage, pinch behavior, and
-                  collision avoidance for real-time Allegro Hand control.
-                </p>
-              </article>
-            </div>
-            <div class="outputs-panel">
-              <div class="outputs-header">
-                <span>System summary</span>
-                <strong>Low-cost hardware capture + self-supervised teleoperation retargeting</strong>
-              </div>
-              <div class="output-columns">
-                <div class="output-column">
-                  <h4>Hardware Design</h4>
-                  <ul>
-                    <li>Rokoko Smartgloves capture hand motion without camera occlusion.</li>
-                    <li>HTC Vive Trackers and Base Stations track wrist motion and end-effector pose.</li>
-                    <li>The full setup stays comfortable, unified, and low-cost at about $2,300 USD.</li>
-                  </ul>
-                </div>
-                <div class="output-column">
-                  <h4>Teleoperation Algorithm</h4>
-                  <ul>
-                    <li>The system combines hand motion retargeting with wrist motion tracking.</li>
-                    <li>Retarget MLP bridges structural differences between human and robot hands.</li>
-                    <li>Self-supervised learning removes the need for manual human-robot pair annotation.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section class="prose">
-            <h2 id="policy">Datasets and policy learning</h2>
-            <p>
-              DexJoCo collects 1.1K human demonstration trajectories across the 11 benchmark tasks. Each trajectory records rich observations, including third-person and wrist-mounted visual streams, object and robot states, TCP pose, and hand joint angles, while actions are represented as target absolute end-effector poses and hand joint angles.
-            </p>
-            <p>
-              The dataset can be converted into common formats such as LeRobot Dataset v3.0 and Diffusion Policy Zarr. DexJoCo then evaluates policies through constructed task environments and an asynchronous server-client deployment pipeline.
-            </p>
-          </section>
-
-          <section class="task-showcase">
-            <article class="task-panel">
-              <div class="task-copy">
-                <p class="task-label">augmentation</p>
-                <h3>Domain Randomizations</h3>
-                <p>
-                  DexJoCo supports domain randomization across all task scenarios. Object placement and table height are randomized for trajectory diversity, while third-person camera poses, lighting direction and color, and tabletop textures are randomized to evaluate visual robustness.
-                </p>
-              </div>
-              <video muted loop playsinline preload="none" aria-label="Domain randomization overview for garment folding." poster="assets/image/video-posters/random/random.webp">
-                <source src="assets/video/random/random_compressed.mp4" type="video/mp4">
-              </video>
-            </article>
-          </section>
-
+            <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Domain randomization overview for garment folding." poster="assets/image/video-posters/random/random.webp">
+              <source src="assets/video/random/random_compressed.mp4" type="video/mp4">
+            </video>
+          </div>
           <section class="vision-strip">
             <article class="vision-card">
-              <video muted loop playsinline preload="none" aria-label="Third-person camera pose randomization demo." poster="assets/image/video-posters/random/camera-pose.webp">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Camera angle randomization demo." poster="assets/image/video-posters/random/camera-pose.webp">
                 <source src="assets/video/random/camera-pose_compressed.mp4" type="video/mp4">
               </video>
-              <h3>Third-person camera pose</h3>
-              <p>Camera poses are sampled on a spherical surface, then filtered to select viewpoints with minimal occlusion.</p>
+              <h3>Camera angle</h3>
             </article>
             <article class="vision-card">
-              <video muted loop playsinline preload="none" aria-label="Lighting direction and color randomization demo." poster="assets/image/video-posters/random/light.webp">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Lighting randomization demo." poster="assets/image/video-posters/random/light.webp">
                 <source src="assets/video/random/light_compressed.mp4" type="video/mp4">
               </video>
-              <h3>Lighting direction and color</h3>
-              <p>For lighting randomization, we follow a simple procedure inspired by our implementation. Each light in the scene is randomized in terms of its position, direction, and diffuse color to introduce diverse illumination conditions.</p>
+              <h3>Lighting</h3>
             </article>
             <article class="vision-card">
-              <video muted loop playsinline preload="none" aria-label="Table height randomization demo." poster="assets/image/video-posters/random/table-height.webp">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Table height randomization demo." poster="assets/image/video-posters/random/table-height.webp">
                 <source src="assets/video/random/table-height_compressed.mp4" type="video/mp4">
               </video>
               <h3>Table height</h3>
-              <p>Table height is randomized together with object placement to broaden the state distribution of replayed trajectories.</p>
             </article>
             <article class="vision-card">
-              <video muted loop playsinline preload="none" aria-label="Table texture randomization demo." poster="assets/image/video-posters/random/table-texture.webp">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="Table texture variation demo." poster="assets/image/video-posters/random/table-texture.webp">
                 <source src="assets/video/random/table-texture_compressed.mp4" type="video/mp4">
               </video>
-              <h3>Table texture</h3>
-              <p>For tabletop texture randomization, we sample textures from a pre-constructed texture library.</p>
+              <h3>Surface texture</h3>
             </article>
           </section>
+        </section>
 
-          <section class="evaluation-block">
-            <div class="evaluation-copy prose">
-              <h2 id="evaluation">Baseline model performance</h2>
-              <p>
-                DexJoCo benchmarks ACT, Diffusion Policy, π0.5, and GR00T N1.5 under object-only and full visual randomization. The benchmark is challenging: visual randomization sharply reduces success rates, difficult bimanual tasks expose persistent failures, and precise interaction remains a key bottleneck.
-              </p>
+        <section class="split" aria-labelledby="evaluation">
+          <div>
+            <h2 id="evaluation">Policy evaluation</h2>
+            <p>DexJoCo measures task success under changes in object placement and visual conditions. Two-handed tasks and precise contact remain difficult across models.</p>
+          </div>
+          <div class="scoreboard">
+            <div class="score-row">
+              <span>DP-Transformer</span>
+              <div class="score-bar"><span style="width: 50.4%;"></span></div>
+              <strong>50.4%</strong>
             </div>
-            <div class="scoreboard">
-              <div class="score-row">
-                <span class="score-name">DP-Transformer</span>
-                <div class="score-bar"><span style="width: 50.4%;"></span></div>
-                <strong>50.4%</strong>
-              </div>
-              <div class="score-row">
-                <span class="score-name">DP-CNN</span>
-                <div class="score-bar"><span style="width: 47.6%;"></span></div>
-                <strong>47.6%</strong>
-              </div>
-              <div class="score-row">
-                <span class="score-name">ACT</span>
-                <div class="score-bar"><span style="width: 35.5%;"></span></div>
-                <strong>35.5%</strong>
-              </div>
-              <div class="score-row">
-                <span class="score-name">π0.5</span>
-                <div class="score-bar"><span style="width: 52.5%;"></span></div>
-                <strong>52.5%</strong>
-              </div>
-              <div class="score-row">
-                <span class="score-name">GR00T-N1.5</span>
-                <div class="score-bar"><span style="width: 40.2%;"></span></div>
-                <strong>40.2%</strong>
-              </div>
+            <div class="score-row">
+              <span>DP-CNN</span>
+              <div class="score-bar"><span style="width: 47.6%;"></span></div>
+              <strong>47.6%</strong>
             </div>
-          </section>
+            <div class="score-row">
+              <span>ACT</span>
+              <div class="score-bar"><span style="width: 35.5%;"></span></div>
+              <strong>35.5%</strong>
+            </div>
+            <div class="score-row">
+              <span>π0.5</span>
+              <div class="score-bar"><span style="width: 52.5%;"></span></div>
+              <strong>52.5%</strong>
+            </div>
+            <div class="score-row">
+              <span>GR00T-N1.5</span>
+              <div class="score-bar"><span style="width: 40.2%;"></span></div>
+              <strong>40.2%</strong>
+            </div>
+          </div>
+        </section>
+      </article>
+    </section>
 
-          <section class="prose citation-block" id="citation">
-            <div data-citation class="citation-card">
-              <div class="citation-head">
-                <div>
-                  <p class="task-label">DexJoCo citation</p>
-                  <h2>BibTeX</h2>
-                </div>
-                <button class="copy-button" type="button" data-copy-bibtex>Copy</button>
-              </div>
-              <pre class="bibtex-block"><code data-bibtex>@misc{wang2026dexjocobenchmarktoolkittaskoriented,
-        title={DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo},
-        author={Hanwen Wang and Weizhi Zhao and Xiangyu Wang and Siyuan Huang and He Lin and Boyuan Zheng and Rongtao Xu and Gang Wang and Yao Mu and He Wang and Lue Fan and Hongsheng Li and Zhaoxiang Zhang and Tieniu Tan},
-        year={2026},
-        eprint={2605.16257},
-        archivePrefix={arXiv},
-        primaryClass={cs.RO},
-        url={https://arxiv.org/abs/2605.16257},
-  }</code></pre>
-            </div>
-          </section>
+    <section class="wrap citation-block" id="citation" aria-labelledby="publication">
+      <h2 id="publication">Citation<span class="period"></span></h2>
+      <div class="citation-list">
+        <article id="cite-dexjoco2" aria-labelledby="dexjoco2-reference">
+          <h3 class="publication-title" id="dexjoco2-reference">DexJoCo2: A Benchmark and Toolkit for Visuotactile Dexterous Manipulation</h3>
+          <div class="citation-meta">
+            <span>DexJoCo Team &middot; 2026</span>
+            <span class="paper-status">Paper coming soon</span>
+          </div>
+          <div class="citation-tools" data-citation>
+            <button class="copy-button" type="button" data-copy-bibtex>
+              <svg class="arrow" aria-hidden="true"><use href="#copy"/></svg>
+              <span aria-live="polite">Copy BibTeX</span>
+            </button>
+            <details>
+              <summary>Preview<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <pre class="bibtex-block"><code data-bibtex>@misc{dexjoco2026dexjoco2,
+  title  = {{DexJoCo2}: A Benchmark and Toolkit for Visuotactile Dexterous Manipulation},
+  author = {{DexJoCo Team}},
+  year   = {2026},
+  url    = {https://dexjoco.github.io/}
+}</code></pre>
+            </details>
+          </div>
         </article>
-      </section>
-    </main>
-  </div>
-  <div data-coming-soon-toast class="coming-soon-toast" role="status" aria-live="polite" hidden>Coming soon</div>
+
+        <article id="cite-dexjoco" aria-labelledby="dexjoco-reference">
+          <h3 class="publication-title" id="dexjoco-reference"><a href="https://arxiv.org/pdf/2605.16257v2" target="_blank" rel="noopener">DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <div class="authors">
+            <span>
+              Hanwen Wang<sup>1,*</sup>,
+              Weizhi Zhao<sup>1,*</sup>,
+              Xiangyu Wang<sup>1,*</sup>,
+              Siyuan Huang<sup>2,*</sup>,
+              He Lin<sup>1</sup>,
+              Boyuan Zheng<sup>1</sup>,
+              Rongtao Xu<sup>3</sup>,
+              Gang Wang<sup>4</sup>,
+              Yao Mu<sup>2</sup>,
+              He Wang<sup>5</sup>,
+              Lue Fan<sup>1,&#8224;,&#9993;</sup>,
+              Hongsheng Li<sup>6</sup>,
+              Zhaoxiang Zhang<sup>1,&#9993;</sup>,
+              Tieniu Tan<sup>1</sup>
+            </span>
+            <span class="affiliation-list">
+              <strong><sup>1</sup> NLPR &amp; MAIS, CASIA</strong>,
+              <strong><sup>2</sup> SJTU</strong>,
+              <strong><sup>3</sup> MBZUAI</strong>,
+              <strong><sup>4</sup> Beijing Institute of Basic Medical Sciences</strong>,
+              <strong><sup>5</sup> PKU &amp; Galbot</strong>,
+              <strong><sup>6</sup> CUHK</strong>
+            </span>
+            <span class="author-notes"><sup>*</sup> Equal contribution &nbsp;&nbsp;<sup>&#8224;</sup> Project lead &nbsp;&nbsp;<sup>&#9993;</sup> Corresponding authors</span>
+          </div>
+          <div class="citation-tools" data-citation>
+            <button class="copy-button" type="button" data-copy-bibtex>
+              <svg class="arrow" aria-hidden="true"><use href="#copy"/></svg>
+              <span aria-live="polite">Copy BibTeX</span>
+            </button>
+            <details>
+              <summary>Preview<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <pre class="bibtex-block"><code data-bibtex>@misc{wang2026dexjocobenchmarktoolkittaskoriented,
+  title={DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo},
+  author={Hanwen Wang and Weizhi Zhao and Xiangyu Wang and Siyuan Huang and He Lin and Boyuan Zheng and Rongtao Xu and Gang Wang and Yao Mu and He Wang and Lue Fan and Hongsheng Li and Zhaoxiang Zhang and Tieniu Tan},
+  year={2026},
+  eprint={2605.16257},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2605.16257},
+}</code></pre>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/image/icon/dexjoco_logo_light.svg" width="144" height="30" alt="DexJoCo home"></a>
+      <a href="mailto:DexJoCo@outlook.com">DexJoCo@outlook.com</a>
+      <a class="text-link" href="#top">Back to top<svg class="arrow up" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </footer>
   <script data-goatcounter="https://dexjoco.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>
