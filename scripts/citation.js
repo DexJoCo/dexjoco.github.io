@@ -2,24 +2,25 @@
   "use strict";
 
   document.querySelectorAll("[data-citation]").forEach((citation) => {
-    const copyBibtexButton = citation.querySelector("[data-copy-bibtex]");
-    const bibtexCode = citation.querySelector("[data-bibtex]");
+    const button = citation.querySelector("[data-copy-bibtex]");
+    const code = citation.querySelector("[data-bibtex]");
+    const label = button?.querySelector("span");
+    if (!label || !code) return;
 
-    if (copyBibtexButton && bibtexCode) {
-      copyBibtexButton.addEventListener("click", async () => {
-        const originalLabel = copyBibtexButton.textContent;
+    const original = label.textContent;
+    let timer;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent.trim());
+        label.textContent = "Copied";
+      } catch {
+        code.closest("details").open = true;
+        window.getSelection()?.selectAllChildren(code);
+        label.textContent = "Copy manually";
+      }
 
-        try {
-          await navigator.clipboard.writeText(bibtexCode.textContent.trim());
-          copyBibtexButton.textContent = "Copied";
-        } catch (error) {
-          copyBibtexButton.textContent = "Failed";
-        }
-
-        window.setTimeout(() => {
-          copyBibtexButton.textContent = originalLabel;
-        }, 1600);
-      });
-    }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { label.textContent = original; }, 1600);
+    });
   });
 })();
