@@ -20,14 +20,15 @@
   <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
-  <link rel="stylesheet" href="style.css?v=6">
-  <link rel="stylesheet" href="styles/mobile.css?v=5">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="styles/mobile.css?v=6">
   <script defer src="scripts/intro.js"></script>
-  <script defer src="scripts/tasks.js"></script>
+  <script defer src="scripts/tasks.js?v=2"></script>
+  <script defer src="scripts/trajectory.js?v=2"></script>
   <script defer src="scripts/contact.js?v=2"></script>
   <script defer src="scripts/generation.js"></script>
   <script defer src="scripts/domains.js"></script>
-  <script defer src="scripts/videos.js?v=2"></script>
+  <script defer src="scripts/videos.js?v=3"></script>
   <script defer src="scripts/navigation.js"></script>
   <script defer src="scripts/coming-soon.js"></script>
   <script defer src="scripts/carousels.js"></script>
@@ -114,10 +115,31 @@
     </section>
 
     <section class="wrap dataset" id="tasks" aria-labelledby="tasks-title">
+      <dl class="dataset-stats" aria-label="DexJoCo2 benchmark and dataset">
+        <div><dt>Manipulation tasks</dt><dd>18</dd></div>
+        <div><dt>Human demonstrations</dt><dd>1,800</dd></div>
+        <div><dt>Asset variants</dt><dd>2,538</dd></div>
+        <div><dt>RGB videos</dt><dd>10,800</dd></div>
+      </dl>
       <header class="dataset-heading">
         <h2 id="tasks-title">Visuotactile <em>demonstrations</em></h2>
-        <p>18 tasks <span aria-hidden="true"></span> 1,800 human demonstrations</p>
+        <p>100 demonstrations per task</p>
       </header>
+      <div class="task-filters" data-filters hidden>
+        <div role="group" aria-label="Filter tasks by manipulation skill">
+          <button type="button" data-skill="" aria-pressed="true">All tasks</button>
+          <button type="button" data-skill="alignment">Precision alignment</button>
+          <button type="button" data-skill="force">Force regulation</button>
+          <button type="button" data-skill="contact">Contact sensing</button>
+          <button type="button" data-skill="perception">Active perception</button>
+          <button type="button" data-skill="fingers">Finger coordination</button>
+          <button type="button" data-skill="bimanual">Bimanual coordination</button>
+        </div>
+        <label>
+          <select aria-label="Filter tasks by manipulation skill"></select>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
 
       <div class="task-viewer" data-task-viewer>
         <div class="task-controls" hidden>
@@ -130,146 +152,193 @@
           <button class="thumb-arrow" type="button" data-task-next aria-label="Next task"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
           <span class="sr-only" data-task-status aria-live="polite" aria-atomic="true"></span>
         </div>
-        <article data-task>
+        <article data-task
+                 data-contact="The thumb feels two plunger stops. The first sets the draw volume, and the second clears liquid from the tip."
+                 data-force="The thumb holds the plunger at the first stop before drawing liquid, then presses past it to dispense the full dose."
+                 data-fingers="The thumb moves the plunger while the other fingers keep the tip steady in the liquid.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-pipette_transfer"
                  poster="assets/image/video-posters/dexjoco2/pipette_transfer_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/pipette_transfer_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-pipette_transfer">Transfer Liquid with a Pipette</h3>
             <p>Use the pipette to transfer liquid from the source container into the reaction beaker.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-alignment="Align the hex socket with the flats of the screw head and keep it engaged as the screw advances."
+                 data-fingers="One finger operates the trigger while the others keep the drill aligned with the screw.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-power_screwdriving"
                  poster="assets/image/video-posters/dexjoco2/power_screwdriving_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/power_screwdriving_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-power_screwdriving">Drive a Screw with a Power Drill</h3>
             <p>Align the power drill with the screw and drive it into the workpiece.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-alignment="The thin edge of the card must enter the slot and stay parallel to it throughout the swipe."
+                 data-force="Apply enough force to overcome sliding resistance while keeping the card seated in the slot throughout the swipe."
+                 data-contact="Contact with the sides of the slot constrains the card as it slides through the reader.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-card_swiping"
                  poster="assets/image/video-posters/dexjoco2/card_swiping_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/card_swiping_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-card_swiping">Swipe the Bank Card</h3>
             <p>Insert the bank card into the card reader and swipe it in the indicated direction.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-alignment="The plug must match the port in both position and orientation before it can slide in."
+                 data-contact="Resistance at the rim of the port distinguishes a blocked plug from one that can slide in.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-insert_usb"
                  poster="assets/image/video-posters/dexjoco2/insert_usb_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/insert_usb_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-insert_usb">Insert the USB Drive</h3>
             <p>Align the USB drive with the USB port and insert it fully.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-force="The cap must stay pressed down as it turns. Releasing pressure disengages the mechanism."
+                 data-bimanual="One hand resists the torque on the bottle while the other presses and twists the cap.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-childproof_bottle"
                  poster="assets/image/video-posters/dexjoco2/childproof_bottle_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/childproof_bottle_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
             <h3 id="task-childproof_bottle">Open the Childproof Bottle</h3>
             <p>Hold the bottle steady, press down on the cap, and twist it counterclockwise to remove it.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-perception="The cabinet blocks the ego camera’s view. The hands must distinguish the corn from the apple by touch."
+                 data-bimanual="The hands coordinate opening the cabinet and retrieving the corn while keeping the apple out of sight.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-cabinet_retrieval"
                  poster="assets/image/video-posters/dexjoco2/cabinet_retrieval_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/cabinet_retrieval_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
             <h3 id="task-cabinet_retrieval">Retrieve Corn from the Cabinet</h3>
             <p>Retrieve the corn from the cabinet while keeping the apple out of sight.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-perception="Compare the weights of the two boxes to identify the empty one, then discard it in the bin.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-weigh_boxes"
                  poster="assets/image/video-posters/dexjoco2/weigh_boxes_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/weigh_boxes_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-weigh_boxes">Weigh the Boxes</h3>
             <p>Compare the weights of the two boxes and discard the empty one in the bin.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-force="The tongs must stay closed around the bun as it is lifted, then open to release it inside the microwave."
+                 data-fingers="The fingers close the tongs around the bun and relax their grip to release it."
+                 data-bimanual="The hands divide the work of handling the microwave door and moving the bun with the tongs.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-microwave_cook"
                  poster="assets/image/video-posters/dexjoco2/microwave_cook_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/microwave_cook_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
             <h3 id="task-microwave_cook">Heat Food in the Microwave</h3>
             <p>Use the tongs to place the bun inside the microwave, close the door, and press the start button.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-alignment="Both parts are free to move. The peg and socket must share an axis throughout insertion."
+                 data-bimanual="Each hand holds one part. Their relative motion determines whether the peg seats in the socket.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-assembly"
                  poster="assets/image/video-posters/dexjoco2/assembly_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/assembly_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
             <h3 id="task-assembly">Assemble the Peg and Socket</h3>
             <p>Pick up both parts and insert the peg fully into the socket while holding them above the table.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-fingers="The fingers squeeze the trigger while the grasp keeps the nozzle aimed at the plant.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-water_plant"
                  poster="assets/image/video-posters/dexjoco2/water_plant_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/water_plant_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-water_plant">Water the Plant</h3>
             <p>Aim the spray nozzle at the plant and squeeze the trigger to water it.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-fingers="An extended fingertip taps three keys in sequence without activating neighboring keys."
+                 data-bimanual="One hand holds the screen steady while the other enters the passcode.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-unlock_phone"
                  poster="assets/image/video-posters/dexjoco2/unlock_phone_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/unlock_phone_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
             <h3 id="task-unlock_phone">Unlock the Phone</h3>
             <p>Pick up the phone and enter the passcode 123 on the touchscreen to unlock it.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-bimanual="The two hands share a workspace as they move disks between pegs and build the stack on the right.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-hanoi"
                  poster="assets/image/video-posters/dexjoco2/hanoi_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/hanoi_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
             <h3 id="task-hanoi">Stack the Hanoi Disks</h3>
             <p>Stack the medium and small disks on top of the large disk on the rightmost peg.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-fingers="A finger presses the shutter without disturbing the camera’s framing."
+                 data-bimanual="Both hands must keep the entire statue in frame while the shutter is pressed.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-photograph"
                  poster="assets/image/video-posters/dexjoco2/photograph_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/photograph_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Dual-arm</div>
             <h3 id="task-photograph">Photograph the Statue</h3>
             <p>Frame the entire statue in the camera's view and press the shutter button to take a photograph.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-fingers="The hand switches from pressing individual keys to grasping and turning the handle."
+                 data-contact="The handle resists rotation until the correct code has been confirmed.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-safe_unlocking"
                  poster="assets/image/video-posters/dexjoco2/safe_unlocking_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/safe_unlocking_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-safe_unlocking">Unlock the Safe</h3>
             <p>Enter the passcode 12, press the confirm button, turn the handle clockwise, and open the safe door.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-fingers="The fingers fold each hinged arm inward while keeping the frames in place.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-fold_glasses"
                  poster="assets/image/video-posters/dexjoco2/fold_glasses_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/fold_glasses_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-fold_glasses">Fold and Store the Glasses</h3>
             <p>Fold both arms of the glasses, place them inside the glasses case, and close the lid.</p>
           </div>
         </article>
-        <article data-task>
+        <article data-task
+                 data-fingers="One finger clicks the left button while the rest of the hand stabilizes the mouse."
+                 data-contact="A short button stroke separates resting a finger on the mouse from registering a click.">
           <video controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-click_mouse"
                  poster="assets/image/video-posters/dexjoco2/click_mouse_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/click_mouse_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-click_mouse">Move and Click the Mouse</h3>
             <p>Move the mouse onto the mouse pad and click the left mouse button.</p>
           </div>
@@ -279,6 +348,7 @@
                  poster="assets/image/video-posters/dexjoco2/pick_bucket_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/pick_bucket_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-pick_bucket">Pick Up the Basket</h3>
             <p>Lift the basket by its handle while keeping the soda can inside.</p>
           </div>
@@ -288,6 +358,7 @@
                  poster="assets/image/video-posters/dexjoco2/hammer_nail_ego_tactile_960x1080.webp"
                  src="assets/video/dexjoco2/hammer_nail_ego_tactile_960x1080.mp4"></video>
           <div class="task-copy">
+            <div class="task-meta">Single-arm</div>
             <h3 id="task-hammer_nail">Hammer the Nail</h3>
             <p>Use the hammer to drive the nail into the wooden board.</p>
           </div>
@@ -296,73 +367,63 @@
       </div>
 
       <div class="dataset-notes">
-        <p>Each trajectory pairs multi-view images, robot states and actions with fingertip tactile data.</p>
+        <p>Each step pairs robot and object states with forces, torques and deformation maps for all ten fingertips.</p>
         <p>Conversion tools support the <strong>native DexJoCo2 format</strong>, <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3" target="_blank" rel="noopener">LeRobotDataset v3.0<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a> and <a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">Open-X-Tactile (OXT)<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>.</p>
       </div>
     </section>
 
-    <section class="wrap contact" id="fingertip-contact" aria-labelledby="contact-title">
-      <header class="dataset-heading">
-        <h2 id="contact-title">Fingertip contact <em>simulation</em></h2>
-        <div class="contact-switch" role="group" aria-label="Contact experiment">
-          <label><input type="radio" name="contact-case" value="thin" checked>Thin plate</label>
-          <label><input type="radio" name="contact-case" value="far">Far-side interference</label>
-        </div>
-      </header>
-      <p class="contact-intro">Local-Interval TacMap (TacMap-LI) uses fingertip geometry to detect thin objects and reject surfaces behind the finger pad. Each pixel records contact depth.</p>
-
-      <div class="contact-panels">
-        <figure>
-          <div class="contact-setup">
-            <img class="thin-case" data-map="simulation" src="assets/image/dexjoco2/fingertip-contact/200-simulation.png" width="900" height="900" loading="lazy" alt="An index finger pad pressed against a thin plate.">
-            <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-simulation.png" width="900" height="900" loading="lazy" alt="A second plate sits above the fingertip, clear of its upper surface.">
+    <section class="trajectory" id="trajectory" aria-labelledby="trajectory-title" data-trajectory>
+      <div class="wrap trajectory-layout">
+        <header>
+          <h2 id="trajectory-title">Multimodal <em>trajectory</em></h2>
+          <p>Releasing the pipette plunger from the first stop draws in 200 µL. Pressing past that stop expels the remaining liquid.</p>
+        </header>
+        <figure class="trajectory-views">
+          <video muted playsinline controls preload="none" width="1320" height="360"
+                 poster="assets/image/video-posters/dexjoco2/pipette-trajectory.webp"
+                 src="assets/video/dexjoco2/pipette-trajectory.mp4"
+                 aria-label="Pipette transfer with synchronized ego and right wrist cameras and the right thumb deformation map"></video>
+          <figcaption><span>Ego view</span><span>Right wrist</span><span>Thumb deformation</span></figcaption>
+        </figure>
+        <div class="trajectory-inspector" hidden>
+          <div class="traces">
+            <div class="trace" data-signal="depth">
+              <div>Peak indentation <strong></strong></div>
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+            </div>
+            <div class="trace" data-signal="travel">
+              <div>Plunger travel <strong></strong></div>
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+            </div>
+            <div class="trace" data-signal="volume">
+              <div>Liquid in tip <strong></strong></div>
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+            </div>
+            <div class="trace-cursor">
+              <input aria-label="Pipette transfer time" type="range" min="0" value="500" step="1" max="742">
+            </div>
           </div>
-          <figcaption>Simulation</figcaption>
-        </figure>
-        <figure>
-          <img class="thin-case" data-map="reference" src="assets/image/dexjoco2/fingertip-contact/200-reference.png" width="240" height="240" loading="lazy" alt="The expected contact patch on the finger pad.">
-          <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-reference.png" width="240" height="240" loading="lazy" alt="Only the pressing plate touches the pad.">
-          <figcaption>Analytic reference</figcaption>
-        </figure>
-        <figure>
-          <img class="thin-case" data-map="tacmap" src="assets/image/dexjoco2/fingertip-contact/200-tacmap.png" width="240" height="240" loading="lazy" alt="TacMap detects only the outer ring of contact.">
-          <img class="far-case" data-far-tacmap src="assets/image/dexjoco2/fingertip-contact/far-tacmap.png" width="240" height="240" loading="lazy" alt="TacMap shows a bright crescent of false contact.">
-          <figcaption>TacMap</figcaption>
-        </figure>
-        <figure>
-          <img class="thin-case" data-map="tacmap-li" src="assets/image/dexjoco2/fingertip-contact/200-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI detects the entire reference contact patch.">
-          <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI excludes the far plate and retains the intended contact.">
-          <figcaption>TacMap-LI</figcaption>
-        </figure>
+          <div class="trace-tools">
+            <div class="trace-playback">
+              <button type="button" aria-label="Play trajectory">
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4 19 12 6 20Z" fill="currentColor"/>
+                  <path d="M8 5v14M16 5v14" stroke-width="3.5"/>
+                </svg>
+              </button>
+              <span data-time></span>
+            </div>
+            <div class="trace-events" role="group" aria-label="Inspect a moment in the demonstration">
+              <button type="button" data-frame="500">First stop</button>
+              <button type="button" data-frame="560">Aspiration</button>
+              <button type="button" data-frame="696">Second stop</button>
+            </div>
+          </div>
+        </div>
+        <p class="trajectory-source"><a class="text-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2" target="_blank" rel="noopener">DexJoCo2 dataset<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+          <span>Adapted from DexJoCo2 contributors (2026) under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span>
+        </p>
       </div>
-
-      <div class="contact-settings">
-        <div class="thin-case depth-control">
-          <div class="indentation" hidden>
-            <label for="indentation">Indentation</label>
-            <span data-depth-reading aria-hidden="true">2.00 mm</span>
-            <input id="indentation" name="indentation" type="range" min="0.25" max="2" step="any" value="2" aria-valuetext="2.00 mm">
-          </div>
-          <span class="static-depth">2 mm indentation</span>
-        </div>
-        <div class="far-case">
-          <div class="contact-steps" role="group" aria-label="Upper plate" hidden>
-            <span>Upper plate</span>
-            <label><input type="radio" name="upper-plate" value="off">Off</label>
-            <label><input type="radio" name="upper-plate" value="on" checked>On</label>
-          </div>
-          <span class="static-depth">2 mm upper plate &middot; 0.20 mm clearance</span>
-        </div>
-        <div class="contact-scale">
-          <span>Contact depth (mm)</span>
-          <div class="depth-ramp">
-            <img src="assets/image/dexjoco2/fingertip-contact/scale.png" width="256" height="1" alt="Black indicates zero depth, increasing through purple and orange to yellow.">
-            <span>0</span><span>0.5</span><span>2</span><span>≥5.15</span>
-          </div>
-        </div>
-      </div>
-      <p class="thin-case contact-result">On the 0.76 mm plate, TacMap misses <strong>58.5%</strong> of the reference contact pixels. TacMap-LI detects all <span>9,838</span>.</p>
-      <p class="far-case contact-result" aria-live="polite" aria-atomic="true">A 2 mm plate sits 0.20 mm above the finger. TacMap reports <strong>1,888 false contacts</strong> in the test region. TacMap-LI rejects them all and retains all 4,550 true contact pixels.</p>
     </section>
 
     <section class="wrap generation" id="task-generation" aria-labelledby="generation-title" data-generation>
@@ -449,6 +510,70 @@
       <p class="generation-verification">Each task defines success through object states and contacts. We test these criteria in PhysX against both successful and failed trials.</p>
     </section>
 
+    <section class="wrap contact" id="fingertip-contact" aria-labelledby="contact-title">
+      <header class="dataset-heading">
+        <h2 id="contact-title">Fingertip contact <em>simulation</em></h2>
+        <div class="contact-switch" role="group" aria-label="Contact experiment">
+          <label><input type="radio" name="contact-case" value="thin" checked>Thin plate</label>
+          <label><input type="radio" name="contact-case" value="far">Far-side interference</label>
+        </div>
+      </header>
+      <p class="contact-intro">Local-Interval TacMap (TacMap-LI) uses fingertip geometry to detect thin objects and reject surfaces behind the finger pad. Each pixel records contact depth.</p>
+
+      <div class="contact-panels">
+        <figure>
+          <div class="contact-setup">
+            <img class="thin-case" data-map="simulation" src="assets/image/dexjoco2/fingertip-contact/200-simulation.png" width="900" height="900" loading="lazy" alt="An index finger pad pressed against a thin plate.">
+            <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-simulation.png" width="900" height="900" loading="lazy" alt="A second plate sits above the fingertip, clear of its upper surface.">
+          </div>
+          <figcaption>Simulation</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="reference" src="assets/image/dexjoco2/fingertip-contact/200-reference.png" width="240" height="240" loading="lazy" alt="The expected contact patch on the finger pad.">
+          <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-reference.png" width="240" height="240" loading="lazy" alt="Only the pressing plate touches the pad.">
+          <figcaption>Analytic reference</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="tacmap" src="assets/image/dexjoco2/fingertip-contact/200-tacmap.png" width="240" height="240" loading="lazy" alt="TacMap detects only the outer ring of contact.">
+          <img class="far-case" data-far-tacmap src="assets/image/dexjoco2/fingertip-contact/far-tacmap.png" width="240" height="240" loading="lazy" alt="TacMap shows a bright crescent of false contact.">
+          <figcaption>TacMap</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="tacmap-li" src="assets/image/dexjoco2/fingertip-contact/200-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI detects the entire reference contact patch.">
+          <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI excludes the far plate and retains the intended contact.">
+          <figcaption>TacMap-LI</figcaption>
+        </figure>
+      </div>
+
+      <div class="contact-settings">
+        <div class="thin-case depth-control">
+          <div class="indentation" hidden>
+            <label for="indentation">Indentation</label>
+            <span data-depth-reading aria-hidden="true">2.00 mm</span>
+            <input id="indentation" name="indentation" type="range" min="0.25" max="2" step="any" value="2" aria-valuetext="2.00 mm">
+          </div>
+          <span class="static-depth">2 mm indentation</span>
+        </div>
+        <div class="far-case">
+          <div class="contact-steps" role="group" aria-label="Upper plate" hidden>
+            <span>Upper plate</span>
+            <label><input type="radio" name="upper-plate" value="off">Off</label>
+            <label><input type="radio" name="upper-plate" value="on" checked>On</label>
+          </div>
+          <span class="static-depth">2 mm upper plate &middot; 0.20 mm clearance</span>
+        </div>
+        <div class="contact-scale">
+          <span>Contact depth (mm)</span>
+          <div class="depth-ramp">
+            <img src="assets/image/dexjoco2/fingertip-contact/scale.png" width="256" height="1" alt="Black indicates zero depth, increasing through purple and orange to yellow.">
+            <span>0</span><span>0.5</span><span>2</span><span>≥5.15</span>
+          </div>
+        </div>
+      </div>
+      <p class="thin-case contact-result">On the 0.76 mm plate, TacMap misses <strong>58.5%</strong> of the reference contact pixels. TacMap-LI detects all <span>9,838</span>.</p>
+      <p class="far-case contact-result" aria-live="polite" aria-atomic="true">A 2 mm plate sits 0.20 mm above the finger. TacMap reports <strong>1,888 false contacts</strong> in the test region. TacMap-LI rejects them all and retains all 4,550 true contact pixels.</p>
+    </section>
+
     <section class="wrap domains" id="domain-randomization" aria-labelledby="domains-title" data-domains>
       <header class="dataset-heading">
         <h2 id="domains-title">Domain <em>randomization</em></h2>
@@ -463,6 +588,7 @@
           <button class="thumb-arrow" type="button" data-domain-next aria-label="Next setting"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
         </div>
       </header>
+      <p class="domain-intro">Each demonstration has a standard replay and a visually randomized replay. Both include an ego view and two wrist views.</p>
       <div class="domain-layout">
         <div class="domain-index">
           <section>
@@ -491,7 +617,7 @@
             </ol>
           </section>
           <section>
-            <h3>Replay and synthesis</h3>
+            <h3>Replay</h3>
             <ol start="5">
               <li>
                 <a href="assets/video/dexjoco2/domain-randomization/05-object-appearance.mp4"

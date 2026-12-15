@@ -19,7 +19,7 @@
   .intro-copy { padding-top: 22px; }
   h1 { font-size: clamp(23px, 7.35vw, 38px); }
   .intro-controls:not([hidden]) { top: 8px; bottom: auto; right: 4vw; gap: 5px; }
-  .dataset { padding-block: 36px; max-width: 550px; }
+  .dataset { padding-bottom: 36px; max-width: 550px; }
   .dataset-heading { display: block; margin-bottom: 22px; }
   .dataset-heading h2 { font-size: clamp(28px, 7.6vw, 42px); }
   .dataset-heading p { margin-top: 10px; font-size: clamp(15px, 4vw, 18px); white-space: normal; }
@@ -207,6 +207,69 @@
   .generation-chapters { grid-template-columns: 1fr 1.16fr .83fr .86fr 1.1fr; gap: 4px; }
   .generation-chapters button { font-size: clamp(11px, 3.28vw, 16px); gap: 8px; }
   .generation-player figcaption { margin-top: 8px; }
+}
+
+@media (max-width: 1170px) {
+  .task-filters [role="group"] { display: none; }
+  .task-filters label {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: fit-content;
+    border-bottom: 2px solid var(--orange);
+  }
+  .task-filters select {
+    appearance: none;
+    background: none;
+    border: none;
+    font: 550 17px "DM Sans", Arial, sans-serif;
+    color: var(--ink);
+    min-height: 44px;
+    padding-right: 26px;
+    cursor: pointer;
+  }
+  .task-filters .arrow { position: absolute; right: 0; pointer-events: none; }
+  .task-filters { margin-bottom: 18px; }
+  .trace > div { flex-direction: column; }
+  .trajectory-layout { grid-template-columns: 31% minmax(0, 1fr); column-gap: 4%; }
+  .trajectory header p { margin-top: 16px; }
+  .trajectory-views figcaption { font-size: 14px; }
+}
+@media (max-width: 900px) {
+  .trajectory-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .trajectory-views figcaption { font-size: clamp(12px, 2.8vw, 16px); }
+  .trajectory-inspector, .trajectory-source { margin-top: 0; }
+  .trajectory-source { flex-wrap: wrap; }
+  .trajectory h2 { font-size: clamp(28px, 7.6vw, 42px); }
+  .trace-tools { gap: 6px; }
+  .trace-events { gap: 18px; }
+}
+@media (max-width: 800px) {
+  .dataset-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 14px;
+    margin-bottom: 36px;
+    padding-block: 38px;
+  }
+  .dataset-stats div { gap: 6px; }
+  .dataset-stats dd { font-size: clamp(31px, 8.8vw, 48px); }
+  .dataset-stats dt { font-size: clamp(13px, 3.75vw, 16px); letter-spacing: -.03em; }
+  .dataset .dataset-heading { margin-bottom: 8px; }
+  .task-meta { margin-block: 6px 10px; }
+  .trajectory { padding-block: 40px; }
+  .domain-intro { margin: 0 0 22px; }
+}
+@media (max-width: 630px) {
+  .trace-tools { flex-direction: column; align-items: stretch; }
+  .trace-events { justify-content: space-between; gap: 6px; }
+  .trace { height: 68px; }
+  .traces { --labels: 34%; }
+  .trace > div { font-size: clamp(12px, 3.5vw, 16px); padding-right: 0; }
+  .trace strong { font-size: 17px; }
+  .trace-playback { font-size: 16px; gap: 14px; }
+  .trajectory-views figcaption { line-height: 1.2; }
+  .trajectory-source { gap: 0; font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

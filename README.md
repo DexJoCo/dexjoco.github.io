@@ -11,6 +11,7 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `scripts/videos.js` - nearby demo video preloading, visible playback, and reduced-motion handling
 - `scripts/navigation.js` - mobile menu state and closing after navigation
 - `scripts/tasks.js` - DexJoCo2 task selection, thumbnail navigation, keyboard and swipe input
+- `scripts/trajectory.js` - linked pipette camera, tactile depth, plunger and liquid readings
 - `scripts/contact.js` - synchronized fingertip simulations, depth maps and measurement readouts
 - `scripts/generation.js` - scene selection, chapter playback, progress and fullscreen controls
 - `scripts/domains.js` - domain randomization selection, captions, playback and fullscreen controls
@@ -34,6 +35,8 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Demo videos | Other native `video` elements follow visibility and reduced-motion preferences |
 | Navigation | `data-navigation` contains `data-nav-toggle` and `data-nav-menu` |
 | Task viewer | `data-task-viewer` contains one `data-task` article per video, a name selector, previous/next controls, and `data-task-picker` |
+| Task design | Each `data-skill` filter selects the articles with a matching skill description |
+| Multimodal trajectory | `data-trajectory` uses a single video, one range input, `data-signal` plots and `data-frame` shortcuts |
 | Fingertip contact | `#fingertip-contact` contains two experiments, a depth selector and an upper plate control |
 | Task generation | `data-generation` contains a shared `data-generation-video` player, chapter buttons with `data-start`, and film links with `data-poster` and `data-description` |
 | Domain randomization | `data-domains` groups video links with `data-poster` and `data-caption` attributes and shares a single `data-domain-video` player |
@@ -64,6 +67,35 @@ Select a preview or open the numbered menu to jump to a task. With a preview
 focused, arrow keys move within the grid and Home/End select the first/last task.
 At widths up to 800px the grid becomes a horizontal strip. Swiping across the
 scene or caption switches tasks. Without JavaScript the videos scroll horizontally.
+
+The task, demonstration and video counts use the [DexJoCo2 release metadata](https://huggingface.co/datasets/DexJoCo/DexJoCo2/tree/b456e431250d480a47ccd13b8ae331f3ff92cbc7/metadata).
+Each of the 1,800 demonstrations has three camera views in each of two replays
+(standard and visually randomized), yielding 10,800 videos. The benchmark figure of
+2,538 asset variants counts variations of simulation assets.
+
+The six filters describe overlapping manipulation skills. They are editorial
+examples, independent of the dataset splits. An article's `data-<skill>` attribute
+both includes it in the filter and describes how it uses that skill. All tasks
+restores the original instructions. The picker, task menu, keyboard and swipes
+navigate only the current selection.
+
+## Multimodal trajectory
+
+The interactive example adapts [DexJoCo2](https://huggingface.co/datasets/DexJoCo/DexJoCo2)
+by DexJoCo2 contributors (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+It uses `pipette_transfer` episode `de8a60f9-d83d-4601-9ffe-1dfd66c25b2e`
+and standard replay `9be648a7-b47f-48ec-ba0e-84ed26d783cd` from the revision above.
+The 743 steps are indexed from zero. Each frame of `pipette-trajectory.mp4`
+combines the resized ego and right wrist views and the Inferno-colored right
+thumb deformation map at the same index. The poster shows frame 500.
+
+At each step, `scripts/trajectory.js` reports the maximum indentation in mm
+across the 240 × 240 right thumb map before color mapping or video compression.
+The other two readings are plunger travel in mm
+(`button_travel_m` × 1,000) and liquid in the tip in µL (`liquid_volumes_ul`
+column 0). The cursor spans the first through last observation timestamps.
+Dragging on any plot, using arrow keys or selecting a phase pauses playback.
+The video loads on demand. Native controls remain available without JavaScript.
 
 ## DexJoCo2 fingertip contact
 
@@ -104,7 +136,7 @@ JavaScript the first film uses native controls and each thumbnail links to its M
 ## DexJoCo2 domain randomization
 
 The `#domain-randomization` section groups four settings used during teleoperation
-and six used during replay and synthesis. Matching MP4 and WebP files live in the
+and six used during replay. Matching MP4 and WebP files live in the
 `domain-randomization/` subfolders of the DexJoCo2 video and poster directories.
 The grouped links in `index.html` also populate the mobile menu and work directly
 without JavaScript.
@@ -124,9 +156,11 @@ rendered card width and CSS gap, so spacing changes do not require script edits.
 On small screens, devices with a coarse primary pointer, reduced-motion settings,
 or data saver enabled, demo videos keep their posters until played. The task and
 MuJoCo videos use native controls in this mode.
-Only one video plays at a time in this mode; leaving the viewport or hiding the page
-pauses playback without automatically resuming. Desktop playback retains visibility-
-based preloading and autoplay. The playback mode is selected when the page loads.
+Demonstrations pause when another starts, when they leave the viewport or when
+the page is hidden. In manual mode they stay paused on return. The original
+MuJoCo demo grids and the interactive trajectory always start paused. Other
+desktop players warm up near the viewport and play once 55% visible. The
+playback mode is selected when the page loads.
 
 Keep the main article grid constrained with `minmax(0, 1fr)` and its children with
 `min-width: 0`; long code blocks must scroll within their own container instead of

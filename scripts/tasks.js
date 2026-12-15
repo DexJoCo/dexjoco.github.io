@@ -12,22 +12,24 @@
   const position = viewer.querySelector("[data-task-position]");
   const status = viewer.querySelector("[data-task-status]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const filters = document.querySelector("[data-filters]");
+  const skills = [...filters.querySelectorAll("[data-skill]")];
+  const skillMenu = filters.querySelector("select");
+  let matches = [];
   let current = 0;
 
+  const instructions = tasks.map(task => task.querySelector(".task-copy p").textContent);
   const previews = tasks.map((task, index) => {
     const title = task.querySelector("h3").textContent;
-    const label = (index + 1) + ". " + title;
-    select.add(new Option(label, index));
 
     const button = document.createElement("button");
     button.type = "button";
     button.title = title;
-    button.setAttribute("aria-label", label);
     const image = new Image();
     image.alt = "";
     image.src = task.querySelector("video").poster;
     button.append(image);
-    button.addEventListener("click", () => show(index));
+    button.addEventListener("click", () => show(matches.indexOf(index)));
     picker.append(button);
     task.hidden = index !== current;
     return button;
@@ -43,7 +45,7 @@
   }
 
   function show(index) {
-    const next = (index + tasks.length) % tasks.length;
+    const next = matches[(index + matches.length) % matches.length];
     if (current !== next) {
       tasks[current].querySelector("video").pause();
       tasks[current].hidden = true;
@@ -51,9 +53,11 @@
       tasks[current].hidden = false;
     }
 
-    select.selectedIndex = current;
-    position.textContent = String(current + 1).padStart(2, "0") + " / " + tasks.length;
-    status.textContent = select.options[current].text;
+    const rank = matches.indexOf(current);
+    select.selectedIndex = rank;
+    position.textContent = String(rank + 1).padStart(2, "0") + " / " + String(matches.length).padStart(2, "0");
+    status.textContent = skillMenu.selectedOptions[0].text
+      + ", " + previews[current].title + ", " + (rank + 1) + " of " + matches.length;
     previews.forEach((button, i) => {
       button.setAttribute("aria-pressed", String(i === current));
       button.tabIndex = i === current ? 0 : -1;
@@ -61,16 +65,42 @@
     centerPreview();
   }
 
+  function filter(skill) {
+    matches = [];
+    select.replaceChildren();
+    tasks.forEach((task, i) => {
+      const match = !skill || skill in task.dataset;
+      previews[i].hidden = !match;
+      if (!match) return;
+      task.querySelector(".task-copy p").textContent = skill ? task.dataset[skill] : instructions[i];
+      matches.push(i);
+      const label = matches.length + ". " + previews[i].title;
+      previews[i].setAttribute("aria-label", label);
+      select.add(new Option(label, i));
+    });
+    skills.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.skill === skill)));
+    skillMenu.value = skill;
+    show(Math.max(0, matches.indexOf(current)));
+  }
+
+  skills.forEach(button => {
+    skillMenu.add(new Option(button.textContent, button.dataset.skill));
+    button.addEventListener("click", () => filter(button.dataset.skill));
+  });
+  skillMenu.addEventListener("change", () => filter(skillMenu.value));
+  filters.hidden = false;
+
   select.addEventListener("change", () => show(select.selectedIndex));
-  viewer.querySelector("[data-task-prev]").addEventListener("click", () => show(current - 1));
-  viewer.querySelector("[data-task-next]").addEventListener("click", () => show(current + 1));
+  viewer.querySelector("[data-task-prev]").addEventListener("click", () => show(matches.indexOf(current) - 1));
+  viewer.querySelector("[data-task-next]").addEventListener("click", () => show(matches.indexOf(current) + 1));
 
   picker.addEventListener("keydown", (event) => {
     const columns = getComputedStyle(picker).gridTemplateColumns.split(" ").length;
-    const keys = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: tasks.length - 1 };
-    if (columns > 1) {
-      keys.ArrowUp = current - columns;
-      keys.ArrowDown = current + columns;
+    const rank = matches.indexOf(current);
+    const keys = { ArrowLeft: rank - 1, ArrowRight: rank + 1, Home: 0, End: matches.length - 1 };
+    if (columns > 1 && matches.length > columns) {
+      keys.ArrowUp = rank - columns;
+      keys.ArrowDown = rank + columns;
     }
     if (!(event.key in keys)) return;
     event.preventDefault();
@@ -92,12 +122,12 @@
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
     start = null;
-    if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) show(current + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) show(matches.indexOf(current) + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
   viewer.querySelector(".task-controls").hidden = false;
   picker.hidden = false;
   viewer.classList.add("is-ready");
-  show(0);
+  filter("");
   window.addEventListener("resize", centerPreview);
 })();

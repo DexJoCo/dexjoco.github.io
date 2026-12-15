@@ -7,35 +7,42 @@
     || window.matchMedia("(max-width: 720px), (pointer: coarse)").matches
     || navigator.connection?.saveData;
 
-  // On phones, keep the poster until the visitor chooses to play a video.
-  if (manualPlayback) {
-    videos.forEach((video) => {
-      video.removeAttribute("autoplay");
-      video.pause();
-      // The two film viewers provide their own playback controls.
-      if (video.matches("[data-domain-video], [data-generation-video]")) video.loop = true;
-      else video.controls = true;
-      video.addEventListener("play", () => {
-        videos.forEach((other) => {
-          if (other !== video && !other.paused) other.pause();
-        });
-      });
-    });
-
-    if ("IntersectionObserver" in window) {
-      const pauseWhenHidden = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) entry.target.pause();
-        });
-      });
-      videos.forEach((video) => pauseWhenHidden.observe(video));
+  // Inspect recorded signals and browse the original demo grids at rest.
+  const autoplay = [];
+  videos.forEach((video) => {
+    if (!manualPlayback && !video.closest("[data-trajectory], .thumb-rail, .vision-strip")) {
+      autoplay.push(video);
+      return;
     }
+    video.removeAttribute("autoplay");
+    video.pause();
+    if (video.closest("[data-trajectory]")) return;
+    if (video.matches("[data-domain-video], [data-generation-video]")) video.loop = true;
+    else video.controls = true;
+  });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) videos.forEach((video) => video.pause());
+  // Don't leave another demonstration playing beside the one being inspected.
+  videos.forEach(video => {
+    video.addEventListener("play", () => {
+      videos.forEach(other => {
+        if (other !== video && !other.paused) other.pause();
+      });
     });
-    return;
+  });
+
+  if ("IntersectionObserver" in window) {
+    const pauseWhenHidden = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) entry.target.pause();
+      });
+    });
+    videos.forEach(video => pauseWhenHidden.observe(video));
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) videos.forEach(video => video.pause());
+  });
+  if (!autoplay.length) return;
 
   // Warm nearby videos without downloading every video on page load.
   const prepareVideo = (video) => {
@@ -53,12 +60,13 @@
         observer.unobserve(entry.target);
       });
     }, { rootMargin: "400px 0px", threshold: 0 });
-    videos.forEach((video) => preloadWhenNear.observe(video));
+    autoplay.forEach((video) => preloadWhenNear.observe(video));
   } else {
-    videos.forEach(prepareVideo);
+    autoplay.forEach(prepareVideo);
   }
 
   if ("IntersectionObserver" in window) {
+    const threshold = 0.55;
     const visibleVideos = new Set();
     const resume = (video) => {
       if (!document.hidden && !video.hasAttribute("data-user-paused")) video.play().catch(() => {});
@@ -66,7 +74,6 @@
     const playWhenVisible = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target;
-        const threshold = video.hasAttribute("data-generation-video") ? 0.5 : 0.1;
         if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
           if (visibleVideos.has(video)) return;
           visibleVideos.add(video);
@@ -77,15 +84,11 @@
           video.pause();
         }
       });
-    }, { threshold: [0.1, 0.5] });
-    videos.forEach((video) => playWhenVisible.observe(video));
+    }, { threshold });
+    autoplay.forEach((video) => playWhenVisible.observe(video));
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        videos.forEach((video) => video.pause());
-      } else {
-        visibleVideos.forEach(resume);
-      }
+      if (!document.hidden) visibleVideos.forEach(resume);
     });
   }
 })();
