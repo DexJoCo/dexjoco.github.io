@@ -201,7 +201,7 @@ h1 {
 .dataset-heading { justify-content: space-between; gap: 20px; margin-bottom: clamp(30px, 3vw, 54px); }
 .dataset-heading h2 { font-size: clamp(36px, 3.6vw, 58px); }
 .dataset-heading p { font-size: clamp(16px, 1.3vw, 21px); color: var(--ink); white-space: nowrap; }
-.dataset-heading span {
+.dataset-heading p span {
   display: inline-block;
   width: .32em;
   height: .32em;
@@ -246,7 +246,7 @@ h1 {
   font-weight: 560;
   font-variant-numeric: tabular-nums;
 }
-.task-index select {
+.task-index select, .domain-choice select {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -255,7 +255,7 @@ h1 {
   opacity: 0;
   font: 16px "DM Sans", Arial, sans-serif;
 }
-.task-index:focus-within { outline: 3px solid #b94500; outline-offset: 4px; }
+.task-index:focus-within, .domain-choice:focus-within { outline: 3px solid #b94500; outline-offset: 4px; }
 .task-copy { grid-area: caption; padding: 22px 0; }
 .task-copy h3 {
   max-width: 21ch;
@@ -300,6 +300,94 @@ h1 {
 @media (min-width: 801px) and (min-aspect-ratio: 5/3) {
   .dataset { padding-top: 1.6vw; }
   .dataset-heading { margin-bottom: 1.6vw; }
+}
+
+/* DexJoCo2 domain randomization */
+.domains {
+  padding: clamp(40px, 4.2vw, 76px) 0 var(--space);
+  border-top: 1px solid var(--line);
+}
+.domain-nav:not([hidden]), .domain-playback:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+[data-domain-count] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.domain-nav [data-domain-count] { margin-right: 16px; }
+.domain-choice, .domain-playback [data-domain-count] { display: none; }
+.domain-layout {
+  display: grid;
+  grid-template-columns: minmax(258px, 25%) minmax(0, 1fr);
+  gap: 5%;
+}
+.domain-index { counter-reset: setting; }
+.domain-index h3 { font-size: clamp(20px, 1.65vw, 26px); }
+.domain-index section + section { margin-top: clamp(22px, 2.2vw, 38px); }
+.domain-index ol { list-style: none; margin: 12px 0 0; padding: 0; }
+.domain-index a {
+  display: flex;
+  align-items: center;
+  min-height: clamp(40px, 3.2vw, 50px);
+  gap: 12px;
+  font-size: clamp(17px, 1.35vw, 21px);
+  color: var(--secondary);
+  counter-increment: setting;
+}
+.domain-index a::before {
+  content: counter(setting, decimal-leading-zero);
+  flex: 0 0 1.5em;
+  font-size: .84em;
+  font-variant-numeric: tabular-nums;
+}
+.domain-index a[aria-current] { font-weight: 630; color: var(--ink); }
+.domain-index a[aria-current]::before { color: #d65000; }
+.domain-index a[aria-current]::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.domain-media { align-self: center; min-width: 0; }
+.domain-media video { aspect-ratio: 16 / 9; background: var(--stage); cursor: pointer; }
+.domain-media figcaption {
+  margin: 10px 0 0;
+  text-align: left;
+  color: var(--secondary);
+  font-size: clamp(17px, 1.33vw, 21px);
+  font-weight: 440;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+  min-height: 2.9em;
+}
+.domain-playback { margin: 6px -10px 0; }
+.domain-playback button:not([hidden]) { display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
+.domain-playback .is-playing .play-symbol,
+.domain-playback button:not(.is-playing) .pause-symbol { display: none; }
+.domain-playback input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(to right, var(--orange) var(--played, 0%), var(--line) var(--played, 0%)) center / 100% 3px no-repeat;
+}
+.domain-playback input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.domain-playback input::-moz-range-thumb { background: var(--orange); border: 0; }
+@media (hover: hover) {
+  .domain-index a:hover, .domain-playback button:hover { color: #bf4900; }
 }
 
 /* MuJoCo benchmark */

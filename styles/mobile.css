@@ -46,6 +46,25 @@
   .task-copy h3 { max-width: none; font-size: clamp(24px, 6.7vw, 34px); }
   .task-copy p { margin-top: 10px; }
   .dataset-notes { grid-template-columns: 1fr; row-gap: 12px; margin-top: 28px; padding-top: 22px; }
+  .domains { padding-top: 34px; }
+  .domains .dataset-heading { margin-bottom: 14px; }
+  .domain-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .domain-nav { margin-top: 18px; }
+  .domains.is-ready .domain-index, .domain-nav [data-domain-count] { display: none; }
+  .domain-playback [data-domain-count] { display: block; font-size: 16px; margin-left: 6px; }
+  .domain-choice {
+    display: flex;
+    position: relative;
+    align-items: center;
+    margin-right: auto;
+    min-height: 44px;
+    gap: 7px;
+    font-size: clamp(17px, 4.6vw, 21px);
+    font-weight: 590;
+    line-height: 1.15;
+  }
+  .domain-choice .arrow { color: #d65000; }
+  .domain-media figcaption { margin-top: 2px; }
   .benchmark-intro img { width: min(62%, 285px); }
   .benchmark-intro p { margin: 20px 0 24px; }
   .split { gap: 34px; }

@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="styles/mobile.css">
   <script defer src="scripts/intro.js"></script>
   <script defer src="scripts/tasks.js"></script>
+  <script defer src="scripts/domains.js"></script>
   <script defer src="scripts/videos.js"></script>
   <script defer src="scripts/navigation.js"></script>
   <script defer src="scripts/coming-soon.js"></script>
@@ -276,6 +277,106 @@
       <div class="dataset-notes">
         <p>Each trajectory pairs multi-view images, robot states and actions with fingertip tactile data.</p>
         <p>Conversion tools support the <strong>native DexJoCo2 format</strong>, <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3" target="_blank" rel="noopener">LeRobotDataset v3.0<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a> and <a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">Open-X-Tactile (OXT)<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>.</p>
+      </div>
+    </section>
+
+    <section class="wrap domains" id="domain-randomization" aria-labelledby="domains-title" data-domains>
+      <header class="dataset-heading">
+        <h2 id="domains-title">Domain <em>randomization</em></h2>
+        <div class="domain-nav" hidden>
+          <span data-domain-count></span>
+          <label class="domain-choice">
+            <span data-domain-name></span>
+            <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            <select aria-label="Choose a randomization setting"></select>
+          </label>
+          <button class="thumb-arrow" type="button" data-domain-prev aria-label="Previous setting"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg></button>
+          <button class="thumb-arrow" type="button" data-domain-next aria-label="Next setting"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+      </header>
+      <div class="domain-layout">
+        <div class="domain-index">
+          <section>
+            <h3>Teleoperation</h3>
+            <ol start="1">
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/01-initial-pose.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/01-initial-pose.webp"
+                   data-caption="The initial positions and orientations of task objects vary across demonstrations.">Initial pose</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/02-relative-layout.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/02-relative-layout.webp"
+                   data-caption="Objects are rearranged to vary their positions relative to one another.">Relative layout</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/03-surface-height.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/03-surface-height.webp"
+                   data-caption="The height of the work surface varies relative to the robot base.">Surface height</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/04-physical-parameters.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/04-physical-parameters.webp"
+                   data-caption="Mechanically coupled parameters are perturbed together around their nominal values.">Physical parameters</a>
+              </li>
+            </ol>
+          </section>
+          <section>
+            <h3>Replay and synthesis</h3>
+            <ol start="5">
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/05-object-appearance.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/05-object-appearance.webp"
+                   data-caption="For each core object, the original appearance and ten alternatives are equally likely.">Object appearance</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/06-tabletop-texture.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/06-tabletop-texture.webp"
+                   data-caption="The same motion is rendered with different tabletop textures.">Tabletop texture</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/07-background-appearance.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/07-background-appearance.webp"
+                   data-caption="The same task is rendered against different backgrounds.">Background appearance</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/08-indoor-lighting.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/08-indoor-lighting.webp"
+                   data-caption="The scene is rendered under different lighting conditions, including variations in color temperature.">Indoor lighting</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/09-camera-pose.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/09-camera-pose.webp"
+                   data-caption="Camera positions and orientations vary around their recorded poses.">Camera pose</a>
+              </li>
+              <li>
+                <a href="assets/video/dexjoco2/domain-randomization/10-instruction-wording.mp4"
+                   data-poster="assets/image/video-posters/dexjoco2/domain-randomization/10-instruction-wording.webp"
+                   data-caption="Task instructions are rephrased while preserving the original goal and constraints.">Instruction wording</a>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <figure class="domain-media">
+          <video data-domain-video muted controls playsinline preload="none" width="1600" height="900"
+                 poster="assets/image/video-posters/dexjoco2/domain-randomization/01-initial-pose.webp"
+                 src="assets/video/dexjoco2/domain-randomization/01-initial-pose.mp4"
+                 aria-label="Initial pose" aria-describedby="domain-caption"></video>
+          <div class="domain-playback" hidden>
+            <button type="button" data-domain-play aria-label="Play video">
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="play-symbol" d="M6 4 19 12 6 20Z" fill="currentColor"/>
+                <path class="pause-symbol" d="M8 5v14M16 5v14" stroke-width="3.5"/>
+              </svg>
+            </button>
+            <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Video position">
+            <span data-domain-count></span>
+            <button type="button" data-domain-fullscreen aria-label="View fullscreen">
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+            </button>
+          </div>
+          <figcaption id="domain-caption">The initial positions and orientations of task objects vary across demonstrations.</figcaption>
+        </figure>
       </div>
     </section>
 

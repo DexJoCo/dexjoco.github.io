@@ -8,12 +8,13 @@
     || navigator.connection?.saveData;
 
   // On phones, keep the poster until the visitor chooses to play a video.
-  // This also preserves the native pause, seeking, and fullscreen controls.
   if (manualPlayback) {
     videos.forEach((video) => {
       video.removeAttribute("autoplay");
       video.pause();
-      video.controls = true;
+      // The domain viewer keeps its controls below the diagrams.
+      if (video.hasAttribute("data-domain-video")) video.loop = true;
+      else video.controls = true;
       video.addEventListener("play", () => {
         videos.forEach((other) => {
           if (other !== video && !other.paused) other.pause();
@@ -59,13 +60,16 @@
 
   if ("IntersectionObserver" in window) {
     const visibleVideos = new Set();
+    const resume = (video) => {
+      if (!document.hidden && !video.hasAttribute("data-user-paused")) video.play().catch(() => {});
+    };
     const playWhenVisible = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target;
         if (entry.isIntersecting && entry.intersectionRatio >= 0.1) {
           visibleVideos.add(video);
           prepareVideo(video);
-          if (!document.hidden) video.play().catch(() => {});
+          resume(video);
         } else {
           visibleVideos.delete(video);
           video.pause();
@@ -78,7 +82,7 @@
       if (document.hidden) {
         videos.forEach((video) => video.pause());
       } else {
-        visibleVideos.forEach((video) => video.play().catch(() => {}));
+        visibleVideos.forEach(resume);
       }
     });
   }

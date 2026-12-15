@@ -11,6 +11,7 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `scripts/videos.js` - nearby demo video preloading, visible playback, and reduced-motion handling
 - `scripts/navigation.js` - mobile menu state and closing after navigation
 - `scripts/tasks.js` - DexJoCo2 task selection, thumbnail navigation, keyboard and swipe input
+- `scripts/domains.js` - domain randomization selection, captions, playback and fullscreen controls
 - `scripts/carousels.js` - MuJoCo demo carousel scrolling and arrow availability
 - `scripts/coming-soon.js` - temporary notice for links marked `data-coming-soon`
 - `scripts/citation.js` - BibTeX clipboard action and result feedback
@@ -31,6 +32,7 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Demo videos | Other native `video` elements follow visibility and reduced-motion preferences |
 | Navigation | `data-navigation` contains `data-nav-toggle` and `data-nav-menu` |
 | Task viewer | `data-task-viewer` contains one `data-task` article per video, a name selector, previous/next controls, and `data-task-picker` |
+| Domain randomization | `data-domains` groups video links with `data-poster` and `data-caption` attributes and shares a single `data-domain-video` player |
 | Carousels | `data-carousel` contains `data-carousel-viewport`, `data-carousel-prev`, `data-carousel-next`, and cards marked `data-carousel-item`; optional `data-carousel-status` shows the current position |
 | Coming soon | `data-coming-soon` links display the shared `data-coming-soon-toast` status element |
 | Citations | `data-citation` contains a `data-copy-bibtex` button and `data-bibtex` code element |
@@ -59,6 +61,20 @@ focused, arrow keys move within the grid and Home/End select the first/last task
 At widths up to 800px the grid becomes a horizontal strip. Swiping across the
 scene or caption switches tasks. Without JavaScript the videos scroll horizontally.
 
+## DexJoCo2 domain randomization
+
+The `#domain-randomization` section groups four settings used during teleoperation
+and six used during replay and synthesis. Matching MP4 and WebP files live in the
+`domain-randomization/` subfolders of the DexJoCo2 video and poster directories.
+The grouped links in `index.html` also populate the mobile menu and work directly
+without JavaScript.
+
+On desktop the player advances through the clips while visible until the viewer
+chooses a setting using the list, menu or arrows. Each selection then loops until
+the next selection or a page reload. Scrolling away and back preserves the selection
+and any explicit pause. In manual playback mode the first clip also loops when
+started. Controls sit below the frame to keep diagrams and labels visible.
+
 ## Mobile behavior
 
 The original benchmark demo rows also support touch,
@@ -66,7 +82,8 @@ buttons, and arrow keys when their viewport is focused. Carousel steps use the
 rendered card width and CSS gap, so spacing changes do not require script edits.
 
 On small screens, devices with a coarse primary pointer, reduced-motion settings,
-or data saver enabled, demo videos keep their posters and native controls until played.
+or data saver enabled, demo videos keep their posters until played. The task and
+MuJoCo videos use native controls in this mode.
 Only one video plays at a time in this mode; leaving the viewport or hiding the page
 pauses playback without automatically resuming. Desktop playback retains visibility-
 based preloading and autoplay. The playback mode is selected when the page loads.
