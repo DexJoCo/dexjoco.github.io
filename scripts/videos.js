@@ -12,8 +12,8 @@
     videos.forEach((video) => {
       video.removeAttribute("autoplay");
       video.pause();
-      // The domain viewer keeps its controls below the diagrams.
-      if (video.hasAttribute("data-domain-video")) video.loop = true;
+      // The two film viewers provide their own playback controls.
+      if (video.matches("[data-domain-video], [data-generation-video]")) video.loop = true;
       else video.controls = true;
       video.addEventListener("play", () => {
         videos.forEach((other) => {
@@ -66,7 +66,9 @@
     const playWhenVisible = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.1) {
+        const threshold = video.hasAttribute("data-generation-video") ? 0.5 : 0.1;
+        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+          if (visibleVideos.has(video)) return;
           visibleVideos.add(video);
           prepareVideo(video);
           resume(video);
@@ -75,7 +77,7 @@
           video.pause();
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: [0.1, 0.5] });
     videos.forEach((video) => playWhenVisible.observe(video));
 
     document.addEventListener("visibilitychange", () => {

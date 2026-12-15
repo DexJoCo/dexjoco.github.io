@@ -20,13 +20,14 @@
   <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="styles/mobile.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="styles/mobile.css?v=5">
   <script defer src="scripts/intro.js"></script>
   <script defer src="scripts/tasks.js"></script>
   <script defer src="scripts/contact.js?v=2"></script>
+  <script defer src="scripts/generation.js"></script>
   <script defer src="scripts/domains.js"></script>
-  <script defer src="scripts/videos.js"></script>
+  <script defer src="scripts/videos.js?v=2"></script>
   <script defer src="scripts/navigation.js"></script>
   <script defer src="scripts/coming-soon.js"></script>
   <script defer src="scripts/carousels.js"></script>
@@ -362,6 +363,90 @@
       </div>
       <p class="thin-case contact-result">On the 0.76 mm plate, TacMap misses <strong>58.5%</strong> of the reference contact pixels. TacMap-LI detects all <span>9,838</span>.</p>
       <p class="far-case contact-result" aria-live="polite" aria-atomic="true">A 2 mm plate sits 0.20 mm above the finger. TacMap reports <strong>1,888 false contacts</strong> in the test region. TacMap-LI rejects them all and retains all 4,550 true contact pixels.</p>
+    </section>
+
+    <section class="wrap generation" id="task-generation" aria-labelledby="generation-title" data-generation>
+      <header class="dataset-heading">
+        <h2 id="generation-title">Automated task <em>generation</em></h2>
+      </header>
+      <p class="generation-intro">A scene generation agent builds the environment from text and images and assigns physical properties in Isaac Sim.</p>
+      <div class="generation-layout">
+        <label class="generation-choice" hidden>
+          <span></span>
+          <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          <select aria-label="Choose a task generation film"></select>
+        </label>
+        <figure class="generation-player">
+          <video data-generation-video muted controls playsinline preload="none" width="1280" height="720"
+                 poster="assets/image/video-posters/dexjoco2/task-generation/microwave.webp"
+                 src="assets/video/dexjoco2/task-generation/microwave.mp4"
+                 aria-label="Heat Food in the Microwave. The tongs lift the bun and place it inside the microwave before the door closes." aria-describedby="generation-caption"></video>
+          <div class="generation-controls" hidden>
+            <button type="button" class="generation-play" aria-label="Play video">
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="play-symbol" d="M6 4 19 12 6 20Z" fill="currentColor"/>
+                <path class="pause-symbol" d="M8 5v14M16 5v14" stroke-width="3.5"/>
+              </svg>
+            </button>
+            <div class="generation-chapters" role="group" aria-label="Film chapters">
+              <button type="button" data-start="0">Room structure</button>
+              <button type="button" data-start="4.2">Workspace layout</button>
+              <button type="button" data-start="8.533">Scene props</button>
+              <button type="button" data-start="12.1">Core assets</button>
+              <button type="button" data-start="16.4">Interaction</button>
+            </div>
+            <button type="button" class="generation-fullscreen" aria-label="View fullscreen">
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+            </button>
+          </div>
+          <figcaption id="generation-caption">Each film reconstructs the four layers of a scene, then replays object motion from a human demonstration.</figcaption>
+        </figure>
+        <nav class="generation-films" aria-label="Task generation films">
+          <a href="assets/video/dexjoco2/task-generation/microwave.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/microwave.webp"
+             data-description="The tongs lift the bun and place it inside the microwave before the door closes." aria-current="true">
+            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/microwave-thumb.webp" alt="">
+            <span>Heat Food in the Microwave</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/pipette.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/pipette.webp"
+             data-description="The pipette transfers liquid between beakers, and the mixture turns dark blue.">
+            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/pipette-thumb.webp" alt="">
+            <span>Transfer Liquid with a Pipette</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/card-reader.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/card-reader.webp"
+             data-description="The card slides through the reader and the display confirms the swipe.">
+            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/card-reader-thumb.webp" alt="">
+            <span>Swipe the Bank Card</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/usb-drive.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/usb-drive.webp"
+             data-description="The laptop displays a notification when the drive is fully inserted.">
+            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/usb-drive-thumb.webp" alt="">
+            <span>Insert the USB Drive</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/power-drill.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/power-drill.webp"
+             data-description="The drill aligns with the screw and drives it into the workpiece.">
+            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/power-drill-thumb.webp" alt="">
+            <span>Drive a Screw with a Power Drill</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/phone.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/phone.webp"
+             data-description="The phone wakes, registers three taps and displays the home screen.">
+            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/phone-thumb.webp" alt="">
+            <span>Unlock the Phone</span>
+          </a>
+          <a href="assets/video/dexjoco2/task-generation/mouse.mp4"
+             data-poster="assets/image/video-posters/dexjoco2/task-generation/mouse.webp"
+             data-description="The mouse moves onto the pad and a left click wakes the monitor.">
+            <img loading="lazy" width="320" height="180" src="assets/image/video-posters/dexjoco2/task-generation/mouse-thumb.webp" alt="">
+            <span>Move and Click the Mouse</span>
+          </a>
+        </nav>
+      </div>
+      <p class="generation-verification">Each task defines success through object states and contacts. We test these criteria in PhysX against both successful and failed trials.</p>
     </section>
 
     <section class="wrap domains" id="domain-randomization" aria-labelledby="domains-title" data-domains>

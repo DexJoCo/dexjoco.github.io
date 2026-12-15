@@ -12,6 +12,7 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `scripts/navigation.js` - mobile menu state and closing after navigation
 - `scripts/tasks.js` - DexJoCo2 task selection, thumbnail navigation, keyboard and swipe input
 - `scripts/contact.js` - synchronized fingertip simulations, depth maps and measurement readouts
+- `scripts/generation.js` - scene selection, chapter playback, progress and fullscreen controls
 - `scripts/domains.js` - domain randomization selection, captions, playback and fullscreen controls
 - `scripts/carousels.js` - MuJoCo demo carousel scrolling and arrow availability
 - `scripts/coming-soon.js` - temporary notice for links marked `data-coming-soon`
@@ -34,6 +35,7 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Navigation | `data-navigation` contains `data-nav-toggle` and `data-nav-menu` |
 | Task viewer | `data-task-viewer` contains one `data-task` article per video, a name selector, previous/next controls, and `data-task-picker` |
 | Fingertip contact | `#fingertip-contact` contains two experiments, a depth selector and an upper plate control |
+| Task generation | `data-generation` contains a shared `data-generation-video` player, chapter buttons with `data-start`, and film links with `data-poster` and `data-description` |
 | Domain randomization | `data-domains` groups video links with `data-poster` and `data-caption` attributes and shares a single `data-domain-video` player |
 | Carousels | `data-carousel` contains `data-carousel-viewport`, `data-carousel-prev`, `data-carousel-next`, and cards marked `data-carousel-item`; optional `data-carousel-status` shows the current position |
 | Coming soon | `data-coming-soon` links display the shared `data-coming-soon-toast` status element |
@@ -85,6 +87,19 @@ before display filtering. In the far-side experiment the 1,888 false contacts
 refer to the selected region clear of the lower plate. Removing the upper plate
 leaves the reference and TacMap-LI unchanged. The resulting TacMap depths equal
 the TacMap-LI depths, so these views share one image.
+
+## DexJoCo2 task generation
+
+The seven films in `assets/video/dexjoco2/task-generation/` illustrate how scenes
+are assembled in four layers. Each ends with object motion replayed from a human
+demonstration. The chapter buttons share the same start times (in seconds) across
+all films. Keep these cuts aligned when replacing a film. Matching posters and
+`-thumb.webp` previews live in `assets/image/video-posters/dexjoco2/task-generation/`.
+
+On desktop the player advances through the films while visible. Selecting a
+thumbnail or a task in the mobile menu loops that film. Selecting a chapter
+plays it once and holds the final frame. Play continues from there. Without
+JavaScript the first film uses native controls and each thumbnail links to its MP4.
 
 ## DexJoCo2 domain randomization
 
