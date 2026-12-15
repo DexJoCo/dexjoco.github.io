@@ -17,16 +17,15 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `scripts/generation.js` - scene selection, chapter playback, progress and fullscreen controls
 - `scripts/domains.js` - domain randomization selection, captions, playback and fullscreen controls
 - `scripts/carousels.js` - MuJoCo demo carousel scrolling and arrow availability
-- `scripts/coming-soon.js` - temporary notice for links marked `data-coming-soon`
 - `scripts/citation.js` - BibTeX clipboard action and result feedback
 - `assets/` - images, videos, and the locally hosted DM Sans font with its SIL Open Font License
 
 ## Interaction modules
 
-Each script initializes independently after the HTML is parsed (`defer`) and keeps
-its state inside a private closure. There are no shared globals, script ordering
-dependencies, runtime imports, or build requirements. Classic scripts preserve
-direct `file://` preview as well as GitHub Pages hosting.
+Deferred scripts run in document order after the HTML is parsed. The task viewer
+initializes before the shared player wraps the videos. The playback policy then
+observes the resulting layout. The site works both from `file://` and on GitHub
+Pages without a build step.
 
 Use `data-*` attributes for behavior and CSS classes for presentation:
 
@@ -41,14 +40,11 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Fingertip contact | `#fingertip-contact` contains two experiments, a depth selector and an upper plate control |
 | Task generation | `data-generation` contains a shared `data-generation-video` player, chapter buttons with `data-start`, and film links with `data-poster` and `data-description` |
 | Domain randomization | `data-domains` groups video links with `data-poster` and `data-caption` attributes and shares a single `data-domain-video` player |
-| Carousels | `data-carousel` contains `data-carousel-viewport`, `data-carousel-prev`, `data-carousel-next`, and cards marked `data-carousel-item`; optional `data-carousel-status` shows the current position |
-| Coming soon | `data-coming-soon` links display the shared `data-coming-soon-toast` status element |
+| Carousels | `data-carousel` contains `data-carousel-viewport`, `data-carousel-prev`, `data-carousel-next`, and cards marked `data-carousel-item` |
 | Citations | `data-citation` contains a `data-copy-bibtex` button and `data-bibtex` code element |
 
-Navigation, carousel, and citation state is scoped to each component, so additional
-instances can be added independently. Missing component markup is skipped. Keep
-content in HTML so it remains available without JavaScript; add new behavior in a
-separate script and declare it with `defer` in `index.html`.
+Keep content in HTML so it remains available without JavaScript. Each carousel
+and citation manages its own state.
 
 ## Opening film
 
@@ -125,6 +121,8 @@ frames. The lossless `depth-maps.webp` sheet has 16 depth samples per row group,
 with three rows for the reference, TacMap and TacMap-LI. Each 152 × 104 tile
 starts at (66, 66) in the original 240 × 240 sensor grid. Update the counts
 in `scripts/contact.js` alongside the sheet if these experiments change.
+At 2.00 mm, the reference and TacMap-LI fallback images are identical and
+share `200-reference.png`. The interactive views use separate sensor rows.
 
 Keep the depth maps and the scale together. They use the same quantized Inferno
 palette as the task videos. The counts use the raw depths at a 0.01 mm threshold,
@@ -168,8 +166,8 @@ rendered card width and CSS gap, so spacing changes do not require script edits.
 
 On small screens and devices with a coarse pointer, reduced motion, data saver
 or a reported connection of 3G or slower, demos wait for manual playback.
-The shared player keeps
-controls above the task tactile maps and at the lower left on MuJoCo videos.
+The shared player keeps controls above the task tactile maps and at the lower
+left on MuJoCo videos.
 Use the left and right arrows on a focused demo seek bar to move by one second.
 The MuJoCo overview includes a sound toggle.
 Native controls remain available without JavaScript.

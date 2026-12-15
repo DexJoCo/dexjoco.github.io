@@ -1129,4 +1129,3 @@ sup { font-size: .68em; }
 }
 .site-footer .wrap { padding-block: 54px; display: flex; align-items: center; gap: 32px; font-size: 17px; }
 .site-footer .brand { margin-right: auto; }
-.coming-soon-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; padding: 12px 24px; font-size: 17px; }

@@ -25,7 +25,7 @@
   <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <link rel="stylesheet" href="styles/mobile.css?v=7">
   <script defer src="scripts/intro.js?v=2"></script>
   <script defer src="scripts/tasks.js?v=4"></script>
@@ -36,8 +36,7 @@
   <script defer src="scripts/player.js?v=2"></script>
   <script defer src="scripts/videos.js?v=5"></script>
   <script defer src="scripts/navigation.js?v=3"></script>
-  <script defer src="scripts/coming-soon.js"></script>
-  <script defer src="scripts/carousels.js"></script>
+  <script defer src="scripts/carousels.js?v=2"></script>
   <script defer src="scripts/citation.js?v=3"></script>
 </head>
 <body>
@@ -584,7 +583,7 @@
           <figcaption>TacMap</figcaption>
         </figure>
         <figure>
-          <img class="thin-case" data-map="tacmap-li" src="assets/image/dexjoco2/fingertip-contact/200-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI detects the entire reference contact patch.">
+          <img class="thin-case" data-map="tacmap-li" src="assets/image/dexjoco2/fingertip-contact/200-reference.png" width="240" height="240" loading="lazy" alt="TacMap-LI detects the entire reference contact patch.">
           <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI excludes the far plate and retains the intended contact.">
           <figcaption>TacMap-LI</figcaption>
         </figure>
@@ -806,7 +805,7 @@
                     </article>
                   </div>
                 </div>
-                <button class="thumb-arrow thumb-arrow-next" type="button" data-carousel-next aria-label="Scroll single-arm demos right"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+                <button class="thumb-arrow" type="button" data-carousel-next aria-label="Scroll single-arm demos right"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
               </div>
             </div>
 
@@ -855,7 +854,7 @@
                     </article>
                   </div>
                 </div>
-                <button class="thumb-arrow thumb-arrow-next" type="button" data-carousel-next aria-label="Scroll bimanual demos right"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+                <button class="thumb-arrow" type="button" data-carousel-next aria-label="Scroll bimanual demos right"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
               </div>
             </div>
           </section>
@@ -867,19 +866,19 @@
             <p>Gloves capture finger movements while trackers follow the wrists. A self-supervised MLP maps human fingertip motion to the Allegro Hand in real time. The full setup costs about $2,300.</p>
           </div>
           <div class="robot-grid">
-            <figure class="device-card">
+            <figure>
               <img src="assets/image/system/rokoko-smartgloves.png" alt="Rokoko Smartgloves" loading="lazy" decoding="async">
               <figcaption>Rokoko Smartgloves</figcaption>
             </figure>
-            <figure class="device-card">
+            <figure>
               <img src="assets/image/system/htc-vive-trackers.png" alt="HTC Vive Trackers" loading="lazy" decoding="async">
               <figcaption>HTC Vive Tracker</figcaption>
             </figure>
-            <figure class="device-card">
+            <figure>
               <img src="assets/image/system/htc-base-stations.png" alt="HTC Base Stations" loading="lazy" decoding="async">
               <figcaption>HTC Base Station</figcaption>
             </figure>
-            <figure class="device-card">
+            <figure>
               <img src="assets/image/system/3d-printed-connector.png" alt="3D-printed wrist mount connector" loading="lazy" decoding="async">
               <figcaption>3D-printed connector</figcaption>
             </figure>
@@ -925,34 +924,34 @@
           </section>
         </section>
 
-        <section class="split evaluation-block" aria-labelledby="evaluation">
+        <section class="split" aria-labelledby="evaluation">
           <div>
             <h2 id="evaluation">Policy evaluation</h2>
             <p>DexJoCo measures task success under changes in object placement and visual conditions. Two-handed tasks and precise contact remain difficult across models.</p>
           </div>
           <div class="scoreboard">
             <div class="score-row">
-              <span class="score-name">DP-Transformer</span>
+              <span>DP-Transformer</span>
               <div class="score-bar"><span style="width: 50.4%;"></span></div>
               <strong>50.4%</strong>
             </div>
             <div class="score-row">
-              <span class="score-name">DP-CNN</span>
+              <span>DP-CNN</span>
               <div class="score-bar"><span style="width: 47.6%;"></span></div>
               <strong>47.6%</strong>
             </div>
             <div class="score-row">
-              <span class="score-name">ACT</span>
+              <span>ACT</span>
               <div class="score-bar"><span style="width: 35.5%;"></span></div>
               <strong>35.5%</strong>
             </div>
             <div class="score-row">
-              <span class="score-name">π0.5</span>
+              <span>π0.5</span>
               <div class="score-bar"><span style="width: 52.5%;"></span></div>
               <strong>52.5%</strong>
             </div>
             <div class="score-row">
-              <span class="score-name">GR00T-N1.5</span>
+              <span>GR00T-N1.5</span>
               <div class="score-bar"><span style="width: 40.2%;"></span></div>
               <strong>40.2%</strong>
             </div>
@@ -990,7 +989,7 @@
         <article id="cite-dexjoco" aria-labelledby="dexjoco-reference">
           <h3 class="publication-title" id="dexjoco-reference"><a href="https://arxiv.org/pdf/2605.16257v2" target="_blank" rel="noopener">DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
           <div class="authors">
-            <span class="author-list">
+            <span>
               Hanwen Wang<sup>1,*</sup>,
               Weizhi Zhao<sup>1,*</sup>,
               Xiangyu Wang<sup>1,*</sup>,
@@ -1046,7 +1045,6 @@
       <a class="text-link" href="#top">Back to top<svg class="arrow up" aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
-  <div data-coming-soon-toast class="coming-soon-toast" role="status" aria-live="polite" hidden>Coming soon</div>
   <script data-goatcounter="https://dexjoco.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>
