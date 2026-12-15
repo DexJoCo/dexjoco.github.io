@@ -74,6 +74,38 @@
   .site-footer a[href^="mailto:"] { order: 1; width: 100%; }
 }
 
+@media (max-width: 980px) {
+  .contact-settings { flex-wrap: wrap; }
+  .depth-control { width: 100%; }
+  .contact-scale { flex: 1; min-width: min(100%, 362px); }
+  .depth-ramp { flex: 1; }
+}
+@media (max-width: 800px) {
+  .contact { padding-block: 34px; }
+  .contact .dataset-heading { margin-bottom: 16px; }
+  .contact-switch { margin-top: 12px; gap: 20px; }
+  .contact-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; margin-block: 24px; }
+  .contact-setup { aspect-ratio: 1; }
+  .contact-panels figcaption { font-size: clamp(15px, 4.2vw, 19px); margin-top: 8px; }
+  .contact label, .contact-settings { font-size: 16px; }
+  .contact-settings { gap: 22px; }
+  .contact-settings > * { width: 100%; }
+  .contact-steps:not([hidden]) { flex-wrap: wrap; }
+  .contact-steps label { flex: 1; max-width: 66px; }
+  .contact-result { margin-top: 16px; padding-top: 16px; }
+}
+@media (max-width: 440px) {
+  .contact-switch { gap: 14px; }
+  .contact-switch label { font-size: clamp(15px, 4.2vw, 17px); }
+  .indentation:not([hidden]) { grid-template-columns: 1fr auto; }
+  .indentation label { justify-self: start; min-height: 24px; }
+  .indentation [data-depth-reading] { grid-column: 2; }
+  .indentation input { grid-area: 2 / 1 / 3 / -1; }
+  .contact-scale { gap: 12px; }
+  .contact-scale > span { max-width: 8em; line-height: 1.2; }
+  .depth-ramp { font-size: 14px; }
+}
+
 @media (max-width: 720px) {
   .brand { width: 115px; }
   .nav-toggle {

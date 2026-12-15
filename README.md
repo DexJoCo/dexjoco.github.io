@@ -11,6 +11,7 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `scripts/videos.js` - nearby demo video preloading, visible playback, and reduced-motion handling
 - `scripts/navigation.js` - mobile menu state and closing after navigation
 - `scripts/tasks.js` - DexJoCo2 task selection, thumbnail navigation, keyboard and swipe input
+- `scripts/contact.js` - synchronized fingertip simulations, depth maps and measurement readouts
 - `scripts/domains.js` - domain randomization selection, captions, playback and fullscreen controls
 - `scripts/carousels.js` - MuJoCo demo carousel scrolling and arrow availability
 - `scripts/coming-soon.js` - temporary notice for links marked `data-coming-soon`
@@ -32,6 +33,7 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Demo videos | Other native `video` elements follow visibility and reduced-motion preferences |
 | Navigation | `data-navigation` contains `data-nav-toggle` and `data-nav-menu` |
 | Task viewer | `data-task-viewer` contains one `data-task` article per video, a name selector, previous/next controls, and `data-task-picker` |
+| Fingertip contact | `#fingertip-contact` contains two experiments, a depth selector and an upper plate control |
 | Domain randomization | `data-domains` groups video links with `data-poster` and `data-caption` attributes and shares a single `data-domain-video` player |
 | Carousels | `data-carousel` contains `data-carousel-viewport`, `data-carousel-prev`, `data-carousel-next`, and cards marked `data-carousel-item`; optional `data-carousel-status` shows the current position |
 | Coming soon | `data-coming-soon` links display the shared `data-coming-soon-toast` status element |
@@ -60,6 +62,29 @@ Select a preview or open the numbered menu to jump to a task. With a preview
 focused, arrow keys move within the grid and Home/End select the first/last task.
 At widths up to 800px the grid becomes a horizontal strip. Swiping across the
 scene or caption switches tasks. Without JavaScript the videos scroll horizontally.
+
+## DexJoCo2 fingertip contact
+
+The 0.76 mm plate slider moves continuously from 0.25 to 2.00 mm. The readout,
+maps and counts use the nearest of 176 simulated depths spaced 0.01 mm apart.
+Arrow keys advance by 0.01 mm and Page Up/Down by 0.10 mm. The first visit
+sweeps the range once unless reduced motion or data saver is enabled. User
+interaction stops the sweep. Both experiments retain static comparisons when
+JavaScript or the interactive assets are unavailable.
+
+In `assets/image/dexjoco2/fingertip-contact/`, `plate-motion.webp` holds 36
+Isaac Sim renders at 0.05 mm intervals. Only this illustration blends adjacent
+frames. The lossless `depth-maps.webp` sheet has 16 depth samples per row group,
+with three rows for the reference, TacMap and TacMap-LI. Each 152 × 104 tile
+starts at (66, 66) in the original 240 × 240 sensor grid. Update the counts
+in `scripts/contact.js` alongside the sheet if these experiments change.
+
+Keep the depth maps and the scale together. They use the same quantized Inferno
+palette as the task videos. The counts use the raw depths at a 0.01 mm threshold,
+before display filtering. In the far-side experiment the 1,888 false contacts
+refer to the selected region clear of the lower plate. Removing the upper plate
+leaves the reference and TacMap-LI unchanged. The resulting TacMap depths equal
+the TacMap-LI depths, so these views share one image.
 
 ## DexJoCo2 domain randomization
 

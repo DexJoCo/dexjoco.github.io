@@ -20,10 +20,11 @@
   <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="styles/mobile.css?v=2">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="styles/mobile.css?v=4">
   <script defer src="scripts/intro.js"></script>
   <script defer src="scripts/tasks.js"></script>
+  <script defer src="scripts/contact.js?v=2"></script>
   <script defer src="scripts/domains.js"></script>
   <script defer src="scripts/videos.js"></script>
   <script defer src="scripts/navigation.js"></script>
@@ -297,6 +298,70 @@
         <p>Each trajectory pairs multi-view images, robot states and actions with fingertip tactile data.</p>
         <p>Conversion tools support the <strong>native DexJoCo2 format</strong>, <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3" target="_blank" rel="noopener">LeRobotDataset v3.0<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a> and <a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">Open-X-Tactile (OXT)<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>.</p>
       </div>
+    </section>
+
+    <section class="wrap contact" id="fingertip-contact" aria-labelledby="contact-title">
+      <header class="dataset-heading">
+        <h2 id="contact-title">Fingertip contact <em>simulation</em></h2>
+        <div class="contact-switch" role="group" aria-label="Contact experiment">
+          <label><input type="radio" name="contact-case" value="thin" checked>Thin plate</label>
+          <label><input type="radio" name="contact-case" value="far">Far-side interference</label>
+        </div>
+      </header>
+      <p class="contact-intro">Local-Interval TacMap (TacMap-LI) uses fingertip geometry to detect thin objects and reject surfaces behind the finger pad. Each pixel records contact depth.</p>
+
+      <div class="contact-panels">
+        <figure>
+          <div class="contact-setup">
+            <img class="thin-case" data-map="simulation" src="assets/image/dexjoco2/fingertip-contact/200-simulation.png" width="900" height="900" loading="lazy" alt="An index finger pad pressed against a thin plate.">
+            <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-simulation.png" width="900" height="900" loading="lazy" alt="A second plate sits above the fingertip, clear of its upper surface.">
+          </div>
+          <figcaption>Simulation</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="reference" src="assets/image/dexjoco2/fingertip-contact/200-reference.png" width="240" height="240" loading="lazy" alt="The expected contact patch on the finger pad.">
+          <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-reference.png" width="240" height="240" loading="lazy" alt="Only the pressing plate touches the pad.">
+          <figcaption>Analytic reference</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="tacmap" src="assets/image/dexjoco2/fingertip-contact/200-tacmap.png" width="240" height="240" loading="lazy" alt="TacMap detects only the outer ring of contact.">
+          <img class="far-case" data-far-tacmap src="assets/image/dexjoco2/fingertip-contact/far-tacmap.png" width="240" height="240" loading="lazy" alt="TacMap shows a bright crescent of false contact.">
+          <figcaption>TacMap</figcaption>
+        </figure>
+        <figure>
+          <img class="thin-case" data-map="tacmap-li" src="assets/image/dexjoco2/fingertip-contact/200-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI detects the entire reference contact patch.">
+          <img class="far-case" src="assets/image/dexjoco2/fingertip-contact/far-tacmap-li.png" width="240" height="240" loading="lazy" alt="TacMap-LI excludes the far plate and retains the intended contact.">
+          <figcaption>TacMap-LI</figcaption>
+        </figure>
+      </div>
+
+      <div class="contact-settings">
+        <div class="thin-case depth-control">
+          <div class="indentation" hidden>
+            <label for="indentation">Indentation</label>
+            <span data-depth-reading aria-hidden="true">2.00 mm</span>
+            <input id="indentation" name="indentation" type="range" min="0.25" max="2" step="any" value="2" aria-valuetext="2.00 mm">
+          </div>
+          <span class="static-depth">2 mm indentation</span>
+        </div>
+        <div class="far-case">
+          <div class="contact-steps" role="group" aria-label="Upper plate" hidden>
+            <span>Upper plate</span>
+            <label><input type="radio" name="upper-plate" value="off">Off</label>
+            <label><input type="radio" name="upper-plate" value="on" checked>On</label>
+          </div>
+          <span class="static-depth">2 mm upper plate &middot; 0.20 mm clearance</span>
+        </div>
+        <div class="contact-scale">
+          <span>Contact depth (mm)</span>
+          <div class="depth-ramp">
+            <img src="assets/image/dexjoco2/fingertip-contact/scale.png" width="256" height="1" alt="Black indicates zero depth, increasing through purple and orange to yellow.">
+            <span>0</span><span>0.5</span><span>2</span><span>≥5.15</span>
+          </div>
+        </div>
+      </div>
+      <p class="thin-case contact-result">On the 0.76 mm plate, TacMap misses <strong>58.5%</strong> of the reference contact pixels. TacMap-LI detects all <span>9,838</span>.</p>
+      <p class="far-case contact-result" aria-live="polite" aria-atomic="true">A 2 mm plate sits 0.20 mm above the finger. TacMap reports <strong>1,888 false contacts</strong> in the test region. TacMap-LI rejects them all and retains all 4,550 true contact pixels.</p>
     </section>
 
     <section class="wrap domains" id="domain-randomization" aria-labelledby="domains-title" data-domains>
