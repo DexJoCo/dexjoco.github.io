@@ -3,8 +3,8 @@
 
   const videos = document.querySelectorAll("video:not([data-intro-video])");
   const connection = navigator.connection;
-  const manualPlayback = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 720px), (pointer: coarse)").matches
-    || connection?.saveData || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType)
+  const manualPlayback = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    || connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType)
     || !("IntersectionObserver" in window);
 
   let active;
@@ -33,7 +33,7 @@
     const startY = window.scrollY;
     timer = setTimeout(() => {
       pending = null;
-      if (Math.abs(window.scrollY - startY) > 80) return schedule(video);
+      if (Math.abs(window.scrollY - startY) > 8) return schedule(video);
       if (!document.hidden && video.paused && !video.hasAttribute("data-user-paused")) {
         video.play().catch(() => {});
       }

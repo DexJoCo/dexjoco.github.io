@@ -139,7 +139,7 @@ demonstration. The chapter buttons share the same start times (in seconds) acros
 all films. Keep these cuts aligned when replacing a film. Matching posters and
 `-thumb.webp` previews live in `assets/image/video-posters/dexjoco2/task-generation/`.
 
-On desktop the player advances through the films while visible. Selecting a
+With autoplay enabled, the player advances through films while visible. Selecting a
 thumbnail or a task in the mobile menu loops that film. Selecting a chapter
 plays it once and holds the final frame. Play continues from there. Without
 JavaScript the first film uses native controls and each thumbnail links to its MP4.
@@ -152,20 +152,21 @@ and six used during replay. Matching MP4 and WebP files live in the
 The grouped links in `index.html` also populate the mobile menu and work directly
 without JavaScript.
 
-On desktop the player advances through the clips while visible until the viewer
+With autoplay enabled, the player advances through clips while visible until the viewer
 chooses a setting using the list, menu or arrows. Each selection then loops until
 the next selection or a page reload. Scrolling away and back preserves the selection
 and any explicit pause. In manual playback mode the first clip also loops when
 started. Controls sit below the frame to keep diagrams and labels visible.
 
-## Mobile behavior
+## Playback and mobile behavior
 
 The original benchmark demo rows also support touch,
 buttons, and arrow keys when their viewport is focused. Carousel steps use the
 rendered card width and CSS gap, so spacing changes do not require script edits.
 
-On small screens and devices with a coarse pointer, reduced motion, data saver
-or a reported connection of 3G or slower, demos wait for manual playback.
+Phones, tablets and desktops use the same autoplay rules. Demos wait for manual
+playback with reduced motion, data saver, a reported 2G or slower connection,
+or when the browser lacks IntersectionObserver support.
 The shared player keeps controls above the task tactile maps and at the lower
 left on MuJoCo videos.
 Use the left and right arrows on a focused demo seek bar to move by one second.
@@ -174,7 +175,7 @@ Native controls remain available without JavaScript.
 Demonstrations pause when another starts, when they leave the viewport or when
 the page is hidden. In manual mode they stay paused on return. The original
 MuJoCo demo grids and the interactive trajectory always start paused. Other
-desktop players wait until at least 55% visible and scrolling has settled for
+players wait until at least 55% visible and scrolling has settled for
 160 ms. Direct playback bypasses the wait. Non-intro videos request native
 lazy loading and use `preload="none"`. The task viewer releases buffers beyond
 the three most recently played recordings and restores their positions when
