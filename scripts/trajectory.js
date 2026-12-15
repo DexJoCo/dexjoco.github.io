@@ -190,6 +190,24 @@
   }
 
   slider.addEventListener("input", () => seek(slider.valueAsNumber));
+
+  // Preview a sample without seeking or changing any synchronized readings.
+  const cursor = slider.parentElement;
+  const preview = document.createElement("span");
+  preview.className = "trace-preview";
+  preview.hidden = true;
+  preview.setAttribute("aria-hidden", "true");
+  cursor.append(preview);
+  slider.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || event.buttons) return;
+    const { left, width } = cursor.getBoundingClientRect();
+    const sample = Math.round(last * Math.max(0, Math.min(1, (event.clientX - left) / width)));
+    preview.style.setProperty("--hover", (100 * sample / last) + "%");
+    preview.dataset.preview = (sample / signals.fps).toFixed(2) + " s";
+    preview.hidden = false;
+  });
+  slider.addEventListener("pointerleave", () => { preview.hidden = true; });
+  slider.addEventListener("pointerdown", () => { preview.hidden = true; });
   events.forEach(button => button.addEventListener("click", () => seek(Number(button.dataset.frame))));
   play.addEventListener("click", () => {
     if (!video.paused) return video.pause();

@@ -8,8 +8,9 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `style.css` - page styling
 - `styles/mobile.css` - phone layout, typography, touch controls, and reduced-motion scrolling
 - `scripts/intro.js` - one-shot opening film, playback and audio controls, and final still
+- `scripts/player.js` - shared play, seek and fullscreen controls for both generations of demo videos
 - `scripts/videos.js` - nearby demo video preloading, visible playback, and reduced-motion handling
-- `scripts/navigation.js` - mobile menu state and closing after navigation
+- `scripts/navigation.js` - chapter navigation, scroll progress and the summary entrance animation
 - `scripts/tasks.js` - DexJoCo2 task selection, thumbnail navigation, keyboard and swipe input
 - `scripts/trajectory.js` - linked pipette camera, tactile depth, plunger and liquid readings
 - `scripts/contact.js` - synchronized fingertip simulations, depth maps and measurement readouts
@@ -65,7 +66,8 @@ videos live in `assets/video/dexjoco2/` and their matching WebP posters in
 
 Select a preview or open the numbered menu to jump to a task. With a preview
 focused, arrow keys move within the grid and Home/End select the first/last task.
-At widths up to 800px the grid becomes a horizontal strip. Swiping across the
+The home page action jumps to `#tasks-title`. At widths up to 800px the title
+moves above the recording and the grid becomes a horizontal strip. Swiping across the
 scene or caption switches tasks. Without JavaScript the videos scroll horizontally.
 
 The task, demonstration and video counts use the [DexJoCo2 release metadata](https://huggingface.co/datasets/DexJoCo/DexJoCo2/tree/b456e431250d480a47ccd13b8ae331f3ff92cbc7/metadata).
@@ -95,6 +97,7 @@ The other two readings are plunger travel in mm
 (`button_travel_m` × 1,000) and liquid in the tip in µL (`liquid_volumes_ul`
 column 0). The cursor spans the first through last observation timestamps.
 Dragging on any plot, using arrow keys or selecting a phase pauses playback.
+Hovering over the plots previews a timestamp without moving the cursor.
 The video loads on demand. Native controls remain available without JavaScript.
 
 ## DexJoCo2 fingertip contact
@@ -154,8 +157,11 @@ buttons, and arrow keys when their viewport is focused. Carousel steps use the
 rendered card width and CSS gap, so spacing changes do not require script edits.
 
 On small screens, devices with a coarse primary pointer, reduced-motion settings,
-or data saver enabled, demo videos keep their posters until played. The task and
-MuJoCo videos use native controls in this mode.
+or data saver enabled, demo videos keep their posters until played. The shared player keeps
+controls above the task tactile maps and at the lower left on MuJoCo videos.
+Use the left and right arrows on a focused demo seek bar to move by one second.
+The MuJoCo overview includes a sound toggle.
+Native controls remain available without JavaScript.
 Demonstrations pause when another starts, when they leave the viewport or when
 the page is hidden. In manual mode they stay paused on return. The original
 MuJoCo demo grids and the interactive trajectory always start paused. Other
@@ -165,6 +171,11 @@ playback mode is selected when the page loads.
 Keep the main article grid constrained with `minmax(0, 1fr)` and its children with
 `min-width: 0`; long code blocks must scroll within their own container instead of
 widening the entire page.
+
+## Share preview
+
+The Open Graph and Twitter cards use `assets/image/dexjoco2/share.jpg`
+(1200 × 630), based on the opening still and the benchmark title.
 
 ## Local Preview
 

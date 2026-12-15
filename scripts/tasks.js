@@ -65,6 +65,16 @@
     centerPreview();
   }
 
+  const filterBar = filters.querySelector('[role="group"]');
+  function moveUnderline() {
+    const active = filterBar.querySelector('[aria-pressed="true"]');
+    if (!active || !active.offsetWidth) return;
+    filterBar.style.setProperty("--left", active.offsetLeft + "px");
+    filterBar.style.setProperty("--width", active.offsetWidth + "px");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(moveUnderline).observe(filterBar);
+  document.fonts.ready.then(moveUnderline);
+
   function filter(skill) {
     matches = [];
     select.replaceChildren();
@@ -79,12 +89,13 @@
       select.add(new Option(label, i));
     });
     skills.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.skill === skill)));
+    moveUnderline();
     skillMenu.value = skill;
     show(Math.max(0, matches.indexOf(current)));
   }
 
   skills.forEach(button => {
-    skillMenu.add(new Option(button.textContent, button.dataset.skill));
+    skillMenu.add(new Option(button.dataset.skill ? button.textContent : "All skills", button.dataset.skill));
     button.addEventListener("click", () => filter(button.dataset.skill));
   });
   skillMenu.addEventListener("change", () => filter(skillMenu.value));
@@ -108,13 +119,14 @@
     previews[current].focus({ preventScroll: true });
   });
 
-  // Let the browser handle native video controls and scrolling in the filmstrip.
+  // Leave player gestures and filmstrip scrolling to their own controls.
   let start;
   viewer.addEventListener("touchstart", (event) => {
     start = null;
+    if (event.target.closest(".demo-controls")) return;
     if (event.touches.length !== 1 || !event.target.closest("[data-task]")) return;
     const touch = event.touches[0];
-    if (event.target.matches("video") && event.target.getBoundingClientRect().bottom - touch.clientY < 80) return;
+    if (event.target.matches("video[controls]") && event.target.getBoundingClientRect().bottom - touch.clientY < 80) return;
     start = { clientX: touch.clientX, clientY: touch.clientY };
   }, { passive: true });
   viewer.addEventListener("touchend", (event) => {

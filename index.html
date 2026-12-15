@@ -12,27 +12,33 @@
   <meta property="og:url" content="https://dexjoco.github.io/">
   <meta property="og:title" content="DexJoCo — Benchmarks and Toolkits for Dexterous Manipulation">
   <meta property="og:description" content="DexJoCo supports task-oriented dexterous manipulation in MuJoCo, and DexJoCo2 supports visuotactile dexterous manipulation in Isaac Sim.">
-  <meta property="og:image" content="https://dexjoco.github.io/assets/image/icon/dexjoco_logo_light.png">
+  <meta property="og:image" content="https://dexjoco.github.io/assets/image/dexjoco2/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="DexJoCo2 surrounded by robotic hands performing manipulation tasks">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DexJoCo — Benchmarks and Toolkits for Dexterous Manipulation">
   <meta name="twitter:description" content="DexJoCo supports task-oriented dexterous manipulation in MuJoCo, and DexJoCo2 supports visuotactile dexterous manipulation in Isaac Sim.">
-  <meta name="twitter:image" content="https://dexjoco.github.io/assets/image/icon/dexjoco_logo_light.png">
+  <meta name="twitter:image" content="https://dexjoco.github.io/assets/image/dexjoco2/share.jpg">
+  <meta name="twitter:image:alt" content="DexJoCo2 surrounded by robotic hands performing manipulation tasks">
   <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
-  <link rel="stylesheet" href="style.css?v=8">
-  <link rel="stylesheet" href="styles/mobile.css?v=6">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="styles/mobile.css?v=7">
   <script defer src="scripts/intro.js"></script>
-  <script defer src="scripts/tasks.js?v=2"></script>
-  <script defer src="scripts/trajectory.js?v=2"></script>
+  <script defer src="scripts/tasks.js?v=3"></script>
+  <script defer src="scripts/trajectory.js?v=3"></script>
   <script defer src="scripts/contact.js?v=2"></script>
   <script defer src="scripts/generation.js"></script>
   <script defer src="scripts/domains.js"></script>
-  <script defer src="scripts/videos.js?v=3"></script>
-  <script defer src="scripts/navigation.js"></script>
+  <script defer src="scripts/player.js"></script>
+  <script defer src="scripts/videos.js?v=4"></script>
+  <script defer src="scripts/navigation.js?v=2"></script>
   <script defer src="scripts/coming-soon.js"></script>
   <script defer src="scripts/carousels.js"></script>
-  <script defer src="scripts/citation.js?v=2"></script>
+  <script defer src="scripts/citation.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,6 +46,7 @@
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
     <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="copied" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
   </svg>
   <a class="skip-link" href="#top">Skip to content</a>
   <header class="site-header">
@@ -53,7 +60,20 @@
         <span class="nav-toggle-bar" aria-hidden="true"></span>
       </button>
       <ul data-nav-menu class="site-nav" id="primary-nav">
-        <li><a href="#dexjoco2">DexJoCo2</a></li>
+        <li>
+          <details class="chapters">
+            <summary>DexJoCo2<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="#dexjoco2">Overview</a></li>
+              <li><a href="#tasks-title">Demonstrations</a></li>
+              <li><a href="#trajectory">Multimodal trajectory</a></li>
+              <li><a href="#task-generation">Task generation</a></li>
+              <li><a href="#fingertip-contact">Fingertip simulation</a></li>
+              <li><a href="#domain-randomization">Domain randomization</a></li>
+              <li><a href="#citation">Citation</a></li>
+            </ul>
+          </details>
+        </li>
         <li><a href="#dexjoco">DexJoCo</a></li>
         <li class="nav-profiles">
           <a href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener" aria-label="DexJoCo on GitHub" title="GitHub">
@@ -76,6 +96,23 @@
       </ul>
     </nav>
   </header>
+
+  <template id="demo-controls">
+    <div class="demo-controls">
+      <button type="button" class="demo-toggle" aria-label="Play video">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="arrow">
+          <path class="play-symbol" d="M6 4 19 12 6 20Z" fill="currentColor"/>
+          <path class="pause-symbol" d="M8 5v14M16 5v14" stroke-width="3.5"/>
+        </svg>
+      </button>
+      <div class="demo-tools">
+        <input type="range" aria-label="Video position" min="0" max="1" step="0.01" value="0" disabled>
+        <button type="button" class="demo-fullscreen" aria-label="View fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="arrow"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </template>
 
   <main id="top">
     <section class="opening" id="dexjoco2" aria-labelledby="dataset-title">
@@ -107,7 +144,7 @@
       <div class="intro-copy">
         <h1 id="dataset-title"><span class="sr-only">DexJoCo2. </span>A Benchmark&nbsp;and&nbsp;Toolkit for&nbsp;Visuotactile Dexterous&nbsp;Manipulation<span class="period"></span></h1>
         <div class="actions">
-          <a class="action" href="#tasks">Explore benchmark<svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="action" href="#tasks-title">Explore benchmark<svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="text-link" href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener">Code<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
           <a class="text-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2" target="_blank" rel="noopener">Dataset<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
@@ -122,7 +159,7 @@
         <div><dt>RGB videos</dt><dd>10,800</dd></div>
       </dl>
       <header class="dataset-heading">
-        <h2 id="tasks-title">Visuotactile <em>demonstrations</em></h2>
+        <h2 id="tasks-title" tabindex="-1">Visuotactile <em>demonstrations</em></h2>
         <p>100 demonstrations per task</p>
       </header>
       <div class="task-filters" data-filters hidden>
@@ -136,6 +173,7 @@
           <button type="button" data-skill="bimanual">Bimanual coordination</button>
         </div>
         <label>
+          <span>Filter by skill</span>
           <select aria-label="Filter tasks by manipulation skill"></select>
           <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </label>
@@ -688,6 +726,13 @@
             </div>
           </div>
           <figure class="hero-media hero-media-video">
+            <button type="button" class="demo-sound" aria-label="Unmute video" hidden>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+                <path class="muted-symbol" d="m16 10 5 5m0-5-5 5"/>
+                <path class="sound-symbol" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+              </svg>
+            </button>
             <video controls muted loop playsinline preload="none" aria-label="DexJoCo benchmark and toolkit overview in MuJoCo." poster="assets/image/video-posters/DexJoCo-Video-refined_v1.4_HEVC_MP4_compressed.webp">
               <source src="assets/video/DexJoCo-Video-refined_v1.4_HEVC_MP4_compressed.mp4" type="video/mp4">
             </video>
@@ -711,42 +756,42 @@
                 <div class="thumb-viewport" data-carousel-viewport tabindex="0" role="region" aria-label="Manipulation demonstrations">
                   <div class="thumb-rail">
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot watering a plant." poster="assets/image/video-posters/tasks/water-plant_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Robot watering a plant." poster="assets/image/video-posters/tasks/water-plant_compressed.webp">
                         <source src="assets/video/tasks/water-plant_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Watering a plant</h3>
                       <p>Grasp the watering can and apply water to the plant.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot hammering a nail into a board." poster="assets/image/video-posters/tasks/hammer-nail_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Robot hammering a nail into a board." poster="assets/image/video-posters/tasks/hammer-nail_compressed.webp">
                         <source src="assets/video/tasks/hammer-nail_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Hammering a nail</h3>
                       <p>Use the hammer to drive the nail into the wooden board.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot moving a mouse and clicking." poster="assets/image/video-posters/tasks/click-mouse_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Robot moving a mouse and clicking." poster="assets/image/video-posters/tasks/click-mouse_compressed.webp">
                         <source src="assets/video/tasks/click-mouse_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Clicking a mouse</h3>
                       <p>Move the mouse to the purple mouse pad and click the left mouse button.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot picking up an item and lifting a basket." poster="assets/image/video-posters/tasks/pick-bucket_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Robot picking up an item and lifting a basket." poster="assets/image/video-posters/tasks/pick-bucket_compressed.webp">
                         <source src="assets/video/tasks/pick-bucket_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Lifting a bucket</h3>
                       <p>Place the boxed food into the bucket and then lift the bucket.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot using tongs to pinch an object." poster="assets/image/video-posters/tasks/pinch-tongs_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Robot using tongs to pinch an object." poster="assets/image/video-posters/tasks/pinch-tongs_compressed.webp">
                         <source src="assets/video/tasks/pinch-tongs_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Using tongs</h3>
                       <p>Grasp the tongs and perform three consecutive open-close motions.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Robot folding glasses and placing them into a case." poster="assets/image/video-posters/tasks/fold-glass_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Robot folding glasses and placing them into a case." poster="assets/image/video-posters/tasks/fold-glass_compressed.webp">
                         <source src="assets/video/tasks/fold-glass_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Folding glasses</h3>
@@ -767,35 +812,35 @@
                 <div class="thumb-viewport" data-carousel-viewport tabindex="0" role="region" aria-label="Manipulation demonstrations">
                   <div class="thumb-rail">
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot operating a microwave." poster="assets/image/video-posters/tasks/bimanual-microwave_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot operating a microwave." poster="assets/image/video-posters/tasks/bimanual-microwave_compressed.webp">
                         <source src="assets/video/tasks/bimanual-microwave_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Microwave</h3>
                       <p>Open the microwave door, place the food inside, close the door, and press the start button.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot unlocking an iPad." poster="assets/image/video-posters/tasks/bimanual-unlock-ipad_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot unlocking an iPad." poster="assets/image/video-posters/tasks/bimanual-unlock-ipad_compressed.webp">
                         <source src="assets/video/tasks/bimanual-unlock-ipad_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Unlocking an iPad</h3>
                       <p>Grasp the iPad and enter the password 123 to unlock the device.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot solving a Hanoi tower task." poster="assets/image/video-posters/tasks/bimanual-hanoi_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot solving a Hanoi tower task." poster="assets/image/video-posters/tasks/bimanual-hanoi_compressed.webp">
                         <source src="assets/video/tasks/bimanual-hanoi_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Tower of Hanoi</h3>
                       <p>Execute the final two moves of the three-level Tower of Hanoi.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot assembling an object." poster="assets/image/video-posters/tasks/bimanual-assembly_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot assembling an object." poster="assets/image/video-posters/tasks/bimanual-assembly_compressed.webp">
                         <source src="assets/video/tasks/bimanual-assembly_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Assembly</h3>
                       <p>Grasp the tray with the left hand and the peg with the right hand, then insert the peg into the hole.</p>
                     </article>
                     <article data-carousel-item class="thumb-card">
-                      <video muted loop playsinline preload="none" aria-label="Bimanual robot positioning a photograph." poster="assets/image/video-posters/tasks/bimanual-photograph_compressed.webp">
+                      <video controls muted loop playsinline preload="none" aria-label="Bimanual robot positioning a photograph." poster="assets/image/video-posters/tasks/bimanual-photograph_compressed.webp">
                         <source src="assets/video/tasks/bimanual-photograph_compressed.mp4" type="video/mp4">
                       </video>
                       <h3>Taking a photo</h3>
@@ -841,31 +886,31 @@
               <p>1,100 human demonstrations include wrist and external camera views, object states, hand joint angles and end-effector poses. The data converts to LeRobot v3.0 and Diffusion Policy Zarr.</p>
               <p>Replaying each trajectory with different object positions, viewpoints and lighting tests how well a policy adapts.</p>
             </div>
-            <video muted loop playsinline preload="none" aria-label="Domain randomization overview for garment folding." poster="assets/image/video-posters/random/random.webp">
+            <video controls muted loop playsinline preload="none" aria-label="Domain randomization overview for garment folding." poster="assets/image/video-posters/random/random.webp">
               <source src="assets/video/random/random_compressed.mp4" type="video/mp4">
             </video>
           </div>
           <section class="vision-strip">
             <article class="vision-card">
-              <video muted loop playsinline preload="none" aria-label="Camera angle randomization demo." poster="assets/image/video-posters/random/camera-pose.webp">
+              <video controls muted loop playsinline preload="none" aria-label="Camera angle randomization demo." poster="assets/image/video-posters/random/camera-pose.webp">
                 <source src="assets/video/random/camera-pose_compressed.mp4" type="video/mp4">
               </video>
               <h3>Camera angle</h3>
             </article>
             <article class="vision-card">
-              <video muted loop playsinline preload="none" aria-label="Lighting randomization demo." poster="assets/image/video-posters/random/light.webp">
+              <video controls muted loop playsinline preload="none" aria-label="Lighting randomization demo." poster="assets/image/video-posters/random/light.webp">
                 <source src="assets/video/random/light_compressed.mp4" type="video/mp4">
               </video>
               <h3>Lighting</h3>
             </article>
             <article class="vision-card">
-              <video muted loop playsinline preload="none" aria-label="Table height randomization demo." poster="assets/image/video-posters/random/table-height.webp">
+              <video controls muted loop playsinline preload="none" aria-label="Table height randomization demo." poster="assets/image/video-posters/random/table-height.webp">
                 <source src="assets/video/random/table-height_compressed.mp4" type="video/mp4">
               </video>
               <h3>Table height</h3>
             </article>
             <article class="vision-card">
-              <video muted loop playsinline preload="none" aria-label="Table texture variation demo." poster="assets/image/video-posters/random/table-texture.webp">
+              <video controls muted loop playsinline preload="none" aria-label="Table texture variation demo." poster="assets/image/video-posters/random/table-texture.webp">
                 <source src="assets/video/random/table-texture_compressed.mp4" type="video/mp4">
               </video>
               <h3>Surface texture</h3>

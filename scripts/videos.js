@@ -16,19 +16,19 @@
     }
     video.removeAttribute("autoplay");
     video.pause();
-    if (video.closest("[data-trajectory]")) return;
+    if (video.closest("[data-trajectory], .demo-player")) return;
     if (video.matches("[data-domain-video], [data-generation-video]")) video.loop = true;
     else video.controls = true;
   });
 
   // Don't leave another demonstration playing beside the one being inspected.
-  videos.forEach(video => {
-    video.addEventListener("play", () => {
-      videos.forEach(other => {
-        if (other !== video && !other.paused) other.pause();
-      });
+  const allPlayers = document.querySelectorAll("video");
+  document.addEventListener("play", event => {
+    if (!(event.target instanceof HTMLVideoElement) || event.target.paused) return;
+    allPlayers.forEach(other => {
+      if (other !== event.target && !other.paused) other.pause();
     });
-  });
+  }, true);
 
   if ("IntersectionObserver" in window) {
     const pauseWhenHidden = new IntersectionObserver(entries => {
