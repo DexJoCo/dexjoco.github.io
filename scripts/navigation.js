@@ -6,50 +6,75 @@
   const header = nav.closest("header");
   const toggle = nav.querySelector("[data-nav-toggle]");
   const menu = nav.querySelector("[data-nav-menu]");
-  const chapters = nav.querySelector(".chapters");
-  const summary = chapters.querySelector("summary");
-  const links = [...chapters.querySelectorAll("a")];
-  const sections = links.map(link => document.querySelector(link.hash));
+  const menus = [...nav.querySelectorAll(".chapters")];
+  const links = [...nav.querySelectorAll(".chapters a")];
+  // The two citation links appear after both projects in document order.
+  const sections = [...document.querySelectorAll(links.map(link => link.hash).join(","))];
   const start = document.querySelector("#tasks");
-  const original = document.querySelector("#dexjoco");
+  const mobile = window.matchMedia("(max-width: 720px)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function closeChapters(except) {
+    for (const group of menus) {
+      if (group !== except) group.open = false;
+    }
+  }
 
   function openMenu(open) {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menu.classList.toggle("is-open", open);
-    if (!open) chapters.open = false;
+    if (!open) closeChapters();
   }
 
   toggle.addEventListener("click", () => openMenu(!menu.classList.contains("is-open")));
   menu.addEventListener("click", event => {
     if (event.target.closest("a")) openMenu(false);
   });
-  summary.addEventListener("keydown", event => {
-    if (event.key !== "ArrowDown") return;
-    event.preventDefault();
-    chapters.open = true;
-    links[0].focus({ preventScroll: true });
-  });
+  for (const group of menus) {
+    let closeTimer;
+    group.addEventListener("pointerenter", event => {
+      if (mobile.matches || event.pointerType !== "mouse") return;
+      clearTimeout(closeTimer);
+      closeChapters(group);
+      group.open = true;
+    });
+    group.addEventListener("pointerleave", event => {
+      if (mobile.matches || event.pointerType !== "mouse") return;
+      // Allow diagonal movement from the summary into the dropdown.
+      closeTimer = setTimeout(() => {
+        if (!group.querySelector("a:focus-visible")) group.open = false;
+      }, 150);
+    });
+    group.querySelector("summary").addEventListener("keydown", event => {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      group.open = true;
+      group.querySelector("a").focus({ preventScroll: true });
+    });
+    group.addEventListener("toggle", () => { if (group.open) markChapter(); });
+  }
   document.addEventListener("click", event => {
-    if (!chapters.contains(event.target)) chapters.open = false;
+    closeChapters(event.target.closest(".chapters"));
     if (!nav.contains(event.target) || event.target.closest(".brand")) openMenu(false);
   });
   document.addEventListener("focusin", event => {
-    if (!chapters.contains(event.target)) chapters.open = false;
     if (!nav.contains(event.target)) openMenu(false);
+    // On touch, collapsing the first list before click would move the second summary.
+    else if (event.target.matches(":focus-visible")) closeChapters(event.target.closest(".chapters"));
   });
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-    if (chapters.open) {
-      chapters.open = false;
-      summary.focus();
+    const active = menus.find(group => group.open);
+    if (active) {
+      active.open = false;
+      active.querySelector("summary").focus();
     } else if (menu.classList.contains("is-open")) {
       openMenu(false);
       toggle.focus();
     }
   });
-  window.matchMedia("(max-width: 720px)").addEventListener("change", () => openMenu(false));
+  mobile.addEventListener("change", () => openMenu(false));
 
   let startY = 0;
   let distance = 1;
@@ -70,19 +95,16 @@
     // On tall screens the final section can never reach the top of the viewport.
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
     const line = atEnd ? innerHeight : header.offsetHeight + innerHeight * .25;
-    const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
-    const bounds = original.getBoundingClientRect();
-    const onOriginal = bounds.top <= line && bounds.bottom > line;
-    links.forEach((link, i) => {
-      if (!onOriginal && i === current) link.setAttribute("aria-current", "location");
+    const current = sections.findLast(section => section.getBoundingClientRect().top <= line);
+    links.forEach(link => {
+      if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
   }
 
-  chapters.addEventListener("toggle", () => { if (chapters.open) markChapter(); });
   window.addEventListener("scroll", () => {
     updateHeader();
-    if (chapters.open) markChapter();
+    if (menus.some(group => group.open)) markChapter();
   }, { passive: true });
   window.addEventListener("resize", measurePage);
   if ("ResizeObserver" in window) new ResizeObserver(measurePage).observe(document.body);
