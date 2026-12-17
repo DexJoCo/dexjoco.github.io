@@ -268,18 +268,30 @@
 }
 @media (max-width: 800px) {
   .dataset-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 14px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 26px 0;
     margin-bottom: 36px;
     padding-block: 38px;
   }
-  .dataset-stats div { gap: 6px; }
-  .dataset-stats dd { font-size: clamp(31px, 8.8vw, 48px); }
-  .dataset-stats dt { font-size: clamp(13px, 3.75vw, 16px); letter-spacing: -.03em; }
+  .dataset-stats div { grid-column: span 2; gap: 8px; }
+  .dataset-stats div:nth-child(4) { grid-column: 2 / span 2; }
+  .dataset-stats dd { font-size: min(6.65vw, 42px); }
+  .dataset-stats dt { font-size: clamp(13px, 3.6vw, 16px); line-height: 1.25; letter-spacing: -.03em; }
   .dataset .dataset-heading { margin-bottom: 8px; }
   .task-meta { margin-block: 6px 10px; }
   .trajectory { padding-block: 40px; }
+  .datasets { padding-block: 40px; max-width: 550px; }
+  .datasets .dataset-heading { margin-bottom: 14px; }
+  .releases, .download { grid-template-columns: 1fr; gap: 28px; }
+  .releases h3 span { font-size: 14px; }
+  .releases article p:last-of-type { margin-bottom: 14px; }
+  .releases article a { min-height: 46px; }
+  .download { gap: 16px; }
+  .download fieldset { margin: 20px 0 0; }
+  .download legend { margin-bottom: 4px; }
+  .download-chart dl { font-size: 14px; }
+  .download-chart dl div, .download-chart dd { gap: 8px; }
+  .download-chart > p { font-size: 14px; }
   .domain-intro { margin: 0 0 22px; }
 }
 @media (max-width: 630px) {

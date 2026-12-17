@@ -13,6 +13,7 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `scripts/navigation.js` - chapter navigation, scroll progress and the summary entrance animation
 - `scripts/tasks.js` - DexJoCo2 task selection, thumbnail navigation, keyboard and swipe input
 - `scripts/trajectory.js` - linked pipette camera, tactile depth, plunger and liquid readings
+- `scripts/datasets.js` - LeRobot download estimates for the selected video streams
 - `scripts/contact.js` - synchronized fingertip simulations, depth maps and measurement readouts
 - `scripts/generation.js` - scene selection, chapter playback, progress and fullscreen controls
 - `scripts/domains.js` - domain randomization selection, captions, playback and fullscreen controls
@@ -37,6 +38,7 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Task viewer | `data-task-viewer` contains one `data-task` article per video, a name selector, previous/next controls, and `data-task-picker` |
 | Task design | Each `data-skill` filter selects the articles with a matching skill description |
 | Multimodal trajectory | `data-trajectory` uses a single video, one range input, `data-signal` plots and `data-frame` shortcuts |
+| Datasets | `#datasets` links to both releases. The `data-download` fieldset controls the all-task size comparison |
 | Fingertip contact | `#fingertip-contact` contains two experiments, a depth selector and an upper plate control |
 | Task generation | `data-generation` contains a shared `data-generation-video` player, chapter buttons with `data-start`, and film links with `data-poster` and `data-description` |
 | Domain randomization | `data-domains` groups video links with `data-poster` and `data-caption` attributes and shares a single `data-domain-video` player |
@@ -76,7 +78,7 @@ The home page action jumps to `#tasks-title`. At widths up to 800px the title
 moves above the recording and the grid becomes a horizontal strip. Swiping across the
 scene or caption switches tasks. Without JavaScript the videos scroll horizontally.
 
-The task, demonstration and video counts use the [DexJoCo2 release metadata](https://huggingface.co/datasets/DexJoCo/DexJoCo2/tree/b456e431250d480a47ccd13b8ae331f3ff92cbc7/metadata).
+The task, demonstration and video counts use the [DexJoCo2-Raw release metadata](https://huggingface.co/datasets/DexJoCo/DexJoCo2-Raw/tree/b456e431250d480a47ccd13b8ae331f3ff92cbc7/metadata).
 Each of the 1,800 demonstrations has three camera views in each of two replays
 (standard and visually randomized), yielding 10,800 videos. The benchmark figure of
 2,538 asset variants counts variations of simulation assets.
@@ -89,7 +91,7 @@ navigate only the current selection.
 
 ## Multimodal trajectory
 
-The interactive example adapts [DexJoCo2](https://huggingface.co/datasets/DexJoCo/DexJoCo2)
+The interactive example adapts [DexJoCo2-Raw](https://huggingface.co/datasets/DexJoCo/DexJoCo2-Raw)
 by DexJoCo2 contributors (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 It uses `pipette_transfer` episode `de8a60f9-d83d-4601-9ffe-1dfd66c25b2e`
 and standard replay `9be648a7-b47f-48ec-ba0e-84ed26d783cd` from the revision above.
@@ -105,6 +107,21 @@ column 0). The cursor spans the first through last observation timestamps.
 Dragging on any plot, using arrow keys or selecting a phase pauses playback.
 Hovering over the plots previews a timestamp without moving the cursor.
 The video loads on demand. Native controls remain available without JavaScript.
+
+## DexJoCo2 datasets
+
+The hero and chapter menu link to `#datasets`. The download estimates cover all
+18 tasks in [DexJoCo2-LeRobot](https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot/tree/021311cb9269170401dd84c97faad415eb685864).
+Use the release card's published estimates where available. For the remaining
+combinations, sum the shared files (732,180,984 bytes including checksums)
+once and add the selected video groups in decimal GB. Standard RGB uses
+7,758,958,579 bytes, randomized RGB 7,799,925,257 and tactile 3,033,649,414.
+The selector estimates sizes locally. The linked download guide explains how
+to select individual tasks and streams.
+
+When updating sizes, keep the HTML fallback and chart proportions in sync
+with the estimates in `scripts/datasets.js`. Without JavaScript the comparison
+shows standard RGB and tactile maps, and all three links remain available.
 
 ## DexJoCo2 fingertip contact
 

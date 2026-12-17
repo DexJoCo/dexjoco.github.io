@@ -253,9 +253,10 @@ h1 {
 
 /* DexJoCo2 release and task design */
 .dataset-stats {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  text-align: center;
   margin: 0 0 clamp(48px, 5vw, 88px);
   padding-block: clamp(48px, 5.5vw, 92px);
   border-bottom: 1px solid var(--line);
@@ -263,15 +264,18 @@ h1 {
 .dataset-stats div { display: flex; flex-direction: column-reverse; gap: 10px; }
 .dataset-stats dd {
   margin: 0;
-  font-size: clamp(46px, 5.5vw, 84px);
+  font-size: min(3.9vw, 58px);
+  white-space: nowrap;
+  word-spacing: -.11em;
   font-weight: 520;
   line-height: 1;
   letter-spacing: -.065em;
 }
 .dataset-stats dt {
   color: var(--secondary);
-  font-size: clamp(16px, 1.38vw, 21px);
+  font-size: clamp(13px, 1.26vw, 19px);
   letter-spacing: -.02em;
+  text-wrap: balance;
 }
 .dataset-stats dd::after {
   content: "";
@@ -401,6 +405,7 @@ h1 {
   .dataset-stats.revealed div:nth-child(2) { animation-delay: .06s; }
   .dataset-stats.revealed div:nth-child(3) { animation-delay: .12s; }
   .dataset-stats.revealed div:nth-child(4) { animation-delay: .18s; }
+  .dataset-stats.revealed div:nth-child(5) { animation-delay: .24s; }
   @keyframes fade-up { from { opacity: 0; transform: translateY(5px); } }
 }
 @media (hover: hover) {
@@ -706,6 +711,69 @@ h1 {
   .trace-playback button:hover { background: #bf4a00; }
 }
 .domain-intro { max-width: 78ch; margin: -10px 0 30px; text-wrap: pretty; }
+
+/* DexJoCo2 releases and download estimates */
+.datasets {
+  padding-block: clamp(52px, 6vw, 98px);
+  border-bottom: 1px solid var(--line);
+}
+.datasets .dataset-heading { margin-bottom: 18px; }
+.release-intro { max-width: 84ch; text-wrap: pretty; }
+.releases, .download {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6%;
+  margin-top: clamp(30px, 3.3vw, 54px);
+}
+.releases article, .download {
+  padding-top: clamp(24px, 2.6vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.releases article { display: flex; flex-direction: column; align-items: start; }
+.releases h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.releases h3 span { color: #ac4300; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.releases p, .download p { margin: 12px 0 0; font-size: clamp(16px, 1.25vw, 19px); text-wrap: pretty; }
+.datasets .release-size {
+  margin: 20px 0 2px;
+  font-size: clamp(44px, 4.4vw, 68px);
+  line-height: 1;
+  color: var(--ink);
+  font-weight: 530;
+  letter-spacing: -.06em;
+}
+.release-size .unit { font-size: .52em; letter-spacing: -.04em; }
+.releases article p:last-of-type { margin-bottom: 22px; }
+.releases article a { margin-top: auto; min-height: 54px; }
+.download { align-items: center; }
+.download fieldset { margin: 24px 0 12px; padding: 0; border: 0; min-width: 0; }
+.download fieldset:not([hidden]) { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.download legend { padding: 0; font-size: 16px; font-weight: 590; }
+.download label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.download input { margin: 0; width: 18px; height: 18px; accent-color: var(--orange); cursor: pointer; }
+.download-chart { font-variant-numeric: tabular-nums; }
+.download-chart .release-size { margin-top: 0; }
+.download-chart [data-savings] { color: #ac4300; font-weight: 550; margin-top: 8px; }
+.download-chart dl { margin: 24px 0 18px; display: grid; gap: 14px; font-size: 16px; }
+.download-chart dl div, .download-chart dd { display: grid; align-items: center; gap: 16px; }
+.download-chart dl div { grid-template-columns: 7em 1fr; }
+.download-chart dd { grid-template-columns: 1fr 5em; margin: 0; text-align: right; }
+.download-chart .bar { display: block; height: 12px; background: var(--ink); }
+.download-chart dl div:first-child .bar {
+  width: calc(100% * var(--selected-gb, 11.53) / 46.85);
+  background: var(--orange);
+}
+.download-chart dl div:nth-child(2) .bar { width: calc(100% * 19.32 / 46.85); background: #888881; }
+.download-chart > p { font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  .download-chart .bar { transition: width .25s ease; }
+}
 
 /* DexJoCo2 fingertip contact simulation */
 .contact {
