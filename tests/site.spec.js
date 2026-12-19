@@ -1,0 +1,160 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
+const home = pathToFileURL("dist/index.html").href;
+test.beforeEach(async ({ page }) => {
+  // Keep analytics and third-party traffic out of local and CI runs.
+  await page.route(/^https?:/, route => route.abort());
+  page.on("pageerror", error => { throw error; });
+});
+
+test("the film loads on demand, changes quality in place and releases its buffer", async ({ page }) => {
+  const requests = [];
+  page.on("request", request => {
+    if (request.url().includes("/film-")) requests.push(request.url());
+  });
+  await page.goto(home);
+  expect(requests).toEqual([]);
+  const video = page.locator("[data-film] video");
+  await page.locator("[data-film-link]").click();
+  await expect(video).toHaveJSProperty("videoWidth", 1920);
+  await expect.poll(() => video.evaluate(v => v.currentTime)).toBeGreaterThan(0);
+  await video.evaluate(v => { v.pause(); v.currentTime = 12.5; });
+  const group = page.getByRole("radiogroup", { name: "Video quality" });
+  await group.getByText("720p").click();
+  await expect(video).toHaveJSProperty("videoWidth", 1280);
+  await expect(video).toHaveJSProperty("paused", true);
+  expect(await video.evaluate(v => v.currentTime)).toBeCloseTo(12.5, 1);
+  await page.keyboard.press("Escape");
+  await expect(video).not.toHaveAttribute("src");
+  await expect(page.locator("[data-film-link]")).toBeFocused();
+});
+
+test("a failed 1080p request retries 720p", async ({ page }) => {
+  await page.route("**/film-1920.mp4", route => route.abort());
+  await page.goto(home);
+  await page.locator("[data-film-link]").click();
+  await expect(page.locator("[data-film] video")).toHaveJSProperty("videoWidth", 1280);
+  await expect(page.getByRole("radio", { name: "720p" })).toBeChecked();
+});
+
+test("task filters, keyboard selection and on-demand demo controls", async ({ page }) => {
+  await page.goto(home);
+  await expect(page.locator("[data-task] .demo-player")).toHaveCount(1);
+  await expect(page.locator(".original-project .demo-player")).toHaveCount(0);
+  const filter = page.locator("[data-filters] select");
+  if (await filter.isVisible()) await filter.selectOption("force");
+  else await page.locator('[data-skill="force"]').click();
+  const active = page.locator("[data-task]:not([hidden])");
+  await expect(active.locator(".task-copy p")).toHaveText(await active.getAttribute("data-force"));
+  const previews = page.locator("[data-task-picker] button:visible");
+  await previews.first().press("End");
+  await expect(previews.last()).toHaveAttribute("aria-pressed", "true");
+  await expect(active.locator(".demo-player")).toHaveCount(1);
+  await page.locator("[data-task-next]").click();
+  await expect(previews.first()).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#benchmark").scrollIntoViewIfNeeded();
+  await expect(page.locator("[data-carousel-item]").first().locator(".demo-toggle")).toBeVisible();
+  const carousel = page.locator("[data-carousel]").first();
+  await carousel.locator("[data-carousel-next]").click();
+  await expect(carousel.locator("[data-carousel-prev]")).toBeEnabled();
+});
+
+test("all stream combinations keep their estimates if the markup is reordered", async ({ page }) => {
+  await page.route("**/index.html", async route => {
+    const html = readFileSync("dist/index.html", "utf8");
+    const body = html.replace(/(<label><input type="checkbox" value="rgb".*?<\/label>)([\s\S]*?)(<label><input type="checkbox" value="tactile".*?<\/label>)/, "$3$2$1");
+    expect(body).not.toBe(html);
+    await route.fulfill({ contentType: "text/html", body });
+  });
+  await page.goto(home);
+  const readout = page.locator("[data-size]");
+  await expect(readout).toHaveText("11.53");
+  const sizes = ["—", "8.49", "8.53", "16.29", "3.77", "11.53", "11.57", "19.32"];
+  const ids = ["rgb", "randomized", "tactile"];
+  for (const [mask, size] of sizes.entries()) {
+    for (const [i, id] of ids.entries()) {
+      await page.locator(`[data-download] input[value="${id}"]`).setChecked(Boolean(mask & (1 << i)));
+    }
+    await expect(readout).toHaveText(size);
+  }
+});
+
+test("interactive measurements, chapters and domain choice", async ({ page }) => {
+  await page.goto(home);
+  await page.locator('[data-frame="560"]').click();
+  await expect(page.locator("[data-trajectory] input")).toHaveValue("560");
+  await page.locator("#fingertip-contact").scrollIntoViewIfNeeded();
+  const depth = page.locator("#indentation");
+  await expect(depth).toBeVisible();
+  await depth.press("ArrowLeft");
+  await expect(page.locator("[data-depth-reading]")).toHaveText("1.99 mm");
+  await page.locator('[data-start="4.2"]').click();
+  await expect(page.locator('[data-start="4.2"]')).toHaveAttribute("aria-current", "step");
+  await page.locator("[data-domain-next]").click();
+  await expect(page.locator("[data-domain-video]")).toHaveAttribute("src", /02-relative-layout.mp4$/);
+  await expect(page.locator("[data-generation-video]")).toHaveJSProperty("paused", true);
+});
+
+test("generation and domain players recover from a failed request", async ({ page }) => {
+  await page.goto(home);
+  for (const [selector, button] of [["[data-generation]", ".generation-play"], ["[data-domains]", "[data-domain-play]"]]) {
+    const section = page.locator(selector);
+    await page.route("**/*.mp4", route => route.abort(), { times: 1 });
+    await section.locator(button).click();
+    const retry = section.getByRole("button", { name: "Retry" });
+    await expect(retry).toBeVisible();
+    await retry.click();
+    await expect(section.locator("video")).toHaveJSProperty("paused", false);
+    await expect(retry).toBeHidden();
+  }
+});
+
+test("narrow layouts keep actions and the chapter menu reachable", async ({ page }) => {
+  await page.goto(home);
+  for (const width of [320, 390, 720, 721, 800, 820, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const fits = await page.evaluate(() => {
+      const actions = [...document.querySelectorAll(".intro-copy .actions a")];
+      return document.documentElement.scrollWidth <= innerWidth && actions.every(link => {
+        const box = link.getBoundingClientRect();
+        return box.left >= 0 && box.right <= innerWidth;
+      });
+    });
+    expect(fits, "width " + width).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  const toggle = page.locator("[data-nav-toggle]");
+  await toggle.click();
+  await page.locator(".chapters summary").first().click();
+  await page.locator('.chapters a[href="#datasets"]').click();
+  await expect(page).toHaveURL(/#datasets$/);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+});
+
+test("autoplay starts with the intro only and yields to the film", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const requests = new Set();
+  page.on("request", request => {
+    if (request.url().endsWith(".mp4")) requests.add(request.url().split("/").pop());
+  });
+  await page.goto(home);
+  const intro = page.locator("[data-intro-video]");
+  await expect.poll(() => intro.evaluate(v => v.currentTime)).toBeGreaterThan(0);
+  const width = page.viewportSize().width;
+  expect([...requests]).toEqual([width <= 1024 ? "intro-1280.mp4" : "intro-1920.mp4"]);
+  await page.locator("[data-film-link]").click();
+  await expect(page.locator("[data-film] video")).toHaveJSProperty("paused", false);
+  await expect(intro).toHaveJSProperty("paused", true);
+});
+
+test("native content and controls work with scripting disabled", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto(home);
+  await expect(page.locator("[data-task] video[controls]")).toHaveCount(18);
+  await expect(page.locator("[data-film-link]")).toHaveAttribute("href", /film-1920.mp4$/);
+  await expect(page.locator("[data-size]")).toHaveText("11.53");
+  await expect(page.locator("[data-bibtex]")).toHaveCount(2);
+  await page.close();
+});

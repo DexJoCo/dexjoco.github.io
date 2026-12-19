@@ -1,0 +1,63 @@
+<section class="wrap dataset" id="tasks" aria-labelledby="tasks-title">
+  <dl class="dataset-stats" aria-label="DexJoCo2 benchmark and dataset">
+    <div><dt>Manipulation tasks</dt><dd>{{ tasks | length }}</dd></div>
+    <div><dt>Human demonstrations</dt><dd>{{ datasets.stats.demonstrations }}</dd></div>
+    <div><dt>Synchronized frames</dt><dd>{{ datasets.stats.frames }}</dd></div>
+    <div><dt>Asset variants</dt><dd>{{ datasets.stats.variants }}</dd></div>
+    <div><dt>Tactile resolution</dt><dd>240 × 240</dd></div>
+  </dl>
+  <header class="dataset-heading">
+    <h2 id="tasks-title" tabindex="-1">Visuotactile <em>demonstrations</em></h2>
+    <p>{{ datasets.stats.demosPerTask }} demonstrations per task</p>
+  </header>
+  <div class="task-filters" data-filters hidden>
+    <div role="group" aria-label="Filter tasks by manipulation skill">
+      <button type="button" data-skill="" aria-pressed="true">All tasks</button>
+      <button type="button" data-skill="alignment">Precision alignment</button>
+      <button type="button" data-skill="force">Force regulation</button>
+      <button type="button" data-skill="contact">Contact sensing</button>
+      <button type="button" data-skill="perception">Active perception</button>
+      <button type="button" data-skill="fingers">Finger coordination</button>
+      <button type="button" data-skill="bimanual">Bimanual coordination</button>
+    </div>
+    <label>
+      <span>Filter by skill</span>
+      <select aria-label="Filter tasks by manipulation skill"></select>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+  </div>
+
+  <div class="task-viewer" data-task-viewer>
+    <div class="task-controls" hidden>
+      <label class="task-index">
+        <span data-task-position></span>
+        <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        <select aria-label="Choose a task by name"></select>
+      </label>
+      <button class="thumb-arrow" type="button" data-task-prev aria-label="Previous task"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg></button>
+      <button class="thumb-arrow" type="button" data-task-next aria-label="Next task"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+      <span class="sr-only" data-task-status aria-live="polite" aria-atomic="true"></span>
+    </div>
+    {% for task in tasks %}
+    {% set file = task.id + "_ego_tactile_960x1080" %}
+    <article data-task{% for key, description in task.skills %} data-{{ key }}="{{ description | escape }}"{% endfor %}>
+      <video loading="lazy" controls muted loop playsinline preload="none" width="960" height="1080" aria-labelledby="task-{{ task.id }}"
+             poster="assets/image/video-posters/dexjoco2/{{ file }}.webp"
+             src="assets/video/dexjoco2/{{ file }}.mp4"></video>
+      <div class="task-copy">
+        <div class="task-meta">{{ task.type | escape }}</div>
+        <h3 id="task-{{ task.id }}">{{ task.title | escape }}</h3>
+        <p>{{ task.description | escape }}</p>
+      </div>
+    </article>
+    {% endfor %}
+    <div class="task-picker" data-task-picker role="group" aria-label="Task previews" hidden></div>
+  </div>
+
+  <div class="dataset-notes">
+    <p>Each demonstration synchronizes three RGB camera views, robot states and actions at 30 Hz. All ten fingertips provide 240 × 240 deformation maps and six-axis force and torque readings at the same rate.</p>
+    <p>Conversion tools support the <a href="https://huggingface.co/datasets/DexJoCo/DexJoCo2-Raw" target="_blank" rel="noopener">native DexJoCo2 format<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>,
+      <a href="https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot" target="_blank" rel="noopener">LeRobotDataset v3.0<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a> and
+      <a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">Open-X-Tactile (OXT)<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>.</p>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+[
+  {
+    "heading": "Single arm",
+    "label": "single-arm",
+    "tasks": [
+      {
+        "id": "water-plant",
+        "title": "Watering a plant",
+        "label": "Robot watering a plant.",
+        "description": "Grasp the watering can and apply water to the plant."
+      },
+      {
+        "id": "hammer-nail",
+        "title": "Hammering a nail",
+        "label": "Robot hammering a nail into a board.",
+        "description": "Use the hammer to drive the nail into the wooden board."
+      },
+      {
+        "id": "click-mouse",
+        "title": "Clicking a mouse",
+        "label": "Robot moving a mouse and clicking.",
+        "description": "Move the mouse to the purple mouse pad and click the left mouse button."
+      },
+      {
+        "id": "pick-bucket",
+        "title": "Lifting a bucket",
+        "label": "Robot picking up an item and lifting a basket.",
+        "description": "Place the boxed food into the bucket and then lift the bucket."
+      },
+      {
+        "id": "pinch-tongs",
+        "title": "Using tongs",
+        "label": "Robot using tongs to pinch an object.",
+        "description": "Grasp the tongs and perform three consecutive open-close motions."
+      },
+      {
+        "id": "fold-glass",
+        "title": "Folding glasses",
+        "label": "Robot folding glasses and placing them into a case.",
+        "description": "Fold the glasses and place them into the case."
+      }
+    ]
+  },
+  {
+    "heading": "Two arms",
+    "label": "bimanual",
+    "tasks": [
+      {
+        "id": "bimanual-microwave",
+        "title": "Microwave",
+        "label": "Bimanual robot operating a microwave.",
+        "description": "Open the microwave door, place the food inside, close the door, and press the start button."
+      },
+      {
+        "id": "bimanual-unlock-ipad",
+        "title": "Unlocking an iPad",
+        "label": "Bimanual robot unlocking an iPad.",
+        "description": "Grasp the iPad and enter the password 123 to unlock the device."
+      },
+      {
+        "id": "bimanual-hanoi",
+        "title": "Tower of Hanoi",
+        "label": "Bimanual robot solving a Hanoi tower task.",
+        "description": "Execute the final two moves of the three-level Tower of Hanoi."
+      },
+      {
+        "id": "bimanual-assembly",
+        "title": "Assembly",
+        "label": "Bimanual robot assembling an object.",
+        "description": "Grasp the tray with the left hand and the peg with the right hand, then insert the peg into the hole."
+      },
+      {
+        "id": "bimanual-photograph",
+        "title": "Taking a photo",
+        "label": "Bimanual robot positioning a photograph.",
+        "description": "Grasp the camera with the left hand, align it with the logo, and press the shutter button with the right hand."
+      }
+    ]
+  }
+]

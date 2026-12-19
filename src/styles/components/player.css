@@ -1,0 +1,66 @@
+/* Keep the tactile maps at the foot of each recording unobstructed. */
+.demo-player { position: relative; min-width: 0; isolation: isolate; }
+.task-viewer .demo-player { grid-area: video; align-self: start; }
+.demo-player video { cursor: pointer; }
+.demo-controls:not([hidden]), .demo-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+.demo-controls {
+  position: absolute;
+  inset: auto 12px 12px;
+}
+.task-viewer .demo-controls { top: 12px; bottom: auto; }
+.demo-controls button, .demo-controls input {
+  margin: 0;
+  height: 42px;
+  border-radius: 24px;
+  background: rgb(253 253 251 / 92%);
+  box-shadow: 0 2px 12px #19191720;
+  transition: background-color .18s, opacity .2s;
+}
+.demo-controls button:not([hidden]) {
+  flex: none;
+  width: 42px;
+  display: grid;
+  place-items: center;
+}
+.demo-sound.is-audible .muted-symbol, .demo-sound:not(.is-audible) .sound-symbol,
+.demo-player.is-playing .play-symbol, .demo-player:not(.is-playing) .pause-symbol { display: none; }
+.demo-tools { flex: 1; min-width: 0; transition: opacity .2s; }
+.demo-tools:has(input:disabled) { visibility: hidden; }
+.demo-controls input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  appearance: none;
+  cursor: pointer;
+  padding-inline: 14px;
+  background-image: linear-gradient(to right, var(--orange) var(--played), #19191738 var(--played));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: calc(100% - 28px) 3px;
+}
+.demo-controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--orange);
+  border-radius: 50%;
+}
+.demo-controls input::-moz-range-thumb { background: var(--orange); border: none; }
+.demo-toggle { pointer-events: auto; }
+.demo-player:not(.is-active, :has(:focus-visible)) .demo-tools,
+.demo-player.is-playing:not(.is-active, :has(:focus-visible)) .demo-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+.demo-player:is(.is-active, :has(:focus-visible)) .demo-tools { pointer-events: auto; }
+@media (hover: hover) {
+  .demo-controls button:hover { background: var(--orange); }
+}
+
+.media-error { margin-top: 12px; }
+.media-error button { color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); }

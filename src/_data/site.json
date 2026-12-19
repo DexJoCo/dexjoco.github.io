@@ -1,0 +1,7 @@
+{
+  "title": "DexJoCo — Benchmarks and Toolkits for Dexterous Manipulation",
+  "description": "DexJoCo supports task-oriented dexterous manipulation in MuJoCo, and DexJoCo2 supports visuotactile dexterous manipulation in Isaac Sim.",
+  "url": "https://dexjoco.github.io/",
+  "preview": "assets/image/dexjoco2/share.jpg",
+  "previewAlt": "DexJoCo2 surrounded by robotic hands performing manipulation tasks"
+}

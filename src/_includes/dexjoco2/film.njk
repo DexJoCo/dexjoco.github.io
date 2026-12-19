@@ -1,0 +1,14 @@
+<dialog class="film-dialog" data-film aria-label="DexJoCo2 project film">
+  <div class="film-bar">
+    <strong>DexJoCo2<span class="period"></span></strong>
+    <div class="film-quality" data-film-quality role="radiogroup" aria-label="Video quality">
+      <label><input class="sr-only" type="radio" name="film-quality" value="1080" checked><span>1080p</span></label>
+      <label><input class="sr-only" type="radio" name="film-quality" value="720"><span>720p</span></label>
+    </div>
+    <button type="button" aria-label="Close film" autofocus>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+  <video controls playsinline preload="none" width="1920" height="1080" aria-label="DexJoCo2 project film"></video>
+  <p role="alert" hidden>Unable to play the film. <a href="assets/video/dexjoco2/film-1280.mp4">Open the 720p video</a></p>
+</dialog>

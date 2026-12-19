@@ -1,0 +1,32 @@
+<section aria-labelledby="benchmark">
+  <div class="section-intro">
+    <h2 id="benchmark">11 manipulation tasks</h2>
+    <p>The tasks use one or two Franka Panda arms, each fitted with an Allegro Hand. The benchmark checks contact, object positions and the order of actions, from clicking a mouse to assembling parts.</p>
+  </div>
+  <section class="thumb-showcase" aria-label="DexJoCo manipulation demos">
+    {% for group in legacy %}
+    <div class="thumb-row-block">
+      <div class="thumb-row-head">
+        <h3>{{ group.heading | escape }}</h3>
+      </div>
+      <div class="thumb-carousel" data-carousel>
+        <button class="thumb-arrow thumb-arrow-prev" type="button" data-carousel-prev aria-label="Scroll {{ group.label }} demos left"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg></button>
+        <div class="thumb-viewport" data-carousel-viewport tabindex="0" role="region" aria-label="Manipulation demonstrations">
+          <div class="thumb-rail">
+            {% for task in group.tasks %}
+            <article data-carousel-item class="thumb-card">
+              <video loading="lazy" controls muted loop playsinline preload="none" aria-label="{{ task.label | escape }}" poster="assets/image/video-posters/tasks/{{ task.id }}_compressed.webp">
+                <source src="assets/video/tasks/{{ task.id }}_compressed.mp4" type="video/mp4">
+              </video>
+              <h3>{{ task.title | escape }}</h3>
+              <p>{{ task.description | escape }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+        <button class="thumb-arrow" type="button" data-carousel-next aria-label="Scroll {{ group.label }} demos right"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+</section>

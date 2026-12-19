@@ -1,0 +1,50 @@
+{% set full = datasets | downloadSize %}
+{% set initial = datasets | downloadSize(true) %}
+<section class="wrap datasets" id="datasets" aria-labelledby="datasets-title">
+  <header class="dataset-heading">
+    <h2 id="datasets-title">DexJoCo2 <em>datasets</em></h2>
+  </header>
+  <p class="release-intro">Both releases cover the same {{ datasets.stats.demonstrations }} demonstrations and {{ datasets.stats.frames }} synchronized frames. Each demonstration pairs standard and randomized RGB views with the same motion, actions and fingertip signals.</p>
+  <div class="releases">
+    <article>
+      <h3>DexJoCo2-LeRobot <span>Recommended</span></h3>
+      <p class="release-size">{{ full }} <span class="unit">GB</span></p>
+      <p>Train and evaluate policies with LeRobot v3.0 data, ready to use without conversion. Select the tasks and video streams you need.</p>
+      <p>Quantizing depth values to uint8 TacMaps and encoding the maps with lossless H.264 reduces tactile storage by 89%.</p>
+      <a class="action" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot" target="_blank" rel="noopener">Get LeRobot<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+    </article>
+    <article>
+      <h3>DexJoCo2-Raw</h3>
+      <p class="release-size">{{ datasets.raw }} <span class="unit">GB</span></p>
+      <p>Study fingertip contact at full precision with native Zarr data. Each fingertip records float32 deformation depths in millimeters.</p>
+      <p>This release also preserves the original teleoperation inputs and unmasked wrist camera views.</p>
+      <a class="text-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2-Raw" target="_blank" rel="noopener">Get Raw<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+    </article>
+  </div>
+  <div class="download" data-download style="--raw-gb: {{ datasets.raw }}; --full-gb: {{ full }}; --selected-gb: {{ initial }}">
+    <div class="download-options">
+      <h3>Download only what you need</h3>
+      <p>Choose one or more tasks with the LeRobot downloader. Every selection includes robot states, actions, fingertip forces and torques, and the files needed for evaluation.</p>
+      <fieldset hidden>
+        <legend>Estimate download size for all {{ tasks | length }} tasks</legend>
+        {% for stream in datasets.streams %}
+        <label><input type="checkbox" value="{{ stream.id }}"{% if stream.selected %} checked{% endif %}>{{ stream.name | escape }}</label>
+        {% endfor %}
+      </fieldset>
+      <noscript><p>The estimate covers standard RGB and tactile maps for all {{ tasks | length }} tasks.</p></noscript>
+      <a class="text-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot#download-one-task" target="_blank" rel="noopener">Download guide<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+    <div class="download-chart">
+      <div role="status" aria-atomic="true">
+        <p class="release-size"><span data-size>{{ initial }}</span> <span class="unit">GB</span></p>
+        <p data-savings>{{ (100 - initial * 100 / datasets.raw) | round }}% smaller than the full Raw release</p>
+      </div>
+      <dl>
+        <div><dt>Selected data</dt><dd><span class="bar" aria-hidden="true"></span><span data-selected>{{ initial }} GB</span></dd></div>
+        <div><dt>Full LeRobot</dt><dd><span class="bar" aria-hidden="true"></span><span>{{ full }} GB</span></dd></div>
+        <div><dt>Full Raw</dt><dd><span class="bar" aria-hidden="true"></span><span data-raw>{{ datasets.raw }} GB</span></dd></div>
+      </dl>
+      <p>Estimated download · {{ tasks | length }} tasks · {{ datasets.stats.demonstrations }} demonstrations</p>
+    </div>
+  </div>
+</section>

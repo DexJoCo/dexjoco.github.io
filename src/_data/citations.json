@@ -1,0 +1,4 @@
+{
+  "dexjoco2": "@misc{dexjoco2026dexjoco2,\n  title  = {{DexJoCo2}: A Benchmark and Toolkit for Visuotactile Dexterous Manipulation},\n  author = {{DexJoCo Team}},\n  year   = {2026},\n  url    = {https://dexjoco.github.io/}\n}",
+  "dexjoco": "@misc{wang2026dexjocobenchmarktoolkittaskoriented,\n  title={DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo},\n  author={Hanwen Wang and Weizhi Zhao and Xiangyu Wang and Siyuan Huang and He Lin and Boyuan Zheng and Rongtao Xu and Gang Wang and Yao Mu and He Wang and Lue Fan and Hongsheng Li and Zhaoxiang Zhang and Tieniu Tan},\n  year={2026},\n  eprint={2605.16257},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2605.16257},\n}"
+}

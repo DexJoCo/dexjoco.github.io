@@ -1,0 +1,71 @@
+/* Series citations and footer */
+.citation-block {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  column-gap: 5%;
+  padding-block: var(--space);
+  border-top: 1px solid var(--line);
+}
+.citation-list article { scroll-margin-top: 32px; }
+.citation-list article + article {
+  margin-top: clamp(28px, 3vw, 50px);
+  padding-top: clamp(34px, 3.5vw, 58px);
+  border-top: 1px solid var(--line);
+}
+.publication-title { font-size: clamp(23px, 2.25vw, 36px); line-height: 1.22; font-weight: 530; margin-bottom: 18px; max-width: 50ch; }
+.publication-title .arrow { margin-left: 8px; width: .8em; height: .8em; }
+.citation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; }
+.paper-status { display: flex; align-items: center; gap: 8px; color: var(--secondary); font-size: 16px; }
+.paper-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.authors { max-width: 95ch; font-size: 18px; }
+.authors span { display: block; margin-top: 12px; }
+.affiliation-list, .author-notes { color: var(--secondary); font-size: 16px; }
+.affiliation-list strong { font-weight: 480; }
+sup { font-size: .68em; }
+.citation-tools { margin-top: 16px; }
+.copy-button, .citation-tools summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  cursor: pointer;
+}
+.copy-button {
+  float: left;
+  margin-right: 20px;
+  padding-inline: 16px;
+  border-radius: 24px;
+  background: var(--stage);
+}
+.copy-button .arrow { color: #d65000; }
+@media (scripting: none) {
+  .copy-button { display: none; }
+}
+.citation-tools summary { gap: 6px; color: var(--secondary); font-size: 17px; font-weight: 530; }
+.citation-tools summary::-webkit-details-marker { display: none; }
+.citation-tools details[open] .arrow { transform: rotate(180deg); }
+.citation-tools :is(button, summary):hover { color: #bf4900; }
+.bibtex-block {
+  clear: both;
+  margin-top: 12px;
+  padding: 20px;
+  background: var(--stage);
+  font-size: 15px;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.site-footer .wrap { padding-block: 54px; display: flex; align-items: center; gap: 32px; font-size: 17px; }
+.site-footer .brand { margin-right: auto; }
+
+@media (max-width: 800px) {
+  .citation-block { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
+  .bibtex-block { padding: 14px; font-size: 14px; }
+  .site-footer .wrap { flex-wrap: wrap; padding-block: 40px; }
+  .site-footer a[href^="mailto:"] { order: 1; width: 100%; }
+}
+
+@media (max-width: 720px) {
+  .authors, .citation-meta { font-size: 17px; }
+  .site-footer .wrap { gap: 20px; }
+}

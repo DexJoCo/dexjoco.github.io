@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Teleoperation",
+    "settings": [
+      {
+        "id": "01-initial-pose",
+        "title": "Initial pose",
+        "caption": "The initial positions and orientations of task objects vary across demonstrations."
+      },
+      {
+        "id": "02-relative-layout",
+        "title": "Relative layout",
+        "caption": "Objects are rearranged to vary their positions relative to one another."
+      },
+      {
+        "id": "03-surface-height",
+        "title": "Surface height",
+        "caption": "The height of the work surface varies relative to the robot base."
+      },
+      {
+        "id": "04-physical-parameters",
+        "title": "Physical parameters",
+        "caption": "Mechanically coupled parameters are perturbed together around their nominal values."
+      }
+    ]
+  },
+  {
+    "title": "Replay",
+    "settings": [
+      {
+        "id": "05-object-appearance",
+        "title": "Object appearance",
+        "caption": "For each core object, the original appearance and ten alternatives are equally likely."
+      },
+      {
+        "id": "06-tabletop-texture",
+        "title": "Tabletop texture",
+        "caption": "The same motion is rendered with different tabletop textures."
+      },
+      {
+        "id": "07-background-appearance",
+        "title": "Background appearance",
+        "caption": "The same task is rendered against different backgrounds."
+      },
+      {
+        "id": "08-indoor-lighting",
+        "title": "Indoor lighting",
+        "caption": "The scene is rendered under different lighting conditions, including variations in color temperature."
+      },
+      {
+        "id": "09-camera-pose",
+        "title": "Camera pose",
+        "caption": "Camera positions and orientations vary around their recorded poses."
+      },
+      {
+        "id": "10-instruction-wording",
+        "title": "Instruction wording",
+        "caption": "Task instructions are rephrased while preserving the original goal and constraints."
+      }
+    ]
+  }
+]

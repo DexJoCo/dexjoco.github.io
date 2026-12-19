@@ -1,0 +1,61 @@
+{
+  "films": [
+    {
+      "id": "usb-drive",
+      "title": "Insert the USB Drive",
+      "description": "The laptop displays a notification when the drive is fully inserted."
+    },
+    {
+      "id": "microwave",
+      "title": "Heat Food in the Microwave",
+      "description": "The tongs lift the bun and place it inside the microwave before the door closes."
+    },
+    {
+      "id": "pipette",
+      "title": "Transfer Liquid with a Pipette",
+      "description": "The pipette transfers liquid between beakers, and the mixture turns dark blue."
+    },
+    {
+      "id": "card-reader",
+      "title": "Swipe the Bank Card",
+      "description": "The card slides through the reader and the display confirms the swipe."
+    },
+    {
+      "id": "power-drill",
+      "title": "Drive a Screw with a Power Drill",
+      "description": "The drill aligns with the screw and drives it into the workpiece."
+    },
+    {
+      "id": "phone",
+      "title": "Unlock the Phone",
+      "description": "The phone wakes, registers three taps and displays the home screen."
+    },
+    {
+      "id": "mouse",
+      "title": "Move and Click the Mouse",
+      "description": "The mouse moves onto the pad and a left click wakes the monitor."
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "Room structure"
+    },
+    {
+      "start": 4.2,
+      "title": "Workspace layout"
+    },
+    {
+      "start": 8.533,
+      "title": "Scene props"
+    },
+    {
+      "start": 12.1,
+      "title": "Core assets"
+    },
+    {
+      "start": 16.4,
+      "title": "Interaction"
+    }
+  ]
+}

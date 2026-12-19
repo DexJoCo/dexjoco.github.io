@@ -1,0 +1,19 @@
+{
+  "name": "dexjoco.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy && node tests/check-site.js",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@playwright/test": "1.66.1",
+    "esbuild": "0.28.2",
+    "parse5": "8.1.1"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

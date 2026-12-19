@@ -1,0 +1,53 @@
+<section class="trajectory" id="trajectory" aria-labelledby="trajectory-title" data-trajectory>
+  <div class="wrap trajectory-layout">
+    <header>
+      <h2 id="trajectory-title">Multimodal <em>trajectory</em></h2>
+      <p>Releasing the pipette plunger from the first stop draws in 200 µL. Pressing past that stop expels the remaining liquid.</p>
+    </header>
+    <figure class="trajectory-views">
+      <video loading="lazy" muted playsinline controls preload="none" width="1320" height="360"
+             poster="assets/image/video-posters/dexjoco2/pipette-trajectory.webp"
+             src="assets/video/dexjoco2/pipette-trajectory.mp4"
+             aria-label="Pipette transfer with synchronized ego and right wrist cameras and the right thumb deformation map"></video>
+      <figcaption><span>Ego view</span><span>Right wrist</span><span>Thumb deformation</span></figcaption>
+    </figure>
+    <div class="trajectory-inspector" hidden>
+      <div class="traces">
+        <div class="trace" data-signal="depth">
+          <div>Peak indentation <strong></strong></div>
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        </div>
+        <div class="trace" data-signal="travel">
+          <div>Plunger travel <strong></strong></div>
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        </div>
+        <div class="trace" data-signal="volume">
+          <div>Liquid in tip <strong></strong></div>
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        </div>
+        <div class="trace-cursor">
+          <input aria-label="Pipette transfer time" type="range" min="0" value="500" step="1" max="742">
+        </div>
+      </div>
+      <div class="trace-tools">
+        <div class="trace-playback">
+          <button type="button" aria-label="Play trajectory">
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4 19 12 6 20Z" fill="currentColor"/>
+              <path d="M8 5v14M16 5v14" stroke-width="3.5"/>
+            </svg>
+          </button>
+          <span data-time></span>
+        </div>
+        <div class="trace-events" role="group" aria-label="Inspect a moment in the demonstration">
+          <button type="button" data-frame="500">First stop</button>
+          <button type="button" data-frame="560">Aspiration</button>
+          <button type="button" data-frame="696">Second stop</button>
+        </div>
+      </div>
+    </div>
+    <p class="trajectory-source"><a class="text-link" href="https://huggingface.co/datasets/DexJoCo/DexJoCo2-Raw" target="_blank" rel="noopener">DexJoCo2-Raw<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+      <span>Adapted from DexJoCo2 contributors (2026) under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e8e6e0">
+  <meta name="format-detection" content="telephone=no">
+  <title>{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DexJoCo">
+  <meta property="og:url" content="{{ site.url | escape }}">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:image" content="{{ site.url | escape }}{{ site.preview | escape }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="{{ site.previewAlt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ site.title | escape }}">
+  <meta name="twitter:description" content="{{ site.description | escape }}">
+  <meta name="twitter:image" content="{{ site.url | escape }}{{ site.preview | escape }}">
+  <meta name="twitter:image:alt" content="{{ site.previewAlt | escape }}">
+  <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
+  <link rel="stylesheet" href="{{ 'css' | bundle }}">
+  <script defer src="{{ 'js' | bundle }}"></script>
+</head>
+<body>
+  {% include "shared/icons.njk" %}
+  <a class="skip-link" href="#top">Skip to content</a>
+  {% include "shared/navigation.njk" %}
+  {% include "shared/video-player.njk" %}
+  <main id="top">
+    {{ content | safe }}
+  </main>
+  {% include "shared/footer.njk" %}
+  <script data-goatcounter="https://dexjoco.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

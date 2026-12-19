@@ -1,0 +1,35 @@
+{
+  "stats": {
+    "demonstrations": "1,800",
+    "frames": "1,007,526",
+    "variants": "2,538",
+    "demosPerTask": 100
+  },
+  "raw": 46.85,
+  "streams": [
+    {
+      "id": "rgb",
+      "name": "Standard RGB",
+      "selected": true
+    },
+    {
+      "id": "randomized",
+      "name": "Randomized RGB",
+      "selected": false
+    },
+    {
+      "id": "tactile",
+      "name": "Tactile maps",
+      "selected": true
+    }
+  ],
+  "sizes": {
+    "rgb": 8.49,
+    "randomized": 8.53,
+    "tactile": 3.77,
+    "randomized rgb": 16.29,
+    "rgb tactile": 11.53,
+    "randomized tactile": 11.57,
+    "randomized rgb tactile": 19.32
+  }
+}

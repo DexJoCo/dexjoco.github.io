@@ -1,0 +1,50 @@
+<header class="site-header">
+  <nav data-navigation class="top-nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="DexJoCo home">
+      <img src="assets/image/icon/dexjoco_logo_light.svg" width="144" height="30" alt="DexJoCo">
+    </a>
+    <button data-nav-toggle class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+    <ul data-nav-menu class="site-nav" id="primary-nav">
+      <li>
+        <details class="chapters">
+          <summary>DexJoCo2<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul>
+            <li><a href="#dexjoco2">Overview</a></li>
+            <li><a href="#tasks-title">Demonstrations</a></li>
+            <li><a href="#trajectory">Multimodal trajectory</a></li>
+            <li><a href="#datasets">Datasets</a></li>
+            <li><a href="#task-generation">Task generation</a></li>
+            <li><a href="#fingertip-contact">Fingertip simulation</a></li>
+            <li><a href="#domain-randomization">Domain randomization</a></li>
+            <li><a href="#citation">Citation</a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details class="chapters">
+          <summary>DexJoCo<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul>
+            <li><a href="#dexjoco">Overview</a></li>
+            <li><a href="#benchmark">Manipulation tasks</a></li>
+            <li><a href="#toolkit">Motion capture</a></li>
+            <li><a href="#policy">Training data</a></li>
+            <li><a href="#evaluation">Policy evaluation</a></li>
+            <li><a href="#cite-dexjoco">Citation</a></li>
+          </ul>
+        </details>
+      </li>
+      <li class="nav-profiles">
+        <a href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener" aria-label="DexJoCo on GitHub" title="GitHub">
+          {% include "shared/github.njk" %}
+        </a>
+        <a href="https://huggingface.co/DexJoCo" target="_blank" rel="noopener" aria-label="DexJoCo on Hugging Face" title="Hugging Face">
+          {% include "shared/huggingface.njk" %}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
