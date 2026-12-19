@@ -8,6 +8,7 @@ Static homepage for DexJoCo2 in Isaac Sim and the original DexJoCo benchmark and
 - `style.css` - page styling
 - `styles/mobile.css` - phone layout, typography, touch controls, and reduced-motion scrolling
 - `scripts/intro.js` - one-shot opening film, playback and audio controls, and final still
+- `scripts/film.js` - on-demand DexJoCo2 project film and quality selection
 - `scripts/player.js` - shared play, seek and fullscreen controls for both generations of demo videos
 - `scripts/videos.js` - visibility-based playback, single-player coordination and data saving
 - `scripts/navigation.js` - chapter navigation, scroll progress and the summary entrance animation
@@ -33,6 +34,7 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Feature | Markup contract |
 | --- | --- |
 | Intro | `data-intro` layers the video over a matching image and includes playback and sound controls |
+| Project film | `data-film-link` links to the 720p MP4 and supplies the 1080p URL in `data-hd` for the `data-film` dialog |
 | Demo videos | Other native `video` elements follow visibility and reduced-motion preferences |
 | Navigation | `data-navigation` contains `data-nav-toggle` and `data-nav-menu` |
 | Task viewer | `data-task-viewer` contains one `data-task` article per video, a name selector, previous/next controls, and `data-task-picker` |
@@ -62,6 +64,23 @@ still visible with a manual play option.
 When replacing the opening, update all three H.264 encodes with fast-start MP4
 metadata and the original audio, the poster, the still in both formats and the
 share preview.
+
+## DexJoCo2 project film
+
+Watch film opens a native dialog. The player gets its source only on click and
+releases it on close. Screens up to 1024 CSS pixels wide, data saver and reported
+3G or slower connections default to 720p. Other viewers start at 1080p. Switching
+quality keeps the playhead and pause state. Without JavaScript or dialog support,
+the link opens the 720p file directly.
+
+Keep the source in the ignored `assets_raw/video/dexjoco2/DexJoCo2.mp4`.
+The two H.264 encodes in `assets/video/dexjoco2/` use 30 fps, yuv420p,
+a maximum keyframe interval of 60 frames and MP4 fast start.
+
+| File | Frame size | x264 preset / CRF | Max rate / buffer | Stereo AAC |
+| --- | --- | --- | --- | --- |
+| `film-1280.mp4` | 1280 × 720 | slow / 24 | 1850k / 3700k | 112k |
+| `film-1920.mp4` | 1920 × 1080 | slow / 22 | 4600k / 9200k | 160k |
 
 ## DexJoCo2 tasks
 
@@ -193,7 +212,7 @@ Demonstrations pause when another starts, when they leave the viewport or when
 the page is hidden. In manual mode they stay paused on return. The original
 MuJoCo demo grids and the interactive trajectory always start paused. Other
 players wait until at least 55% visible and scrolling has settled for
-160 ms. Direct playback bypasses the wait. Non-intro videos request native
+160 ms. Direct playback bypasses the wait. Demo videos request native
 lazy loading and use `preload="none"`. The task viewer releases buffers beyond
 the three most recently played recordings and restores their positions when
 played again. Playback mode is selected when the page loads.

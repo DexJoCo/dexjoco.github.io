@@ -224,6 +224,54 @@ h1 {
 }
 .period { display: inline-block; margin-left: .05em; width: .14em; height: .14em; border-radius: 50%; background: var(--orange); }
 .intro-copy .actions { margin-top: clamp(24px, 2.25vw, 42px); justify-content: center; }
+.film-link {
+  border-radius: 50px;
+  background: rgb(255 255 255 / 76%);
+  padding: 17px 22px;
+  transition: background 180ms, transform 180ms;
+}
+@media (hover: hover) and (min-width: 721px) {
+  .film-link:hover { background: white; text-decoration: none; transform: translateY(-2px); }
+}
+
+html:has(.film-dialog[open]) { overflow: hidden; }
+.film-dialog {
+  width: min(92vw, 1440px, (100dvh - 84px) * 16 / 9);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  color-scheme: dark;
+}
+.film-dialog:not([open]) { display: none; }
+.film-dialog::backdrop { background: rgb(10 10 9 / 97%); }
+.film-dialog video { border-radius: 12px; }
+.film-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.film-bar strong { margin-right: auto; letter-spacing: -.04em; font-size: 22px; }
+.film-bar select {
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: none;
+}
+.film-bar option { background: var(--ink); }
+.film-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff24;
+}
+.film-bar button:hover { background: var(--orange); color: var(--ink); }
+.film-dialog :focus-visible { outline-color: var(--orange); outline-offset: -3px; }
+.film-dialog p { color: inherit; text-align: center; margin-top: 12px; }
+.film-dialog a { text-decoration: underline; text-decoration-color: var(--orange); }
 
 /* Shared sections and benchmark carousels */
 .article-layout > section { padding-block: var(--space); }

@@ -5,6 +5,7 @@
   if (!intro) return;
 
   const video = intro.querySelector("[data-intro-video]");
+  const film = document.querySelector("[data-film]");
   const still = intro.querySelector("img");
   const controls = intro.querySelector("[data-intro-controls]");
   const playback = intro.querySelector("[data-intro-playback]");
@@ -26,7 +27,7 @@
   }
 
   function syncPlayback() {
-    if (!shouldPlay || !inView || document.hidden) {
+    if (!shouldPlay || !inView || document.hidden || film?.open) {
       video.pause();
       return;
     }
@@ -75,6 +76,7 @@
 
   video.hidden = !shouldPlay;
   controls.hidden = false;
+  film?.addEventListener("close", syncPlayback);
   document.addEventListener("visibilitychange", syncPlayback);
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {

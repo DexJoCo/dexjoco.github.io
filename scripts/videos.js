@@ -1,7 +1,8 @@
 (() => {
   "use strict";
 
-  const videos = document.querySelectorAll("video:not([data-intro-video])");
+  const film = document.querySelector("[data-film]");
+  const videos = document.querySelectorAll("video:not([data-intro-video], [data-film] video)");
   const connection = navigator.connection;
   const manualPlayback = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     || connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType)
@@ -34,7 +35,7 @@
     timer = setTimeout(() => {
       pending = null;
       if (Math.abs(window.scrollY - startY) > 8) return schedule(video);
-      if (!document.hidden && video.paused && !video.hasAttribute("data-user-paused")) {
+      if (!document.hidden && !film?.open && video.paused && !video.hasAttribute("data-user-paused")) {
         video.play().catch(() => {});
       }
     }, 160);

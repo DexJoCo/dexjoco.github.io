@@ -25,9 +25,10 @@
   <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">
-  <link rel="stylesheet" href="style.css?v=11">
-  <link rel="stylesheet" href="styles/mobile.css?v=8">
-  <script defer src="scripts/intro.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="styles/mobile.css?v=9">
+  <script defer src="scripts/intro.js?v=3"></script>
+  <script defer src="scripts/film.js?v=1"></script>
   <script defer src="scripts/tasks.js?v=4"></script>
   <script defer src="scripts/trajectory.js?v=3"></script>
   <script defer src="scripts/datasets.js?v=1"></script>
@@ -35,7 +36,7 @@
   <script defer src="scripts/generation.js?v=2"></script>
   <script defer src="scripts/domains.js?v=2"></script>
   <script defer src="scripts/player.js?v=2"></script>
-  <script defer src="scripts/videos.js?v=6"></script>
+  <script defer src="scripts/videos.js?v=7"></script>
   <script defer src="scripts/navigation.js?v=4"></script>
   <script defer src="scripts/carousels.js?v=2"></script>
   <script defer src="scripts/citation.js?v=3"></script>
@@ -165,10 +166,28 @@
         <h1 id="dataset-title"><span class="sr-only">DexJoCo2. </span>A Benchmark&nbsp;and&nbsp;Toolkit for&nbsp;Visuotactile Dexterous&nbsp;Manipulation<span class="period"></span></h1>
         <div class="actions">
           <a class="action" href="#tasks-title">Explore benchmark<svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="text-link film-link" data-film-link href="assets/video/dexjoco2/film-1280.mp4" data-hd="assets/video/dexjoco2/film-1920.mp4">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 3 14Z"/></svg>
+            Watch film
+          </a>
           <a class="text-link" href="#datasets">Datasets<svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="text-link" href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener">Code<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
+      <dialog class="film-dialog" data-film aria-label="DexJoCo2 project film">
+        <div class="film-bar">
+          <strong>DexJoCo2<span class="period"></span></strong>
+          <select aria-label="Video quality">
+            <option value="720">720p</option>
+            <option value="1080">1080p</option>
+          </select>
+          <button type="button" aria-label="Close film" autofocus>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+        </div>
+        <video controls playsinline preload="none" width="1920" height="1080" aria-label="DexJoCo2 project film"></video>
+        <p role="alert" hidden>Unable to play the film. <a href="assets/video/dexjoco2/film-1280.mp4">Open the 720p video</a></p>
+      </dialog>
     </section>
 
     <section class="wrap dataset" id="tasks" aria-labelledby="tasks-title">

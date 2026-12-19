@@ -17,6 +17,7 @@
   .section-intro h2, h2 { font-size: clamp(30px, 7vw, 48px); }
   .section-intro { margin-bottom: 30px; }
   .intro-copy { padding-top: 22px; }
+  .intro-copy .actions { gap: 16px; }
   h1 { font-size: clamp(23px, 7.35vw, 38px); }
   .intro-controls:not([hidden]) { top: 8px; bottom: auto; right: 4vw; gap: 5px; }
   .dataset { padding-bottom: 36px; max-width: 550px; }
@@ -162,14 +163,16 @@
   .site-footer .wrap { gap: 20px; }
 }
 
-@media (max-width: 460px) {
+@media (max-width: 720px) {
   .intro-copy .actions {
     display: grid;
-    grid-template-columns: max-content max-content;
+    grid-template-columns: repeat(3, max-content);
     justify-items: center;
-    gap: 6px 24px;
+    gap: 6px clamp(12px, 5vw, 28px);
   }
   .intro-copy .action { grid-column: 1 / -1; }
+  .film-link { padding: 0; background: none; }
+  .film-link svg { width: 13px; }
 }
 
 @media (max-width: 380px) {
