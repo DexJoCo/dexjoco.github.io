@@ -34,7 +34,7 @@ Use `data-*` attributes for behavior and CSS classes for presentation:
 | Feature | Markup contract |
 | --- | --- |
 | Intro | `data-intro` layers the video over a matching image and includes playback and sound controls |
-| Project film | `data-film-link` links to the 720p MP4 and supplies the 1080p URL in `data-hd` for the `data-film` dialog |
+| Project film | `data-film-link` links to the 1080p MP4 and supplies the 720p URL in `data-sd` for the `data-film` dialog |
 | Demo videos | Other native `video` elements follow visibility and reduced-motion preferences |
 | Navigation | `data-navigation` contains `data-nav-toggle` and `data-nav-menu` |
 | Task viewer | `data-task-viewer` contains one `data-task` article per video, a name selector, previous/next controls, and `data-task-picker` |
@@ -68,10 +68,10 @@ share preview.
 ## DexJoCo2 project film
 
 Watch film opens a native dialog. The player gets its source only on click and
-releases it on close. Screens up to 1024 CSS pixels wide, data saver and reported
-3G or slower connections default to 720p. Other viewers start at 1080p. Switching
-quality keeps the playhead and pause state. Without JavaScript or dialog support,
-the link opens the 720p file directly.
+releases it on close. All devices default to 1080p. The quality buttons switch
+between 1080p and 720p while keeping the playhead and pause state. If 1080p
+fails to start, the player retries at 720p. Without JavaScript or dialog support,
+the link opens the 1080p file directly.
 
 Keep the source in the ignored `assets_raw/video/dexjoco2/DexJoCo2.mp4`.
 The two H.264 encodes in `assets/video/dexjoco2/` use 30 fps, yuv420p,

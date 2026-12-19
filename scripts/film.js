@@ -6,17 +6,14 @@
   if (!link || !dialog?.showModal) return;
 
   const video = dialog.querySelector("video");
-  const quality = dialog.querySelector("select");
+  const quality = dialog.querySelector("[data-film-quality]");
+  const lowerQuality = quality.querySelector('[value="720"]');
   const error = dialog.querySelector('[role="alert"]');
   link.setAttribute("aria-haspopup", "dialog");
 
-  const connection = navigator.connection;
-  const saveData = connection?.saveData || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
-  quality.value = saveData || matchMedia("(max-width: 1024px)").matches ? "720" : "1080";
-
   function loadFilm(position, play) {
     error.hidden = true;
-    video.src = quality.value === "1080" ? link.dataset.hd : link.href;
+    video.src = lowerQuality.checked ? link.dataset.sd : link.href;
     video.currentTime = position;
     if (play) video.play().catch(() => {
       // Native controls remain available if the browser requires another tap.
@@ -36,8 +33,8 @@
   });
   video.addEventListener("error", () => {
     if (!dialog.open) return;
-    if (quality.value === "1080" && video.currentTime === 0) {
-      quality.value = "720";
+    if (!lowerQuality.checked && video.currentTime === 0) {
+      lowerQuality.checked = true;
       loadFilm(0, true);
     } else {
       error.hidden = false;

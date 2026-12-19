@@ -248,25 +248,30 @@ html:has(.film-dialog[open]) { overflow: hidden; }
 .film-dialog:not([open]) { display: none; }
 .film-dialog::backdrop { background: rgb(10 10 9 / 97%); }
 .film-dialog video { border-radius: 12px; }
-.film-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
-.film-bar strong { margin-right: auto; letter-spacing: -.04em; font-size: 22px; }
-.film-bar select {
-  font: inherit;
-  font-size: 16px;
-  min-height: 44px;
-  cursor: pointer;
-  background: transparent;
-  color: inherit;
-  border: none;
+.film-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.film-bar strong { margin-right: auto; letter-spacing: -.04em; font-size: clamp(18px, 5vw, 22px); }
+.film-quality, .film-bar button {
+  height: 44px;
+  border-radius: 50px;
+  background: #ffffff24;
 }
-.film-bar option { background: var(--ink); }
+.film-quality { display: flex; padding-inline: 4px; }
+.film-quality label { display: grid; align-items: center; cursor: pointer; }
+.film-quality span {
+  min-width: clamp(58px, 16vw, 70px);
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 590;
+  line-height: 36px;
+  text-align: center;
+}
+.film-quality label:hover span { background: #ffffff18; }
+.film-quality input:checked + span { color: var(--ink); background: var(--orange); }
+.film-quality input:focus-visible + span { outline: 2px solid var(--paper); outline-offset: 1px; }
 .film-bar button {
   display: grid;
   place-items: center;
   width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #ffffff24;
 }
 .film-bar button:hover { background: var(--orange); color: var(--ink); }
 .film-dialog :focus-visible { outline-color: var(--orange); outline-offset: -3px; }
