@@ -1,0 +1,42 @@
+{% macro newsLink(label, url) -%}
+  {% set external = url[0] != "#" -%}
+  <a href="{{ url | escape }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ label | escape }}<svg class="arrow" aria-hidden="true"><use href="{% if external %}#out{% else %}#down{% endif %}"/></svg></a>
+{%- endmacro %}
+
+{% macro newsList(items) %}
+  <ul class="news-list">
+    {% for item in items %}
+    <li>
+      <time datetime="{{ item.date | escape }}">{{ item.date | replace("-", ".") }}</time>
+      <div>
+        <strong>{% if item.url %}{{ newsLink(item.headline, item.url) }}{% else %}{{ item.headline | escape }}{% endif %}</strong>
+        {% if item.text %}{{ item.text | escape }}{% endif %}
+        {% if item.links %}
+        <span class="news-links">
+          {% for label, url in item.links %}
+          {{ newsLink(label, url) }}
+          {% endfor %}
+        </span>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% set limit = 5 %}
+<section class="wrap news" id="news" aria-labelledby="news-title">
+  <h2 id="news-title">News<span class="period"></span></h2>
+  <div>
+    {{ newsList(news.slice(0, limit)) }}
+    {% if news.length > limit %}
+    <details>
+      <summary class="text-link">
+        <span>View all news</span><span>Show less</span>
+        <svg class="arrow" aria-hidden="true"><use href="#down"/></svg>
+      </summary>
+      {{ newsList(news.slice(limit)) }}
+    </details>
+    {% endif %}
+  </div>
+</section>

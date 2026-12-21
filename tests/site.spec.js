@@ -9,6 +9,27 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", error => { throw error; });
 });
 
+test("News navigation and keyboard disclosure show the latest five updates first", async ({ page }) => {
+  await page.goto(home);
+  const toggle = page.locator("[data-nav-toggle]");
+  if (await toggle.isVisible()) await toggle.click();
+  await page.getByRole("link", { name: "News", exact: true }).click();
+  await expect(page).toHaveURL(home + "#news");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  const news = page.locator("#news");
+  await expect(news.getByRole("heading")).toBeInViewport();
+  const entries = news.getByRole("listitem");
+  await expect(entries).toHaveCount(5);
+  const summary = news.locator("summary");
+  await summary.press("Enter");
+  const data = JSON.parse(readFileSync("src/_data/news.json", "utf8"));
+  await expect(entries).toHaveCount(data.length);
+  await expect(news.locator("time")).toHaveText(data.map(item => item.date.replace("-", ".")));
+  await expect(news.getByText("Show less")).toBeVisible();
+  await summary.click();
+  await expect(entries).toHaveCount(5);
+});
+
 test("the film loads on demand, changes quality in place and releases its buffer", async ({ page }) => {
   const requests = [];
   page.on("request", request => {

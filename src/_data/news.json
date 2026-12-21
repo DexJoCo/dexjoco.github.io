@@ -1,0 +1,72 @@
+[
+  {
+    "date": "2026-12",
+    "headline": "DexJoCo datasets surpass 100,000 downloads on Hugging Face.",
+    "url": "https://huggingface.co/DexJoCo/datasets"
+  },
+  {
+    "date": "2026-12",
+    "headline": "DexJoCo2",
+    "text": "code and 1,800 human demonstrations across 18 visuotactile tasks are now available.",
+    "links": {
+      "Code": "https://github.com/brave-eai/dexjoco/tree/main/dexjoco2",
+      "Raw": "https://huggingface.co/datasets/DexJoCo/DexJoCo2-Raw",
+      "LeRobot": "https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot"
+    }
+  },
+  {
+    "date": "2026-12",
+    "headline": "DexJoCo reaches 300 GitHub stars.",
+    "url": "https://github.com/brave-eai/dexjoco",
+    "text": "Thank you for your support!"
+  },
+  {
+    "date": "2026-11",
+    "headline": "RLinf",
+    "text": "now supports SFT and PPO for CNN and π₀.₅ policies on DexJoCo.",
+    "links": {
+      "Tutorial": "https://rlinf.readthedocs.io/en/latest/rst_source/examples/embodied/dexjoco.html"
+    }
+  },
+  {
+    "date": "2026-11",
+    "headline": "DexJoCo v1.1",
+    "text": "adds native LeRobot support for policy training and evaluation.",
+    "links": {
+      "Code": "https://github.com/brave-eai/dexjoco/tree/v1.1",
+      "Dataset": "https://huggingface.co/datasets/DexJoCo/DexJoCo-Datasets-v1.1"
+    }
+  },
+  {
+    "date": "2026-11",
+    "headline": "DexJoCo2 for Open-X-Tactile",
+    "text": "includes 2,200 trajectories across 10 tasks.",
+    "links": {
+      "Project": "https://open-x-tactile.github.io/",
+      "Dataset": "https://huggingface.co/datasets/DexJoCo/DexJoCo2_OXT"
+    }
+  },
+  {
+    "date": "2026-10",
+    "headline": "Introducing DexJoCo2,",
+    "text": "a benchmark and toolkit for visuotactile dexterous manipulation in Isaac Sim.",
+    "links": {
+      "Explore": "#tasks-title"
+    }
+  },
+  {
+    "date": "2026-06",
+    "headline": "DexJoCo earns its first 100 stars on GitHub.",
+    "url": "https://github.com/brave-eai/dexjoco"
+  },
+  {
+    "date": "2026-05",
+    "headline": "Introducing DexJoCo,",
+    "text": "a benchmark and toolkit for task-oriented dexterous manipulation in MuJoCo.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2605.16257",
+      "Code": "https://github.com/brave-eai/dexjoco/tree/main/dexjoco1",
+      "Dataset": "https://huggingface.co/datasets/DexJoCo/DexJoCo-Datasets-LeRobot"
+    }
+  }
+]
