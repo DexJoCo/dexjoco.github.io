@@ -74,3 +74,55 @@
   transform: translateY(-50%);
   font-size: calc(1.12 * var(--rank-size));
 }
+
+.ridge-banner {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--stage);
+}
+.ridge-banner header {
+  position: absolute;
+  z-index: 1;
+  top: 8.5%;
+  left: 4.2%;
+}
+.ridge-banner h2 { font-size: 4.2cqw; }
+.ridge-banner p { margin-top: .6cqw; font-size: max(15px, 1.5cqw); }
+.ridge-banner .action {
+  min-height: 0;
+  margin-top: 1.35cqw;
+  padding: 1.1cqw 1.8cqw;
+  font-size: clamp(15px, 1.35cqw, 18px);
+}
+@container (max-width: 960px) {
+  .ridge-banner header {
+    position: relative;
+    padding: clamp(22px, 5cqw, 32px) 6% 0;
+    inset: auto;
+    margin-bottom: clamp(-8cqw, 96px - 21cqw, 16px);
+  }
+  .ridge-banner h2 { font-size: clamp(30px, 8cqw, 40px); }
+  .ridge-banner p { margin-top: 6px; font-size: clamp(15px, 4cqw, 17px); }
+  .ridge-banner .action { margin-top: 16px; padding: 12px 18px; }
+  .ridge-banner .ascent-scene { aspect-ratio: auto; height: clamp(100cqw / 3, 220px, 50cqw); }
+  .ridge-banner .ascent-scene img { mask-image: linear-gradient(transparent, black 26%); }
+  .ridge-banner .ascent-pin {
+    --mark-size: clamp(20px, 6.4cqw, 31px);
+    --rank-size: clamp(11px, 3.2cqw, 13px);
+    width: calc(var(--mark-size) + 4px);
+  }
+  .ridge-banner .ascent-pin::after { width: max(1.3cqw, 6px); border-width: 1px; }
+  .ridge-banner .ascent-pin .model-mark { border-width: 1.5px; }
+  .ridge-banner .ridge-path { stroke-width: 1; }
+}
+
+.ridge-flag {
+  position: absolute;
+  left: 83.5%;
+  top: 26.2%;
+  transform: translate(-15%, -88.89%);
+  width: clamp(22px, 4cqw, 52px);
+  filter: drop-shadow(0 2px 3px #70472720);
+}

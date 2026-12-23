@@ -30,19 +30,35 @@ test("News navigation and keyboard disclosure show the latest five updates first
   await expect(entries).toHaveCount(5);
 });
 
-test("the homepage ridge links to the same overall rankings", async ({ page }) => {
+test("the homepage links to the published rankings or invites the first submission", async ({ page }) => {
+  const published = JSON.parse(readFileSync("src/_data/submissions.json", "utf8"));
   await page.goto(home);
   const preview = page.getByRole("region", { name: "Leaderboard" });
-  const link = preview.getByRole("link", { name: "View full rankings" });
+  const link = preview.getByRole("link", { name: "View leaderboard" });
   await link.scrollIntoViewIfNeeded();
-  await expect(link).toHaveAccessibleDescription("Simulated results across 18 tasks");
-  const labels = preview.locator(".ascent-pin b");
-  const ranks = await labels.allTextContents();
-  expect(ranks.length).toBeGreaterThan(0);
-  for (const label of await labels.all()) await expect(label).toBeInViewport({ ratio: 1 });
+  if (published.entries.length) {
+    const labels = await preview.locator(".ascent-pin b").allTextContents();
+    expect(labels.length).toBeGreaterThan(0);
+    await link.click();
+    await expect(page.locator(".ascent-pin b")).toHaveText(labels);
+    return;
+  }
+  await expect(link).toHaveAccessibleDescription("Awaiting the first submission");
+  await expect(preview.locator(".ascent-pin")).toHaveCount(0);
+  await expect(preview.locator(".ridge-flag")).toBeInViewport({ ratio: 1 });
   await preview.locator(".ascent-scene").click();
   await expect(page).toHaveURL(pathToFileURL("dist/leaderboard.html").href);
-  await expect(page.locator(".ascent-pin b")).toHaveText(ranks);
+  for (const title of ["No rankings yet", "No paired runs yet"]) {
+    const board = page.locator(".board");
+    await expect(board.getByRole("heading", { name: title })).toBeVisible();
+    expect(JSON.parse(await board.locator("[data-submissions]").getAttribute("data-submissions")).entries).toEqual([]);
+    await expect(board.locator("table:visible, button:visible, select:visible, .ascent-pin")).toHaveCount(0);
+    await expect(board.locator(".ridge-flag")).toBeVisible();
+    await expect(board.getByRole("link", { name: "Evaluation protocol" })).toHaveAttribute("href", "evaluation-protocol.html");
+    await board.getByRole("link", { name: "Submit results" }).click();
+    await expect(page).toHaveURL(pathToFileURL("dist/submit.html").href);
+    if (title === "No rankings yet") await page.goto(pathToFileURL("dist/tactile-analysis.html").href);
+  }
 });
 
 test("the film loads on demand, changes quality in place and releases its buffer", async ({ page }) => {

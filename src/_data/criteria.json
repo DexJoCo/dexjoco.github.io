@@ -1,0 +1,65 @@
+{
+  "childproof_bottle": [
+    "Stabilize the bottle and apply at least 10 N of net axial pressure to engage the cap. Keep pressing and turn counterclockwise by 90° as seen from above. The clutch disengages below 6 N. Reverse motion while engaged reduces progress. Free spinning adds none. Raise the cap at least 20 mm, clear the mouth and maintain hand contact for 1 s.",
+    "Before success, losing the cap can end the attempt. A fall of at least 20 mm after 0.1 s without hand contact, or load-bearing contact with the environment, latches failure. The hand may release the cap after success."
+  ],
+  "insert_usb": [
+    "Seat the plug against the bottom of the port and maintain alignment for 1 s. Depth must be 10.9 ± 0.4 mm with lateral error ≤1 mm, vertical error ≤0.6 mm and orientation error ≤8°. Initial physical bottom contact is required. Losing the raw contact signal while still seated preserves the timer. Leaving tolerance resets it.",
+    "The notification and the orange port outline are visual feedback only."
+  ],
+  "safe_unlocking": [
+    "Enter 12, confirm and wait for green. Turn the handle a net 90° clockwise and open the door by at least 30°. Release each key before pressing it again. Delete removes the last digit. A wrong confirmation clears the input.",
+    "Moving the locked door or handle beyond tolerance, exceeding mechanical travel or displacing a key or hinge can latch failure. Reset to retry."
+  ],
+  "cabinet_retrieval": [
+    "Make the corn visible in the task's ego view for 1 continuous second. Keep the apple out of view. Before success, showing the apple or dropping the corn onto the room floor ends the attempt. A floor contact wins a same-step tie with success.",
+    "The task uses surface samples, a camera frustum and occlusion rays. Changing the output image resolution does not change the recorded decision frustum."
+  ],
+  "card_swiping": [
+    "Swipe in the arrow direction, along local −Y of the terminal. Both card markers C and D must each cross A before B within one continuous insertion and a shared 4 s window. Leaving the slot clears progress. Backtracking more than 3 mm from either marker's furthest point also clears progress. Full exit is unnecessary.",
+    "A card on the counter can be recovered. If its highest point falls 2 mm below the counter, failure latches even during the success tail."
+  ],
+  "pipette_transfer": [
+    "Press to the first stop (3.5 ± 0.4 mm), immerse the outlet in the source liquid and release to ≤0.5 mm while submerged to aspirate 200 µL. In the reaction beaker, hold the outlet above the liquid and below the rim. Press at least 3.1 mm to deliver 198 µL, then at least 7 mm for the remaining 2 µL. Keep the pipette within 30° of vertical during transfer and allow 2 s for the color change.",
+    "Dispensing outside the target, reaching the second stop in the source, fully immersing the tip before reaction or touching the reaction liquid with a loaded or dispensing tip before success latches failure."
+  ],
+  "power_screwdriving": [
+    "Seat the hex socket at least 4.5 mm with the correct phase, lateral alignment and axis error ≤15°. Once ready, press the trigger at least 4.5 mm. Follow the screw with ≥3.5 mm engagement until measured advance reaches 10 mm. Release or loss of engagement pauses progress. Re-engage to continue."
+  ],
+  "assembly": [
+    "Lift both parts so their lowest points clear the current tabletop by at least 5 mm before inserting either end of the peg. Seat it 50 mm deep against the blind hole with a supporting normal force and valid alignment for 1 s. Losing seating resets the timer. If either part falls below clearance, lift both and withdraw fully before retrying."
+  ],
+  "click_mouse": [
+    "Place the mouse upright with its body and both buttons completely on the pad and in physical contact. Press the left button at least 2 mm. The screen fades in over 0.75 s and success follows 1 s after the valid click. A physical left click before the mouse is on the pad latches failure."
+  ],
+  "fold_glasses": [
+    "Fold both temples to 91° ±15°, put the glasses' center of mass inside the case with 1 mm tolerance and close the lid to within 0.5°. Success is immediate when all three conditions hold. Visible bounding-box corners are diagnostic only."
+  ],
+  "hammer_nail": [
+    "Drive the nail at least 8 mm along its axis from reset using inward hammer force. Any inward contribution from another object, including a finger or downward friction, latches failure above the 1 mN noise threshold. This includes the post-success tail. Pure lateral touch or an outward pull is allowed."
+  ],
+  "hanoi": [
+    "Move the medium disk and then the small disk onto the right post above the large one. Keep all three supported for 1 s, tilt ≤5°, height error ≤2 mm, linear speed ≤0.03 m/s and angular speed ≤0.2 rad/s. Either face may be up.",
+    "A smaller disk supporting a larger one anywhere ends the attempt. Passing above it or brushing its edge is allowed."
+  ],
+  "microwave_cook": [
+    "Lift the bun at least 3 cm with ≥0.05 N on each jaw. Put it fully inside the oven with its whole footprint on the receiving plate. Release the jaws and keep the bun supported at ≤0.05 m/s for 0.2 s. Withdraw the tongs, close the door to within 2° and press Start by at least 0.45 mm. Release an early press before trying again.",
+    "After a two-jaw lift of 5 mm, a released bun resting off both plates for 1 s (≤0.01 m/s and ≤0.2 rad/s) fails. So does ≥0.05 N of contact with anything except the plates and tongs for 0.2 s. Loaded contact between either tong arm and the floor fails at any time. A brief slip can be recovered."
+  ],
+  "photograph": [
+    "Frame the entire statue without occlusion and press the shutter through 0.75 mm with physical contact. Framing is checked on the triggering step. Release below 0.25 mm to retry. A completely darkened lens cannot produce a successful photo. The framing test uses the handheld camera, independently of the three recorded views."
+  ],
+  "pick_bucket": [
+    "Raise each of the four bottom corners at least 3 cm above its own reset height. Keep the soda's center of mass inside and apply load to the handle with two distinct fingers of the same hand. Hold all conditions simultaneously for 1 s. A broken condition resets the timer."
+  ],
+  "weigh_boxes": [
+    "Compare the weights and place the empty box entirely below the bin opening. Release it and keep it stable for 0.30 s. The heavy box meeting the same conditions fails the task. The test follows the moving bin. A box balanced on the rim does not start the timer."
+  ],
+  "unlock_phone": [
+    "Lift the phone at least 25 mm with the left hand and clear the stand. Allow 0.2 s for the keypad to appear. Touch 1, 2 and 3 in order with the right hand, releasing all keys for at least 25 ms between touches.",
+    "A wrong key, simultaneous keys or sliding between keys latches failure. After the final release, the display transitions for 0.2 s and shows the desktop for 1 s."
+  ],
+  "water_plant": [
+    "Aim the 30 cm nozzle segment into the target cylinder. Spray continuously on target for 0.10 s, then release. The pot's bottom center must be over the table and within 5 mm of its height. Off-target spray, tilt ≥60°, the whole base 2 cm below the tabletop or the whole base beyond its edge at or below table height latches failure, even during the recording tail."
+  ]
+}

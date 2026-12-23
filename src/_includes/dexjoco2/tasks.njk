@@ -1,3 +1,4 @@
+{% from "shared/notes.njk" import trigger, panel %}
 <section class="wrap dataset" id="tasks" aria-labelledby="tasks-title">
   <dl class="dataset-stats" aria-label="DexJoCo2 benchmark and dataset">
     <div><dt>Manipulation tasks</dt><dd>{{ tasks | length }}</dd></div>
@@ -45,7 +46,9 @@
              poster="assets/image/video-posters/dexjoco2/{{ file }}.webp"
              src="assets/video/dexjoco2/{{ file }}.mp4"></video>
       <div class="task-copy">
-        <div class="task-meta">{{ task.type | escape }}</div>
+        <div class="task-meta">{{ task.type | escape }}
+          {{ trigger(task.id, "Success criteria") }}
+        </div>
         <h3 id="task-{{ task.id }}">{{ task.title | escape }}</h3>
         <p>{{ task.description | escape }}</p>
       </div>
@@ -61,3 +64,8 @@
       <a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">Open-X-Tactile (OXT)<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>.</p>
   </div>
 </section>
+{% for task in tasks %}
+{% call panel(task.id, task.title) %}
+  {% for paragraph in criteria[task.id] %}<p>{{ paragraph | escape }}</p>{% endfor %}
+{% endcall %}
+{% endfor %}

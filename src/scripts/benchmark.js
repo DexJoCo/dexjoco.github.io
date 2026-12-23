@@ -1,18 +1,22 @@
+import { initNotes } from "./components/notes.js";
+import { escapeHTML } from "./core/escape.js";
 import { resultsFor, rankResults, comparisonGroups } from "./core/ranking.js";
 import { initNavigation } from "./components/navigation.js";
 import { initAscent, modelMark } from "./components/ascent.js";
 import { drawContact } from "./components/contact-surface.js";
 import tasks from "../_data/tasks.json";
-import preview from "../_data/preview-results.json";
 
 initNavigation();
+initNotes();
 drawContact(document.querySelector(".board-heading canvas"));
 
-const results = { sync: resultsFor(preview, "sync"), rt: resultsFor(preview, "rt") };
-const suite = preview.tasks.map(id => tasks.find(task => task.id === id));
+const board = document.querySelector("[data-submissions]");
+const submissions = board && JSON.parse(board.dataset.submissions);
+const results = board && { sync: resultsFor(submissions, "sync"), rt: resultsFor(submissions, "rt") };
+const suite = submissions?.tasks.map(id => tasks.find(task => task.id === id));
 const params = new URLSearchParams(location.search);
 let mode = params.get("mode") === "rt" ? "rt" : "sync";
-const protocol = () => mode === "sync" ? "Synchronous" : "Asynchronous (Real-Time)";
+const protocol = () => mode === "sync" ? "Synchronous" : "Real-Time Async";
 function group(attribute, selected) {
   for (const button of document.querySelectorAll("[data-" + attribute + "]")) {
     button.setAttribute("aria-pressed", button.dataset[attribute] === selected);
@@ -46,20 +50,51 @@ const frequencies = hz => [hz.finger_wrench && `Wrench ${hz.finger_wrench} Hz`,
   hz.deform_map && `Deform ${hz.deform_map} Hz`].filter(Boolean).join(" + ");
 const spread = row => row.std === null ? "" : ` ± ${row.std.toFixed(1)} pp`;
 
+const formatMap = row => row.encoding === "mm" ? "float32 mm" : row.encoding ? "uint8 TacMap" : "";
+const inputLabel = row => [frequencies(row.used_hz) || "Vision", row.used_hz.deform_map && formatMap(row)]
+  .filter(Boolean).join(" · ");
+
+function runMetrics(entry) {
+  const metrics = entry.metrics?.[mode];
+  const conditions = metrics?.breakdown?.by_condition;
+  const latency = metrics?.performance?.latency_ms?.mean;
+  const values = [];
+  for (const [key, label] of [["standard", "Standard"], ["randomized", "Randomized"]]) {
+    const mean = conditions?.[key]?.mean;
+    if (Number.isFinite(mean)) values.push([label, number(mean * 100) + "%"]);
+  }
+  for (const [type, label] of [["Single-arm", "Single-arm"], ["Dual-arm", "Bimanual"]]) {
+    const counts = entry.counts.filter((_, i) => suite[i].type === type);
+    if (!counts.length) continue;
+    const successes = counts.reduce((a, b) => a + b, 0);
+    values.push([label, number(successes * 100 / (entry.trials * counts.length)) + "%"]);
+  }
+  if (Number.isFinite(latency)) values.push(["Mean latency", number(latency) + " ms"]);
+  const links = Object.entries({paper: "Paper", code: "Code", checkpoint: "Checkpoint", project_url: "Project"})
+    .filter(([key]) => /^https?:\/\//i.test(entry[key]) && URL.canParse(entry[key]))
+    .map(([key, label]) => `<a href="${escapeHTML(entry[key])}" target="_blank" rel="noopener">${label} ↗</a>`);
+  const extra = entry.external_data?.length ? "Additional training data · " + escapeHTML(entry.external_data.join(", ")) : "";
+  const resources = [extra, ...links].filter(Boolean).join(" · ");
+  return `<dl class="run-metrics">${values.map(([label, value]) =>
+    `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
+    ${resources ? `<p class="run-summary">${resources}</p>` : ""}`;
+}
+
 function details(entry, history, groups) {
   const group = groups.find(rows => rows.includes(entry));
   const query = new URLSearchParams({ mode, model: entry.name, team: entry.team, version: entry.version,
     tier: entry.tier, comparison: entry.comparison_id, config: entry.config });
   const options = history.map((row, index) => `<option value="${index}" ${row === entry ? "selected" : ""}>
-    v${row.version} · ${frequencies(row.used_hz) || "Vision"} · ${row.tier} · ${score(row)} · ${row.source}</option>`);
+    v${escapeHTML(row.version)} · ${inputLabel(row)} · ${row.tier} · ${score(row)} · ${escapeHTML(row.source)}</option>`);
   return `<div class="expanded">
-    <div><strong>${entry.name} · v${entry.version} · ${entry.touch} · ${protocol()}</strong>
+    <div><strong>${escapeHTML(entry.name)} · v${escapeHTML(entry.version)} · ${entry.touch} · ${protocol()}</strong>
     ${group ? `<a href="tactile-analysis.html?${query}">Compare tactile gain →</a>` : "No paired run"}</div>
     ${history.length > 1 ? `<label class="history">Versions and configurations
       <select aria-label="Versions and configurations">${options.join("")}</select></label>` : ""}
-    <p class="run-summary">${entry.tier} · ${score(entry)}${spread(entry)} · ${entry.trials * suite.length} episodes · ${entry.source}
+    <p class="run-summary">${entry.tier} · ${score(entry)}${spread(entry)} · ${entry.trials * suite.length} episodes · ${escapeHTML(entry.source)}
     ${entry.touch === "Vision" ? " · No tactile input" :
-      ` · Delivered ${frequencies(entry.delivered_hz)} · Used ${frequencies(entry.used_hz)}`}</p>
+      ` · Delivered ${frequencies(entry.delivered_hz)} · Used ${frequencies(entry.used_hz)}${entry.encoding ? " · Maps " + formatMap(entry) : ""}`}</p>
+    ${runMetrics(entry)}
     <ul>${suite.map((task, i) => `<li>${taskLink(task)}
       <b title="${entry.counts[i]} of ${entry.trials} trials">${number(rate(entry, i))}%</b></li>`).join("")}</ul>
     <small>${entry.trials} trials per task. Select a task to watch its benchmark demonstration.</small>
@@ -75,13 +110,13 @@ function rowMarkup(entry, index) {
   return `<tr class="result" data-index="${index}">
     <td>${rank}</td>
     <th scope="row"><button aria-expanded="false" aria-controls="details-${index}">
-      ${modelMark(name)}<span>${name} <small class="version">v${entry.version}</small><small class="team"><span class="sr-only">Submitted by </span>${team}</small></span>
+      ${modelMark()}<span>${escapeHTML(name)} <small class="version">v${escapeHTML(entry.version)}</small><small class="team"><span class="sr-only">Submitted by </span>${escapeHTML(team)}</small></span>
       <span class="sr-only"> · ${touch}</span>
     </button></th>
-    <td><span class="method ${method}">${method}</span></td>
+    <td><span class="method" data-method="${entry.method_type}">${method}</span></td>
     <td>${touch === "Vision" ? '<span class="vision">Vision only</span>' : touch}</td>
-    <td>${access}</td>
-    <td><span class="status ${source}">${source}</span></td>
+    <td>${escapeHTML(access)}</td>
+    <td><span class="status ${escapeHTML(source)}">${escapeHTML(source)}</span></td>
     <td class="score"><span>${score(entry)}</span><small title="${entry.trials * suite.length} episodes">${entry.tier}${spread(entry)}</small></td>
     <td><span class="profile">${bars.join("")}</span></td>
     <td><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></td>
@@ -89,16 +124,16 @@ function rowMarkup(entry, index) {
 }
 
 function exportRows(rows, view) {
-  const fields = ["Data", "Protocol", "View", "Rank", "Model", "Team", "Version", "Method", "Input", "Access",
-    "Source", "Evaluation", "Episodes", "Delivered", "Used", "Success (%)", "Seed SD (pp)", ...preview.tasks.map(id => id + " (%)")];
-  const data = rows.map(row => ["Simulated", protocol(), view, row.rank, row.name, row.team, row.version,
+  const fields = ["Protocol", "View", "Rank", "Model", "Team", "Version", "Method", "Input", "Access",
+    "Source", "Evaluation", "Episodes", "Delivered", "Used", "Deformation encoding", "Success (%)", "Seed SD (pp)", ...submissions.tasks.map(id => id + " (%)")];
+  const data = rows.map(row => [protocol(), view, row.rank, row.name, row.team, row.version,
     row.method, row.touch, row.access, row.source, row.tier, row.trials * suite.length,
-    frequencies(row.delivered_hz), frequencies(row.used_hz), row.mean.toFixed(1), row.std?.toFixed(1) ?? "",
+    frequencies(row.delivered_hz), frequencies(row.used_hz), row.encoding ?? "", row.mean.toFixed(1), row.std?.toFixed(1) ?? "",
     ...suite.map((_, i) => number(rate(row, i)))]);
   const csv = [fields, ...data].map(row => row.map(value =>
     '"' + String(value).replaceAll('"', '""') + '"').join(",")).join("\r\n");
   const link = document.createElement("a");
-  link.download = `dexjoco2-simulated-${view}-${mode}.csv`;
+  link.download = `dexjoco2-${view}-${mode}.csv`;
   link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -198,7 +233,7 @@ function initAnalysis() {
     const baseline = group.find(row => row.touch === "Vision");
     touch = selected.touch;
     const label = row => group.filter(other => other.touch === row.touch).length > 1 ?
-      frequencies(row.used_hz) : row.touch;
+      inputLabel(row) : row.touch;
     comparisons.innerHTML = `<div>Vision<strong>${score(baseline)}</strong>Baseline</div>` +
       ["Wrench", "Deform", "Both"].map(input => {
         const matches = group.filter(row => row.touch === input);
@@ -256,5 +291,15 @@ function initAnalysis() {
     chooseGroup();
   });
 }
-if (document.querySelector("#ranking")) initRanking();
-if (document.querySelector("#analysis")) initAnalysis();
+if (board) {
+  const analysis = board.closest("#analysis");
+  const firstMode = Object.keys(results).find(key =>
+    analysis ? comparisonGroups(results[key]).length : results[key].length);
+  document.querySelector(".board-welcome").hidden = !!firstMode;
+  if (firstMode) {
+    if (!params.has("mode")) mode = firstMode;
+    board.hidden = false;
+    if (analysis) initAnalysis();
+    else initRanking();
+  }
+}

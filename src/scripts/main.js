@@ -1,3 +1,4 @@
+import { initNotes } from "./components/notes.js";
 import { initIntro } from "./sections/intro.js";
 import { initFilm } from "./sections/film.js";
 import { initTasks } from "./sections/tasks.js";
@@ -24,5 +25,6 @@ initDomains();
 initPlayer();
 initVideos();
 initNavigation();
+initNotes();
 initCarousels();
 initCitation();

@@ -1,0 +1,6 @@
+{% call panel("methods", "Choose a method") %}
+  <p>Choose <code>--method-type</code> by how your system generates actions. Use a VLM prefix for a planner and an Agent prefix when the agent also generates actions.</p>
+  <dl>
+    {% for id, label in methods %}<dt>{{ label }}</dt><dd><code>{{ id }}</code></dd>{% endfor %}
+  </dl>
+{% endcall %}

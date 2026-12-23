@@ -6,7 +6,8 @@ description: Where does touch help a model succeed?
 results: true
 ---
 <section class="wrap board" id="analysis" aria-label="Tactile gain by task">
-  <noscript>Enable JavaScript to explore the comparison.</noscript>
+  {% include "benchmark/welcome.njk" %}
+  <div data-submissions="{{ submissions | dump | escape }}" hidden>
   <div class="board-controls">
     <label class="picker">Model
       <select aria-label="Model family"></select>
@@ -14,7 +15,7 @@ results: true
     </label>
     {% include "benchmark/execution.njk" %}
   </div>
-  <p class="board-note">Compare each input with the same model’s vision baseline within the same version, evaluation tier and comparison group. Gains are in percentage points (pp).</p>
+  <p class="board-note">Gain is the change from the same model’s vision baseline in percentage points (pp). Runs share a version, tier and comparison ID.</p>
   <p class="no-results" hidden>No paired runs for this protocol.</p>
   <div class="comparisons" role="group" aria-label="Choose a tactile input"></div>
   <div class="task-heading"><h2>Task breakdown</h2><button type="button" data-sort>Sort by gain ↓</button></div>
@@ -22,5 +23,6 @@ results: true
     <thead><tr><th>Task</th><th>Vision</th><th data-input></th><th>Gain (pp)</th></tr></thead>
     <tbody></tbody>
   </table>
-  <p class="board-note">Scores and gains use simulated data. Select a task to watch its demonstration. <a href="leaderboard.html">Back to rankings →</a></p>
+  <p class="board-note">Select a task to watch its demonstration. <a href="leaderboard.html">Back to rankings →</a></p>
+  </div>
 </section>

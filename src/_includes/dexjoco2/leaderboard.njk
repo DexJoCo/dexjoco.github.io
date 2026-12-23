@@ -1,16 +1,10 @@
 <section class="wrap leaderboard-preview" id="leaderboard" aria-labelledby="leaderboard-title">
-  <a href="leaderboard.html" aria-labelledby="view-rankings" aria-describedby="ranking-summary">
+  <a class="ridge-banner" href="{{ leaderboard.url }}" aria-labelledby="view-rankings" aria-describedby="ranking-summary">
     <header>
       <h2 id="leaderboard-title">Leaderboard<span class="period"></span></h2>
-      <p id="ranking-summary">Simulated results across {{ leaderboard.tasks }} tasks</p>
-      <span class="action" id="view-rankings">View full rankings<svg class="arrow" aria-hidden="true"><use href="#right"/></svg></span>
+      <p id="ranking-summary">{% if leaderboard.pins.length %}Model rankings across {{ leaderboard.tasks }} tasks{% else %}Awaiting the first submission{% endif %}</p>
+      <span class="action" id="view-rankings">View leaderboard<svg class="arrow" aria-hidden="true"><use href="#right"/></svg></span>
     </header>
-    <div class="ascent-scene" aria-hidden="true">
-      <img src="assets/image/dexjoco2/tactile-ridge.webp" width="2172" height="724" loading="lazy" alt="">
-      <svg class="ridge-path" viewBox="0 0 300 100" preserveAspectRatio="none"><path d="{{ leaderboard.path }}"/></svg>
-      {% for pin in leaderboard.pins %}
-      <span class="ascent-pin{% if loop.first %} summit{% endif %}" style="{{ pin.style }}">{{ pin.mark | safe }}<b>#{{ pin.rank }}</b></span>
-      {% endfor %}
-    </div>
+    {% include "benchmark/ridge.njk" %}
   </a>
 </section>

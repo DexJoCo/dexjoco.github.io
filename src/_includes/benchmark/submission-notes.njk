@@ -1,0 +1,74 @@
+{% include "benchmark/methods.njk" %}
+
+{% call panel("setup", "Evaluation setup") %}
+  <p>Use Linux x86-64, an NVIDIA RTX GPU, Git LFS and Conda. From the repository’s <code>dexjoco2/</code> directory, prepare the environment and download the scene assets.</p>
+  <pre>conda env create -f environment.yml
+conda activate dexjoco2
+git lfs install --local
+git lfs pull --include="$(git rev-parse --show-prefix)assets/**" --exclude=""
+dexjoco2-leaderboard check --root .</pre>
+  <p>Look for <code>"resources_verified": true</code>. The default policy sandbox requires Bubblewrap and Linux user namespaces.</p>
+{% endcall %}
+
+{% call panel("checkpoint", "LeRobot checkpoint") %}
+  <p>For a compatible RGB and state model, point the evaluator to the LeRobot interpreter and local checkpoint.</p>
+  <pre>dexjoco2-leaderboard check-policy \
+  --policy-python /path/to/lerobot/bin/python \
+  --checkpoint /path/to/pretrained_model \
+  --policy-device cuda:0</pre>
+  <p>Use the same options for evaluation. Sync calls <code>select_action</code>. Async uses the full sequence from <code>predict_action_chunk</code>. Tactile models need a custom adapter.</p>
+{% endcall %}
+
+{% call panel("sdk", "Policy SDK") %}
+  <p>Place <code>policy.py</code>, configuration and weights in one directory. The evaluator supplies the SDK. This minimal example holds the current pose. Replace <code>obs.state</code> with your prediction before scoring.</p>
+  <pre>from dexjoco2_common.leaderboard import Policy, serve
+
+class ModelPolicy(Policy):
+    def predict(self, obs):
+        return obs.state
+
+if __name__ == "__main__":
+    serve(ModelPolicy)</pre>
+  <p>Read <code>obs.instruction</code>, <code>obs.images</code> and <code>obs.state</code>. Optional touch streams are <code>obs.finger_wrench</code> and <code>obs.deform_map</code>.</p>
+  <p>Return absolute targets in state order at 30 Hz. Each arm has 22 joint angles, 3 wrist coordinates and 6 rotation values. Return 31 values for the right arm or 62 for both, right first. Async accepts a full sequence.</p>
+{% endcall %}
+
+{% call panel("examples", "Check a policy") %}
+  <p>Run from <code>dexjoco2/</code>. Check a policy directory or use <code>--policy-script</code> for a single file.</p>
+  <pre>dexjoco2-leaderboard check-policy \
+  --policy-dir /path/to/my_policy \
+  --policy-device cuda:0</pre>
+  <p><strong>Built-in tactile example</strong></p>
+  <pre>dexjoco2-leaderboard check-policy \
+  --policy-script examples/leaderboard/tactile_policy.py \
+  --finger-wrench 120 --deform-map 60</pre>
+  <p>Look for successful checks at both 31 and 62 dimensions. This tests the interface without starting the simulator.</p>
+{% endcall %}
+
+{% call panel("evaluate", "Evaluation commands") %}
+  <p>From <code>dexjoco2/</code>, set the policy path and model details. This example runs Core with vision only. Choose <code>sync</code> or <code>real_time_async</code>.</p>
+  <pre>POLICY=/path/to/my_policy
+MODE=sync
+RUN=outputs/leaderboard/my_run
+
+dexjoco2-leaderboard evaluate --core \
+  --mode "$MODE" --method-type il \
+  --model-name "Your model" \
+  --model-version "1.0" \
+  --policy-dir "$POLICY" \
+  --sim-devices cuda:0 \
+  --policy-device cuda:0 \
+  --output "$RUN"</pre>
+  <p>For touch, add the same sensors as in the policy check and declare actual use. For example, <code>--finger-wrench 120 --used-finger-wrench 60</code>.</p>
+  <p>Use a fresh output directory for each run. Keep the directory intact until export.</p>
+{% endcall %}
+
+{% call panel("export", "Export and validate") %}
+  <p>Set <code>RUN</code> to your completed Core or Full directory and enter your team name.</p>
+  <pre>dexjoco2-leaderboard export \
+  --run "$RUN" --output "$RUN.zip" \
+  --team "Your team" --access closed
+
+dexjoco2-leaderboard validate "$RUN.zip"</pre>
+  <p>For open models, use <code>--access open</code> with <code>--code URL</code> and any required <code>--checkpoint URL</code>. For matched runs, reuse the same <code>--comparison-id</code>.</p>
+{% endcall %}

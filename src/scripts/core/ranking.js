@@ -1,3 +1,5 @@
+import methods from "../../_data/methods.json" with { type: "json" };
+
 // Rows come from one evaluation suite. Each seed has 25 paired trials per task.
 const sum = values => values.reduce((a, b) => a + b, 0);
 const normalize = text => text.toLowerCase().trim().replace(/\s+/g, " ");
@@ -7,17 +9,28 @@ export function inputType(delivered, used) {
   if (!delivered || !used || Array.isArray(delivered) || Array.isArray(used) ||
       typeof delivered !== "object" || typeof used !== "object") return null;
   const channels = Object.keys(delivered);
-  if (channels.length !== Object.keys(used).length || channels.some(key =>
-    !["finger_wrench", "deform_map"].includes(key) || !rates.includes(delivered[key]) ||
-    !rates.includes(used[key]) || used[key] > delivered[key])) return null;
+  if (channels.some(key => !["finger_wrench", "deform_map"].includes(key) ||
+      !rates.includes(delivered[key]))) return null;
+  // The evaluator drops explicitly unused (0 Hz) channels from used_hz.
+  if (Object.keys(used).some(key => !channels.includes(key) ||
+      (used[key] !== 0 && !rates.includes(used[key])) || used[key] > delivered[key])) return null;
   if (!channels.length) return "Vision";
-  if (channels.length === 2) return "Both";
-  return delivered.finger_wrench ? "Wrench" : "Deform";
+  if (used.finger_wrench && used.deform_map) return "Both";
+  if (used.finger_wrench) return "Wrench";
+  return used.deform_map ? "Deform" : null;
+}
+
+function currentAsync(settings) {
+  return settings?.replan_ratio === 0.8 && settings.chunk_origin === "observation_step" &&
+    settings.single_action_origin === "ready_step" && settings.overlap === "linear_so3" &&
+    settings.concurrency === 1 && settings.min_delay_steps === 1;
 }
 
 export function resultsFor({ entries, tasks }, mode) {
   return entries.flatMap((entry, id) => {
     const { tier, name, team, version, delivered_hz, used_hz } = entry;
+    if (mode === "rt" && !currentAsync(entry.async_settings)) return [];
+    if (!Object.hasOwn(methods, entry.method_type)) return [];
     const seeds = entry[mode];
     const touch = inputType(delivered_hz, used_hz);
     if (!touch || !["Core", "Full"].includes(tier) || entry.eligible === false ||
@@ -25,9 +38,12 @@ export function resultsFor({ entries, tasks }, mode) {
         seeds.length !== (tier === "Full" ? 3 : 1) ||
         seeds.some(row => !Array.isArray(row) || row.length !== tasks.length ||
           row.some(n => !Number.isInteger(n) || n < 0 || n > 50))) return [];
+    const encoding = entry.deform_format?.encoding;
+    if (delivered_hz.deform_map ? !["tacmap_uint8_v1", "mm"].includes(encoding) :
+        entry.deform_format !== undefined) return [];
     const family = JSON.stringify([normalize(team), normalize(name)]);
-    const frequencies = [delivered_hz, used_hz].flatMap(hz => [hz.finger_wrench, hz.deform_map]);
-    const config = JSON.stringify([family, version, entry.configuration, ...frequencies]);
+    const frequencies = [delivered_hz, used_hz].flatMap(hz => [hz.finger_wrench || 0, hz.deform_map || 0]);
+    const config = JSON.stringify([family, version, encoding, ...frequencies]);
     const trials = seeds.length * 50;
     const counts = tasks.map((_, i) => sum(seeds.map(seed => seed[i])));
     // Use an integer numerator over the common Full denominator for exact ties.
@@ -35,7 +51,7 @@ export function resultsFor({ entries, tasks }, mode) {
     const mean = points * 100 / (150 * tasks.length);
     const std = tier === "Full" ? Math.sqrt(sum(seeds.map(seed =>
       (sum(seed) * 100 / (50 * tasks.length) - mean) ** 2)) / 2) : null;
-    return [{ ...entry, id, family, config, touch, trials, counts, points, mean, std }];
+    return [{ ...entry, method: methods[entry.method_type], encoding, id, family, config, touch, trials, counts, points, mean, std }];
   });
 }
 

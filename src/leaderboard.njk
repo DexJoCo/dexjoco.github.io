@@ -6,7 +6,8 @@ description: Compare dexterous manipulation across 18 tasks.
 results: true
 ---
 <section class="wrap board" id="ranking" aria-label="Model rankings">
-  <noscript>Enable JavaScript to explore the rankings.</noscript>
+  {% include "benchmark/welcome.njk" %}
+  <div data-submissions="{{ submissions | dump | escape }}" hidden>
   <div class="board-controls">
     <div class="views" role="group" aria-label="Ranking view">
       <button data-view="overall" aria-pressed="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8h5v8m0 0V4h6v16m0 0V9h5v11M2 20h20"/></svg>Overall</button>
@@ -19,10 +20,13 @@ results: true
     <label class="search"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
       <input type="search" name="q" aria-label="Search models or teams" placeholder="Model or team" autocomplete="off">
     </label>
-    {% for key, options in {"method":["Method","Agent","Policy","Hybrid"],"touch":["Tactile input","Wrench","Deform","Both"],"access":["Access","Open","Closed"],"source":["Source","Community","Official"]} %}
+    {% for key, options in {"method":["Method"],"touch":["Tactile input","Wrench","Deform","Both"],"access":["Access","Open","Closed"],"source":["Source","Community","Official"]} %}
     <label class="picker">
       <select name="{{ key }}" aria-label="{{ options[0] }}">
         {% for value in options %}<option{% if loop.first %} value=""{% endif %}>{{ value }}</option>{% endfor %}
+        {% if key == "method" %}
+        {% for id, label in methods %}<option>{{ label }}</option>{% endfor %}
+        {% endif %}
       </select>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </label>
@@ -62,5 +66,6 @@ results: true
     <tbody></tbody>
   </table>
   <div class="no-results" hidden>No matching models or teams. <button type="button">Clear filters</button></div>
-  <p class="board-note">Each model appears once per view. Select a model to explore versions and task scores. Full only recalculates ranks. Other filters keep them. Names, scores and sources are illustrative. <a href="evaluation-protocol.html">How we rank →</a></p>
+  <p class="board-note">Each model appears once per view. Select a model to explore versions and task scores. Full only recalculates ranks. Other filters keep them. <a href="evaluation-protocol.html">How we rank →</a></p>
+  </div>
 </section>

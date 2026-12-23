@@ -78,6 +78,7 @@ export function initTasks() {
   function show(index) {
     const next = matches[(index + matches.length) % matches.length];
     if (current !== next) {
+      tasks[current].querySelector(".note-trigger").popoverTargetElement?.hidePopover();
       tasks[current].querySelector("video").pause();
       tasks[current].hidden = true;
       current = next;

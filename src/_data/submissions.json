@@ -1,0 +1,23 @@
+{
+  "tasks": [
+    "pipette_transfer",
+    "power_screwdriving",
+    "card_swiping",
+    "insert_usb",
+    "childproof_bottle",
+    "cabinet_retrieval",
+    "weigh_boxes",
+    "microwave_cook",
+    "assembly",
+    "water_plant",
+    "unlock_phone",
+    "hanoi",
+    "photograph",
+    "safe_unlocking",
+    "fold_glasses",
+    "click_mouse",
+    "pick_bucket",
+    "hammer_nail"
+  ],
+  "entries": []
+}

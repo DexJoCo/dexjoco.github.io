@@ -2,43 +2,51 @@
 layout: base.njk
 permalink: submit.html
 benchmark: Submit
-description: Run the evaluation on your GPU and email the validated ZIP.
+description: Evaluate your model locally and email the validated ZIP.
 ---
-{% set guide = "https://github.com/brave-eai/dexjoco/blob/feat/leaderboard/dexjoco2/docs/leaderboard.md" %}
+{% from "shared/notes.njk" import trigger, panel %}
 {% set email = "DexJoCo@outlook.com" %}
 <div class="wrap guide submission">
   <section>
-    <h2><span>01</span>Prepare your model</h2>
+    <h2><span>01</span>Connect your model</h2>
     <div>
-      <p>Set up DexJoCo2 on Linux with an NVIDIA RTX GPU. Connect your model using a policy example, then run <code>check-policy</code> to test single-arm and bimanual control.</p>
-      <div class="actions">
-        <a class="text-link" href="{{ guide }}">Evaluation guide <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
-        <a class="text-link" href="https://github.com/brave-eai/dexjoco/tree/feat/leaderboard/dexjoco2/examples/leaderboard">Policy examples <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
+      <p>On Linux with an NVIDIA RTX GPU, follow the {{ trigger("setup", "Evaluation guide") }} to verify the setup.</p>
+      <p>Load a compatible RGB and state {{ trigger("checkpoint", "LeRobot checkpoint") }} directly. For touch or custom models, use the {{ trigger("sdk", "Policy SDK") }}.</p>
+      <p>Run <code>check-policy</code> for both single-arm and bimanual control. {{ trigger("examples", "Policy examples") }}</p>
     </div>
   </section>
   <section>
     <h2><span>02</span>Run the evaluation</h2>
     <div>
-      <p>Choose Synchronous or Asynchronous (Real-Time). Each protocol has its own ranking. Run the same frozen system across all 18 tasks.</p>
+      <p>Use one frozen system across {{ tasks | length }} tasks. Episode counts apply separately to Synchronous and Real-Time Async.</p>
       {% include "benchmark/tiers.njk" %}
-      <p>Counts are episodes per protocol. <strong>Core</strong> qualifies for ranking, and we recommend <strong>Full</strong>.</p>
-      <p>Follow the <a href="{{ guide }}#4-run-an-evaluation">evaluation commands</a> for your setup and check the <a href="evaluation-protocol.html">ranking rules</a>.</p>
+      <p>Set the model name, version and {{ trigger("methods", "method") }} before you start. Repeat <code>--external-data</code> for each additional training dataset.</p>
+      <p>Resume with the same command. To extend a completed run, keep settings fixed and use <code>--extend-from</code> in a new output directory.</p>
+      <div class="actions">
+        {{ trigger("evaluate", "Evaluation commands") }}
+        <a class="text-link" href="evaluation-protocol.html">Ranking rules <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
     </div>
   </section>
   <section>
     <h2><span>03</span>Submit results</h2>
     <div>
-      <p>Review <code>report.json</code>, then <a href="{{ guide }}#5-review-and-export">export and validate your results</a>. The export command packages your team name, model version and results into one ZIP.</p>
-      <p>Attach <strong>only the validated ZIP</strong> to an email addressed to <strong>{{ email }}</strong>. Both open and closed models can enter as Community submissions.</p>
+      <p>Review <code>report.md</code>, then {{ trigger("export", "export and validate") }} your Core or Full run. Keep the same team and model names across versions.</p>
+      <p>Email <strong>only the validated ZIP</strong> to <strong>{{ email }}</strong>. If it exceeds your attachment limit, contact us first.</p>
+      <details class="submission-info">
+        <summary>What does the ZIP contain?</summary>
+        <p>Results and compressed trajectories for every attempt, including failures. Images, raw tactile data, private logs and weights stay local.</p>
+        <p>For open models, supply a public <code>--code</code> URL and link any required weights with <code>--checkpoint</code>.</p>
+      </details>
       <a class="action" href="mailto:{{ email }}?subject=DexJoCo2%20public%20submission">Submit by email <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </section>
   <section>
     <h2><span>Optional</span>Private evaluation</h2>
     <div>
-      <p>To request an independent run by the organizers, tell us about your model, hardware needs, access restrictions and which results we may publish. Private runs require offline execution and depend on availability.</p>
+      <p>Tell us about your model, hardware, access restrictions and what we may publish. Private runs require offline execution with Bubblewrap and depend on availability.</p>
       <a class="text-link" href="mailto:{{ email }}?subject=DexJoCo2%20private%20evaluation">Request private evaluation <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </section>
 </div>
+{% include "benchmark/submission-notes.njk" %}

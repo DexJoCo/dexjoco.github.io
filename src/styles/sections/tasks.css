@@ -76,6 +76,7 @@
 }
 .task-filters [aria-pressed="true"], .trace-events .is-current { color: var(--ink); }
 .trace-events .is-current::after { transform: scaleX(1); }
+.task-meta .note-trigger { margin-left: 1em; white-space: nowrap; }
 .task-meta {
   font-size: clamp(15px, 1.22vw, 19px);
   font-weight: 500;

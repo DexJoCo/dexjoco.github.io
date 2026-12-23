@@ -1,0 +1,14 @@
+{
+  "il": "IL",
+  "vla": "VLA",
+  "wam": "WAM",
+  "vla_wam": "VLA + WAM",
+  "vlm_il": "VLM + IL",
+  "vlm_vla": "VLM + VLA",
+  "vlm_wam": "VLM + WAM",
+  "agent": "Agent",
+  "agent_il": "Agent + IL",
+  "agent_vla": "Agent + VLA",
+  "agent_wam": "Agent + WAM",
+  "other": "Other"
+}

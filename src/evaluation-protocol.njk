@@ -4,64 +4,77 @@ permalink: evaluation-protocol.html
 benchmark: Evaluation Protocol
 description: How we evaluate systems and rank results.
 ---
+{% from "shared/notes.njk" import trigger, panel %}
 <div class="wrap guide">
   <section>
     <h2>Evaluation size</h2>
     <div>
-      <p>Each run covers <a href="index.html#tasks-title">{{ tasks | length }} tasks</a> under one execution protocol. Core qualifies for ranking, and we recommend Full.</p>
+      <p>Episode counts cover <a href="index.html#tasks-title">{{ tasks | length }} tasks</a> in one execution mode. Core is the smallest ranked evaluation.</p>
       {% include "benchmark/tiers.njk" %}
-      <p>Counts are episodes per protocol. With the same suite, system, settings and environment, extend Quick to Core with 540 more episodes or Core to Full with 1,800 more.</p>
-      <h3>Paired conditions</h3>
-      <p>Each pair starts from the same physical setup. Standard uses the reference scene and instruction. Randomized varies appearance and instruction wording. Each task covers ten instruction variants.</p>
-      <p>Quick uses 10 pairs per task. Core and Full use 25 pairs per task per seed. Quick and Core use seed 2741. Full adds 5189 and 9323.</p>
+      <p>Each pair starts from the same physical setup. Standard uses the original scene and instruction. Randomized changes the appearance and cycles through ten instruction variants per task.</p>
+      <p>Quick runs 10 pairs per task. Core runs 25. Both use seed 2741. Full repeats Core with two additional seeds, 5189 and 9323.</p>
     </div>
   </section>
   <section>
     <h2>Ranking rules</h2>
     <div>
       <h3>One result per model</h3>
-      <p>We rank each team’s model once in each view and protocol. Overall selects its best eligible configuration across all inputs. Vision and Visuotactile each select the best within their own input group.</p>
+      <p>Each team’s model appears once per view and mode. Overall takes its best eligible result. Vision and Visuotactile each take the best result within that input group. All {{ trigger("methods", "methods") }} compete together.</p>
       <h3>Versions and configurations</h3>
-      <p>For the same model version and configuration, Full replaces Core even if the mean falls. Across different versions or configurations, the highest eligible mean wins. Select a model to inspect earlier versions and other runs.</p>
-      <p>Full only recomputes the ranking using three-seed results. Search, method, input, access and source filters preserve the ranks of the selected board.</p>
+      <p>Full replaces Core for the same version, delivered and used sensor rates, and deformation encoding. Lossless compression makes no difference. Across configurations and versions, the highest mean wins.</p>
+      <p>The <strong>Full only</strong> filter recalculates ranks. Other filters preserve them.</p>
       <h3>Mean success rate</h3>
-      <p>Success scores one. Failure and timeout score zero. The time limit is the longer of the longest human demonstration and 1.5 times the mean duration, rounded up to whole seconds. Only complete, valid runs qualify.</p>
-      <p>Tasks, conditions and seeds carry equal weight. Core and Full rank together by unrounded mean success rate. Ties share a rank and skip the next position. Full also reports the sample standard deviation across seeds in percentage points (pp).</p>
+      <p>Each success scores one. Failure and timeout score zero. The limit is the longer of the longest demonstration and 1.5 times the mean duration, rounded up to whole seconds. Unresolved errors leave the run unscored.</p>
+      <p>Tasks, conditions and seeds carry equal weight. Ties in the unrounded mean share a rank and skip the next place. Full also reports sample standard deviation across seeds in percentage points (pp).</p>
     </div>
   </section>
   <section>
     <h2>Sensor inputs</h2>
     <div>
       <h3>Vision</h3>
-      <p>Use RGB and robot state only. The evaluator must deliver no tactile streams. Omit both tactile inputs and their usage flags.</p>
+      <p>Use RGB, robot state and the instruction. Leave all tactile inputs and usage flags off.</p>
       <h3>Visuotactile</h3>
-      <p>Add fingertip forces and torques (Wrench), deformation maps (Deform), or both. Declare the delivered and used frequencies for every enabled channel at 30, 60 or 120 Hz. Usage cannot exceed delivery.</p>
-      <p class="rule"><strong>Undeclared or unused tactile streams invalidate the entire run.</strong> If the evaluator delivers a channel and the model declares zero or omits usage, the run is ineligible for every view, including Overall. Disable that channel and rerun.</p>
+      <p>Use fingertip forces and torques (Wrench), deformation maps (Deform), or both. Maps use uint8 TacMaps by default or float32 millimeters with <code>--deform-format mm</code>.</p>
+      <p>For each enabled input, declare delivery at 30, 60 or 120 Hz and actual use at the same or a lower supported rate. Set use to <code>0</code> for an unused input.</p>
+      <p class="rule"><strong>At least one delivered tactile input must be used.</strong> If both are delivered and only Wrench is used, the result counts as Wrench.</p>
       <h3>Tactile gain</h3>
-      <p>Compare matched runs with a shared comparison ID, model version, protocol, evaluation size and training budget. Subtract the vision baseline from the tactile result in percentage points. <a href="tactile-analysis.html">Explore task gains →</a></p>
+      <p>Pair the same model version, mode and tier using <code>--comparison-id</code>. Record training differences in <code>--comparison-notes</code>. <a href="tactile-analysis.html">Tactile gain</a> is the change from the vision baseline in percentage points.</p>
     </div>
   </section>
   <section>
     <h2>Execution</h2>
     <div>
       <h3>Synchronous</h3>
-      <p>Simulation pauses during inference. Execution resumes when the system returns its actions.</p>
-      <h3>Asynchronous (Real-Time)</h3>
-      <p>Inference and queue time determine when an action can take effect at 30 Hz. The controller executes buffered actions and holds the last command when the buffer runs out. The two protocols rank independently.</p>
+      <p>Simulation pauses during inference. By default the evaluator plays the full action sequence before requesting another.</p>
+      <h3>Real-Time Async</h3>
+      <p>Control continues at 30 Hz. Return the full sequence. Once inference is free, the evaluator requests a new plan when less than 80% of the sequence remains.</p>
+      <figure class="timing">
+        <div class="tracks" aria-hidden="true">
+          <span>Step</span><div><b>0</b><b>7</b><b>10</b><b>30</b></div>
+          <span>Plan A</span><div><i class="expired"></i><i class="active-plan"></i><i class="fade-plan"></i></div>
+          <span>Plan B</span><div><i class="expired"></i><i class="blend-plan"></i><i class="active-plan"></i></div>
+        </div>
+        <figcaption>With 30-step plans and a 3-step delay, the next request starts at step 7. The evaluator skips the hatched steps and blends the plans over steps 10–29.</figcaption>
+      </figure>
+      <p>Overlaps blend positions linearly and rotations along the shortest arc. Single actions apply at the first available step. Gaps hold the last target. {{ trigger("timing", "Action timing") }}</p>
+      <p class="rule">Use a new run directory. Earlier Async runs cannot resume or rank under this schedule.</p>
       <h3>One frozen system</h3>
-      <p>Agents, policies and hybrids may combine planners, reusable skills and mixtures of experts. Keep weights fixed and use only permitted observations. Selecting task-specific policies by hand, task ID or instruction matching disqualifies the system from ranking. Declare these systems as <code>task_specific</code>.</p>
+      <p>Keep weights fixed and use only permitted observations. You may combine reusable skills. Switching to a dedicated policy per task requires <code>--policy-scope task_specific</code> and is unranked.</p>
     </div>
   </section>
   <section>
     <h2>Evaluation source</h2>
     <div>
-      <h3>Community</h3>
-      <p>The submitting team runs the evaluation. Archive validation checks coverage and recomputes scores.</p>
-      <h3>Official</h3>
-      <p>Organizers independently run the evaluation and assign this label. Both sources follow the same ranking rules.</p>
-      <h3>Open and Closed</h3>
-      <p>Open systems provide public code, instructions and any required weights for independent execution. Other systems are Closed. Both can enter the same rankings.</p>
+      <p><strong>Community</strong> results come from submitting teams. <strong>Official</strong> results come from independent organizer runs. Both rank together.</p>
+      <p><strong>Open</strong> models provide public code, instructions and any required weights. <strong>Closed</strong> models can enter the same rankings.</p>
       <a class="action" href="submit.html">Prepare a submission <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
     </div>
   </section>
 </div>
+{% include "benchmark/methods.njk" %}
+{% call panel("timing", "Real-Time Async") %}
+  <p>Only one request runs at a time. The evaluator uses the latest observation when the channel is free and fewer than 80% of the plan’s targets remain.</p>
+  <p>A sequence starts at the observation step. Latency rounds up to 30 Hz steps, with at least one step of delay. The evaluator drops elapsed targets. An untimed single action starts at the first available step.</p>
+  <p>For an overlap of <em>L</em> steps, the new plan’s weight rises from 1/(L + 1) to L/(L + 1). Joints and wrist positions blend linearly. Each wrist rotation follows the shortest arc.</p>
+  <p>Keep the full sequence visible to the evaluator. The report counts expired actions and blended targets separately.</p>
+{% endcall %}

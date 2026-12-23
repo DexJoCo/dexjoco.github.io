@@ -1,0 +1,19 @@
+<div class="ridge-banner board-welcome"{% if submissions.entries.length %} hidden{% endif %}>
+  <header>
+    {% if benchmark == "Leaderboard" %}
+    <h2>No rankings yet</h2>
+    <p>Be the first to share your model’s results across all {{ submissions.tasks.length }} tasks.</p>
+    {% else %}
+    <h2>No paired runs yet</h2>
+    <p>Submit runs with and without touch for the same model to compare task success rates.</p>
+    {% endif %}
+    <div class="actions">
+      <a class="action" href="submit.html">Submit results<svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
+      <a class="text-link" href="evaluation-protocol.html">Evaluation protocol<svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
+    </div>
+  </header>
+  {% include "benchmark/ridge.njk" %}
+</div>
+{% if submissions.entries.length %}
+<noscript>Enable JavaScript to explore the results.</noscript>
+{% endif %}

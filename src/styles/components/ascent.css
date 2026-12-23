@@ -3,7 +3,7 @@
 .result th button { display: inline-flex; align-items: center; gap: 9px; scroll-margin-top: 20px; }
 .ascent { position: relative; margin-bottom: 22px; border-radius: 14px; background: var(--stage); }
 .ascent-scroll { overflow-x: auto; border-radius: inherit; scrollbar-width: thin; scrollbar-color: #66665f55 transparent; }
-.ascent-scene { min-width: 840px; }
+.ascent .ascent-scene { min-width: 840px; }
 .ascent-pin:not(.summit)[aria-pressed=true] .model-mark { box-shadow: 0 0 0 2px white, 0 0 0 4px #f46a0c; }
 .ascent-pin[aria-pressed=true]::after { box-shadow: 0 0 0 5px #ff761747, 0 0 0 10px #ff761725; }
 .ascent-pin:not(.summit)[aria-pressed=true] .model-mark { transform: scale(1.06); }

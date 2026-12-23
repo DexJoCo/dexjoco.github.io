@@ -2,7 +2,7 @@ import { resultsFor, rankResults, comparisonGroups } from "../src/scripts/core/r
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import preview from "../src/_data/preview-results.json" with { type: "json" };
+import preview from "./fixtures/preview-results.json" with { type: "json" };
 import tasks from "../src/_data/tasks.json" with { type: "json" };
 
 const local = page => pathToFileURL("dist/" + page + ".html").href;
@@ -10,6 +10,16 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https?:/, route => route.abort());
   page.on("pageerror", error => { throw error; });
 });
+
+// Inject sample trials into local test pages only. The published site never imports them.
+async function withSampleResults(page) {
+  const data = JSON.stringify(preview).replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  for (const name of ["leaderboard", "tactile-analysis"]) {
+    const html = readFileSync("dist/" + name + ".html", "utf8");
+    const body = html.replace(/data-submissions="[^"]*"/, () => 'data-submissions="' + data + '"');
+    await page.route(local(name) + "*", route => route.fulfill({ contentType: "text/html", body }));
+  }
+}
 
 test("the benchmark header offers a direct route home without opening the menu", async ({ page }) => {
   for (const name of ["leaderboard", "tactile-analysis", "evaluation-protocol", "submit"]) {
@@ -22,12 +32,13 @@ test("the benchmark header offers a direct route home without opening the menu",
 });
 
 test("the ranking graphic shows ties and opens the selected configuration", async ({ page }) => {
+  await withSampleResults(page);
   await page.goto(local("leaderboard"));
   const pins = page.locator(".ascent-pin");
   await expect(pins).toHaveCount(6);
   const first = pins.first();
   await expect(first).toBeInViewport();
-  await page.locator(".ascent-scene img").evaluate(img => img.decode());
+  await page.locator(".ascent .ascent-scene img").evaluate(img => img.decode());
   const left = page.getByRole("button", {name: "Previous model on the left"});
   if (await left.isVisible()) {
     await left.click();
@@ -57,6 +68,7 @@ test("the ranking graphic shows ties and opens the selected configuration", asyn
 });
 
 test("all six views use complete trials and independent ranks", async ({ page }) => {
+  await withSampleResults(page);
   await page.goto(local("leaderboard"));
   expect(preview.tasks.slice().sort()).toEqual(tasks.map(task => task.id).sort());
   for (const mode of ["sync", "rt"]) {
@@ -92,17 +104,19 @@ test("all six views use complete trials and independent ranks", async ({ page })
 });
 
 test("home navigation, combined filters, CSV, reset and paired runs", async ({ page }) => {
+  await withSampleResults(page);
   await page.goto(local("index"));
   const menu = page.locator("[data-nav-toggle]");
   if (await menu.isVisible()) await menu.click();
-  await page.getByRole("link", {name:"Leaderboard"}).click();
-  await page.getByRole("button", {name:"Asynchronous (Real-Time)", exact:true}).click();
+  await page.getByRole("link", {name:"Leaderboard", exact:true}).click();
+  await page.getByRole("button", {name:"Real-Time Async", exact:true}).click();
+  await expect(page.locator('[name="method"] option')).toHaveCount(13);
   const row = page.locator(".result").filter({hasText:"Orbit 3"}).filter({hasText:"Deform"});
   const rank = await row.locator("td").first().textContent();
   await page.getByRole("searchbox").fill("BiRcH");
   await expect(page.locator(".result")).toHaveCount(1);
   await expect(row.locator(".team")).toContainText("Birch Motion");
-  for (const [key, value] of Object.entries({method:"Hybrid", touch:"Deform", access:"Open", source:"Official"})) {
+  for (const [key, value] of Object.entries({method:"Agent + VLA", touch:"Deform", access:"Open", source:"Official"})) {
     await page.locator(`[name="${key}"]`).selectOption(value);
   }
   await expect(page.locator(".result")).toHaveCount(1);
@@ -113,16 +127,21 @@ test("home navigation, combined filters, CSV, reset and paired runs", async ({ p
   expect(csv.split("\n")).toHaveLength(2);
   expect(csv).toContain('"Model","Team"');
   expect(csv).toContain('"Orbit 3","Birch Motion"');
-  expect(csv).toContain('"Simulated","Asynchronous (Real-Time)","overall","' + rank + '"');
+  expect(csv).toContain('"Real-Time Async","overall","' + rank + '"');
   await page.getByRole("searchbox").fill("unknown");
   await page.locator(".no-results button").click();
   await expect(page.locator(".result")).toHaveCount(6);
   await row.locator("button").click();
   await expect(page.locator(".expanded li")).toHaveCount(tasks.length);
+  await expect(page.locator(".run-metrics dt")).toHaveText(["Standard", "Randomized", "Single-arm", "Bimanual", "Mean latency"]);
+  await expect(page.locator(".run-metrics")).toContainText("23.5 ms");
+  await expect(page.locator(".expanded")).toContainText("uint8 TacMap");
+  await expect(page.locator(".expanded")).toContainText("Test data");
+  await expect(page.locator(".expanded a").filter({hasText:"Paper"})).toHaveAttribute("href", "https://example.org/paper");
   await page.getByRole("link", {name:/Compare tactile/}).click();
   await expect(page.locator("#analysis select")).toHaveValue("Orbit 3");
   await expect(page.locator("#analysis option:checked")).toContainText("Birch Motion");
-  await expect(page.getByRole("button", {name:"Asynchronous (Real-Time)", exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("button", {name:"Real-Time Async", exact:true})).toHaveAttribute("aria-pressed","true");
   await expect(page.locator("[data-input]")).toHaveText("Deform");
   await page.locator('[data-touch="Both"]').click();
   await page.locator("[data-sort]").click();
@@ -139,8 +158,20 @@ test("submission guide separates local evaluation, emailed results and optional 
   await expect(guide.locator(".tiers > div")).toHaveText([
     "Quick 360 1 seed · Local only", "Core 900 1 seed · Ranked", "Full Recommended 2,700 3 seeds · Ranked"
   ]);
-  await expect(guide.getByRole("link", {name: "Evaluation guide"})).toHaveAttribute("href", /docs\/leaderboard\.md$/);
-  await expect(guide.getByRole("link", {name: "Policy examples"})).toHaveAttribute("href", /examples\/leaderboard$/);
+  for (const [id, text] of Object.entries({
+    setup: "resources_verified", examples: "tactile_policy.py", sdk: "ModelPolicy",
+    checkpoint: "--checkpoint", methods: "agent_vla", evaluate: "evaluate --core", export: "validate"
+  })) {
+    await guide.locator(`[popovertarget="note-${id}"]`).click();
+    const panel = page.locator("#note-" + id);
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText(text);
+    expect(await panel.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    await panel.getByRole("button", {name: "Close"}).click();
+  }
+  await expect(page).toHaveURL(local("submit"));
+  await guide.locator("summary").click();
+  await expect(guide.locator("details p").first()).toContainText("including failures");
   await expect(guide.getByText("only the validated ZIP")).toBeVisible();
   for (const [name, subject] of [["Submit by email", "public submission"], ["Request private evaluation", "private evaluation"]]) {
     const link = guide.getByRole("link", { name });
@@ -154,6 +185,7 @@ test("submission guide separates local evaluation, emailed results and optional 
 });
 
 test("Full only recomputes winners and preserves all versions in details", async ({ page }) => {
+  await withSampleResults(page);
   await page.goto(local("leaderboard"));
   const kite = page.locator(".result").filter({hasText:"Kite"});
   await expect(kite).toContainText("v2.0");
@@ -184,7 +216,7 @@ test("invalid streams, partial runs, Quick and task-specific systems cannot ente
   const invalid = [
     { delivered_hz: wrench, used_hz: {} },
     { delivered_hz: wrench, used_hz: { finger_wrench: 0 } },
-    { delivered_hz: both, used_hz: wrench },
+    { delivered_hz: both, used_hz: { finger_wrench: 15 }, deform_format: { encoding: "mm" } },
     { delivered_hz: {}, used_hz: wrench },
     { delivered_hz: { finger_wrench: 30 }, used_hz: wrench },
     { tier: "Quick" }, { sync: row.sync.slice(1) }, { policy_scope: "task_specific" }
@@ -206,4 +238,93 @@ test("prefer Full only within a version and configuration, and compare exact rat
   expect(rankResults(rows, "vision", false)[0].mean).toBe(72);
   expect(rankResults(rows, "overall", true)[0]).toMatchObject({mean:60, std:2});
   expect(comparisonGroups(rows)).toHaveLength(1);
+});
+
+test("partial tactile usage counts only the channels used", () => {
+  const delivered_hz = { finger_wrench: 60, deform_map: 30 };
+  const row = { ...preview.entries[0], delivered_hz, deform_format: { encoding: "mm" } };
+  const entries = [{ finger_wrench: 30 }, { finger_wrench: 30, deform_map: 0 }, { deform_map: 30 },
+    { deform_map: 60 }, { finger_wrench: 0, deform_map: 0 }, {}, { other: 30 }]
+    .map(used_hz => ({...row, used_hz}));
+  const rows = resultsFor({ ...preview, entries }, "sync");
+  expect(rows.map(row => row.touch)).toEqual(["Wrench", "Wrench", "Deform"]);
+  expect(rows[0].config).toBe(rows[1].config);
+  expect(rankResults(rows, "vision", false)).toHaveLength(0);
+});
+
+test("map encoding separates configurations and lossless compression does not", () => {
+  const rates = { deform_map: 30 };
+  const row = { ...preview.entries[0], delivered_hz: rates, used_hz: rates };
+  const core = { ...row, tier: "Core", sync: [preview.tasks.map(() => 45)], deform_format: { encoding: "mm" } };
+  const full = encoding => ({...row, deform_format: { encoding, compression: "lz4" }});
+  const winner = encoding => rankResults(resultsFor({ ...preview, entries: [core, full(encoding)] }, "sync"), "overall")[0];
+  expect(winner("tacmap_uint8_v1").tier).toBe("Core");
+  expect(winner("mm").tier).toBe("Full");
+});
+
+test("old Async results stay off the current board without affecting Sync", () => {
+  const row = preview.entries[0];
+  const data = { ...preview, entries: [row, {...row, async_settings: undefined},
+    {...row, async_settings: {...row.async_settings, replan_ratio: 0.5}}] };
+  expect(resultsFor(data, "rt")).toHaveLength(1);
+  expect(resultsFor(data, "sync")).toHaveLength(3);
+});
+
+test("all task criteria open locally and follow the active task", async ({ page }) => {
+  await page.goto(local("index"));
+  const trigger = page.getByRole("button", { name: "Success criteria" });
+  await expect(page.locator(".task-meta a")).toHaveCount(0);
+  const criteria = JSON.parse(readFileSync("src/_data/criteria.json", "utf8"));
+  expect(Object.keys(criteria).sort()).toEqual(tasks.map(t => t.id).sort());
+  for (const task of tasks) {
+    await trigger.click();
+    const panel = page.locator("#note-" + task.id);
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAccessibleName(task.title);
+    await expect(panel.locator("p")).toHaveText(criteria[task.id]);
+    await expect(panel).toBeInViewport({ ratio: 0.99 });
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await page.locator("[data-task-next]").click();
+  }
+  await expect(page).toHaveURL(local("index"));
+});
+
+test("hover previews, click pins and keyboard dismisses a task note", async ({ page }) => {
+  await page.goto(local("index"));
+  const button = page.getByRole("button", { name: "Success criteria" });
+  const panel = page.locator("#note-pipette_transfer");
+  await button.hover();
+  await expect(panel).toBeVisible();
+  await panel.hover();
+  await expect(panel).toBeVisible();
+  await page.mouse.move(3, 3);
+  await expect(panel).toBeHidden();
+  await button.hover();
+  await expect(panel).toBeVisible();
+  await button.click();
+  await page.mouse.move(3, 3);
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await panel.getByRole("button", { name: "Close" }).click();
+  await expect(panel).toBeHidden();
+  await button.press("Enter");
+  await expect(panel).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await button.click();
+  await page.locator("[data-task-next]").press("Enter");
+  await expect(panel).toBeHidden();
+});
+
+test("the protocol explains timing and methods in place", async ({ page }) => {
+  await page.goto(local("evaluation-protocol"));
+  await expect(page.locator(".timing")).toContainText("10–29");
+  await page.getByRole("button", { name: "methods" }).click();
+  await expect(page.locator("#note-methods dt")).toHaveCount(12);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Action timing" }).click();
+  await expect(page.locator("#note-timing")).toContainText("80%");
+  await page.locator("h1").click();
+  await expect(page.locator("#note-timing")).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
