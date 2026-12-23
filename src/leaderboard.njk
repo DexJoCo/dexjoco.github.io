@@ -1,0 +1,66 @@
+---
+layout: base.njk
+permalink: leaderboard.html
+benchmark: Leaderboard
+description: Compare dexterous manipulation across 18 tasks.
+results: true
+---
+<section class="wrap board" id="ranking" aria-label="Model rankings">
+  <noscript>Enable JavaScript to explore the rankings.</noscript>
+  <div class="board-controls">
+    <div class="views" role="group" aria-label="Ranking view">
+      <button data-view="overall" aria-pressed="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8h5v8m0 0V4h6v16m0 0V9h5v11M2 20h20"/></svg>Overall</button>
+      <button data-view="vision" aria-pressed="false"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12Q12-3 22.5 12Q12 27 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>Vision</button>
+      <button data-view="visuotactile" aria-pressed="false"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a9 9 0 0 1 17 4m-19 3c1-1 1-3 1-4m2 8c3-3-1-12 7-12a6 6 0 0 1 6 6q0 5 2 6m-11 3c2-5-1-12 3-12s1 8 4 12m-4-8v9"/></svg>Visuotactile</button>
+    </div>
+    {% include "benchmark/execution.njk" %}
+  </div>
+  <form class="filters" role="search">
+    <label class="search"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input type="search" name="q" aria-label="Search models or teams" placeholder="Model or team" autocomplete="off">
+    </label>
+    {% for key, options in {"method":["Method","Agent","Policy","Hybrid"],"touch":["Tactile input","Wrench","Deform","Both"],"access":["Access","Open","Closed"],"source":["Source","Community","Official"]} %}
+    <label class="picker">
+      <select name="{{ key }}" aria-label="{{ options[0] }}">
+        {% for value in options %}<option{% if loop.first %} value=""{% endif %}>{{ value }}</option>{% endfor %}
+      </select>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    {% endfor %}
+    <label class="full-only"><input type="checkbox" name="full"> Full only</label>
+    <button type="reset" hidden>Clear filters</button>
+    <span class="count" role="status"></span>
+    <button type="button" class="export" aria-label="Download filtered results as CSV" title="Download CSV">
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV
+    </button>
+  </form>
+  <figure class="ascent" hidden aria-label="Model rankings along the fingerprint ridge">
+    <div class="ascent-scroll">
+      <div class="ascent-scene">
+        <img src="assets/image/dexjoco2/tactile-ridge.webp" width="2172" height="724" alt="">
+        <svg class="ridge-path" viewBox="0 0 300 100" aria-hidden="true">
+          <path/>
+        </svg>
+        <div class="ascent-pins" role="group" aria-label="Select a ranked model"></div>
+      </div>
+    </div>
+    <div class="ascent-steps">
+      <button type="button" aria-label="Previous model on the left"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg></button>
+      <button type="button" aria-label="Next model on the right"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+    </div>
+    <button type="button" class="ascent-detail">
+      <span></span>
+      <svg class="arrow" aria-hidden="true"><use href="#down"/></svg>
+    </button>
+  </figure>
+  <table class="ranks">
+    <caption class="sr-only">Best entry per team and model ranked by mean task success</caption>
+    <thead><tr>
+      <th>Rank</th><th>Model / Team</th><th>Method</th><th>Tactile input</th><th>Access</th><th>Source</th>
+      <th aria-sort="descending">Success ↓</th><th>Task profile</th><th aria-label="Details"></th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="no-results" hidden>No matching models or teams. <button type="button">Clear filters</button></div>
+  <p class="board-note">Each model appears once per view. Select a model to explore versions and task scores. Full only recalculates ranks. Other filters keep them. Names, scores and sources are illustrative. <a href="evaluation-protocol.html">How we rank →</a></p>
+</section>

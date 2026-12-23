@@ -1,0 +1,44 @@
+---
+layout: base.njk
+permalink: submit.html
+benchmark: Submit
+description: Run the evaluation on your GPU and email the validated ZIP.
+---
+{% set guide = "https://github.com/brave-eai/dexjoco/blob/feat/leaderboard/dexjoco2/docs/leaderboard.md" %}
+{% set email = "DexJoCo@outlook.com" %}
+<div class="wrap guide submission">
+  <section>
+    <h2><span>01</span>Prepare your model</h2>
+    <div>
+      <p>Set up DexJoCo2 on Linux with an NVIDIA RTX GPU. Connect your model using a policy example, then run <code>check-policy</code> to test single-arm and bimanual control.</p>
+      <div class="actions">
+        <a class="text-link" href="{{ guide }}">Evaluation guide <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="text-link" href="https://github.com/brave-eai/dexjoco/tree/feat/leaderboard/dexjoco2/examples/leaderboard">Policy examples <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2><span>02</span>Run the evaluation</h2>
+    <div>
+      <p>Choose Synchronous or Asynchronous (Real-Time). Each protocol has its own ranking. Run the same frozen system across all 18 tasks.</p>
+      {% include "benchmark/tiers.njk" %}
+      <p>Counts are episodes per protocol. <strong>Core</strong> qualifies for ranking, and we recommend <strong>Full</strong>.</p>
+      <p>Follow the <a href="{{ guide }}#4-run-an-evaluation">evaluation commands</a> for your setup and check the <a href="evaluation-protocol.html">ranking rules</a>.</p>
+    </div>
+  </section>
+  <section>
+    <h2><span>03</span>Submit results</h2>
+    <div>
+      <p>Review <code>report.json</code>, then <a href="{{ guide }}#5-review-and-export">export and validate your results</a>. The export command packages your team name, model version and results into one ZIP.</p>
+      <p>Attach <strong>only the validated ZIP</strong> to an email addressed to <strong>{{ email }}</strong>. Both open and closed models can enter as Community submissions.</p>
+      <a class="action" href="mailto:{{ email }}?subject=DexJoCo2%20public%20submission">Submit by email <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </section>
+  <section>
+    <h2><span>Optional</span>Private evaluation</h2>
+    <div>
+      <p>To request an independent run by the organizers, tell us about your model, hardware needs, access restrictions and which results we may publish. Private runs require offline execution and depend on availability.</p>
+      <a class="text-link" href="mailto:{{ email }}?subject=DexJoCo2%20private%20evaluation">Request private evaluation <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </section>
+</div>

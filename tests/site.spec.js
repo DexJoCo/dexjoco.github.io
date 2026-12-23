@@ -30,6 +30,21 @@ test("News navigation and keyboard disclosure show the latest five updates first
   await expect(entries).toHaveCount(5);
 });
 
+test("the homepage ridge links to the same overall rankings", async ({ page }) => {
+  await page.goto(home);
+  const preview = page.getByRole("region", { name: "Leaderboard" });
+  const link = preview.getByRole("link", { name: "View full rankings" });
+  await link.scrollIntoViewIfNeeded();
+  await expect(link).toHaveAccessibleDescription("Simulated results across 18 tasks");
+  const labels = preview.locator(".ascent-pin b");
+  const ranks = await labels.allTextContents();
+  expect(ranks.length).toBeGreaterThan(0);
+  for (const label of await labels.all()) await expect(label).toBeInViewport({ ratio: 1 });
+  await preview.locator(".ascent-scene").click();
+  await expect(page).toHaveURL(pathToFileURL("dist/leaderboard.html").href);
+  await expect(page.locator(".ascent-pin b")).toHaveText(ranks);
+});
+
 test("the film loads on demand, changes quality in place and releases its buffer", async ({ page }) => {
   const requests = [];
   page.on("request", request => {

@@ -1,0 +1,26 @@
+---
+layout: base.njk
+permalink: tactile-analysis.html
+benchmark: Tactile Analysis
+description: Where does touch help a model succeed?
+results: true
+---
+<section class="wrap board" id="analysis" aria-label="Tactile gain by task">
+  <noscript>Enable JavaScript to explore the comparison.</noscript>
+  <div class="board-controls">
+    <label class="picker">Model
+      <select aria-label="Model family"></select>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    {% include "benchmark/execution.njk" %}
+  </div>
+  <p class="board-note">Compare each input with the same model’s vision baseline within the same version, evaluation tier and comparison group. Gains are in percentage points (pp).</p>
+  <p class="no-results" hidden>No paired runs for this protocol.</p>
+  <div class="comparisons" role="group" aria-label="Choose a tactile input"></div>
+  <div class="task-heading"><h2>Task breakdown</h2><button type="button" data-sort>Sort by gain ↓</button></div>
+  <table class="breakdown">
+    <thead><tr><th>Task</th><th>Vision</th><th data-input></th><th>Gain (pp)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="board-note">Scores and gains use simulated data. Select a task to watch its demonstration. <a href="leaderboard.html">Back to rankings →</a></p>
+</section>

@@ -1,14 +1,24 @@
 <header class="site-header">
   <nav data-navigation class="top-nav" aria-label="Primary">
-    <a class="brand" href="#top" aria-label="DexJoCo home">
+    <a class="brand" href="{% if benchmark %}index.html{% else %}#top{% endif %}" aria-label="DexJoCo home">
       <img src="assets/image/icon/dexjoco_logo_light.svg" width="144" height="30" alt="DexJoCo">
     </a>
+    {% if benchmark %}
+    <a class="back-home text-link" href="index.html">
+      <svg class="arrow left" aria-hidden="true"><use href="#right"/></svg>Back to home
+    </a>
+    {% endif %}
     <button data-nav-toggle class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
       <span class="nav-toggle-bar" aria-hidden="true"></span>
       <span class="nav-toggle-bar" aria-hidden="true"></span>
       <span class="nav-toggle-bar" aria-hidden="true"></span>
     </button>
     <ul data-nav-menu class="site-nav" id="primary-nav">
+      {% if benchmark %}
+      {% for label, link in {"Leaderboard":"leaderboard.html", "Tactile Analysis":"tactile-analysis.html", "Evaluation Protocol":"evaluation-protocol.html", "Submit":"submit.html"} %}
+      <li><a href="{{ link }}"{% if label == benchmark %} aria-current="page"{% endif %}{% if label == "Submit" %} class="action">Submit <svg class="arrow" aria-hidden="true"><use href="#right"/></svg>{% else %}>{{ label }}{% endif %}</a></li>
+      {% endfor %}
+      {% else %}
       <li>
         <details class="chapters">
           <summary>DexJoCo2<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -37,6 +47,7 @@
           </ul>
         </details>
       </li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
       <li><a href="#news">News</a></li>
       <li class="nav-profiles">
         <a href="https://github.com/brave-eai/dexjoco" target="_blank" rel="noopener" aria-label="DexJoCo on GitHub" title="GitHub">
@@ -46,6 +57,7 @@
           {% include "shared/huggingface.njk" %}
         </a>
       </li>
+      {% endif %}
     </ul>
   </nav>
 </header>

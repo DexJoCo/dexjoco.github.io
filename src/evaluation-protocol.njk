@@ -1,0 +1,67 @@
+---
+layout: base.njk
+permalink: evaluation-protocol.html
+benchmark: Evaluation Protocol
+description: How we evaluate systems and rank results.
+---
+<div class="wrap guide">
+  <section>
+    <h2>Evaluation size</h2>
+    <div>
+      <p>Each run covers <a href="index.html#tasks-title">{{ tasks | length }} tasks</a> under one execution protocol. Core qualifies for ranking, and we recommend Full.</p>
+      {% include "benchmark/tiers.njk" %}
+      <p>Counts are episodes per protocol. With the same suite, system, settings and environment, extend Quick to Core with 540 more episodes or Core to Full with 1,800 more.</p>
+      <h3>Paired conditions</h3>
+      <p>Each pair starts from the same physical setup. Standard uses the reference scene and instruction. Randomized varies appearance and instruction wording. Each task covers ten instruction variants.</p>
+      <p>Quick uses 10 pairs per task. Core and Full use 25 pairs per task per seed. Quick and Core use seed 2741. Full adds 5189 and 9323.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Ranking rules</h2>
+    <div>
+      <h3>One result per model</h3>
+      <p>We rank each team’s model once in each view and protocol. Overall selects its best eligible configuration across all inputs. Vision and Visuotactile each select the best within their own input group.</p>
+      <h3>Versions and configurations</h3>
+      <p>For the same model version and configuration, Full replaces Core even if the mean falls. Across different versions or configurations, the highest eligible mean wins. Select a model to inspect earlier versions and other runs.</p>
+      <p>Full only recomputes the ranking using three-seed results. Search, method, input, access and source filters preserve the ranks of the selected board.</p>
+      <h3>Mean success rate</h3>
+      <p>Success scores one. Failure and timeout score zero. The time limit is the longer of the longest human demonstration and 1.5 times the mean duration, rounded up to whole seconds. Only complete, valid runs qualify.</p>
+      <p>Tasks, conditions and seeds carry equal weight. Core and Full rank together by unrounded mean success rate. Ties share a rank and skip the next position. Full also reports the sample standard deviation across seeds in percentage points (pp).</p>
+    </div>
+  </section>
+  <section>
+    <h2>Sensor inputs</h2>
+    <div>
+      <h3>Vision</h3>
+      <p>Use RGB and robot state only. The evaluator must deliver no tactile streams. Omit both tactile inputs and their usage flags.</p>
+      <h3>Visuotactile</h3>
+      <p>Add fingertip forces and torques (Wrench), deformation maps (Deform), or both. Declare the delivered and used frequencies for every enabled channel at 30, 60 or 120 Hz. Usage cannot exceed delivery.</p>
+      <p class="rule"><strong>Undeclared or unused tactile streams invalidate the entire run.</strong> If the evaluator delivers a channel and the model declares zero or omits usage, the run is ineligible for every view, including Overall. Disable that channel and rerun.</p>
+      <h3>Tactile gain</h3>
+      <p>Compare matched runs with a shared comparison ID, model version, protocol, evaluation size and training budget. Subtract the vision baseline from the tactile result in percentage points. <a href="tactile-analysis.html">Explore task gains →</a></p>
+    </div>
+  </section>
+  <section>
+    <h2>Execution</h2>
+    <div>
+      <h3>Synchronous</h3>
+      <p>Simulation pauses during inference. Execution resumes when the system returns its actions.</p>
+      <h3>Asynchronous (Real-Time)</h3>
+      <p>Inference and queue time determine when an action can take effect at 30 Hz. The controller executes buffered actions and holds the last command when the buffer runs out. The two protocols rank independently.</p>
+      <h3>One frozen system</h3>
+      <p>Agents, policies and hybrids may combine planners, reusable skills and mixtures of experts. Keep weights fixed and use only permitted observations. Selecting task-specific policies by hand, task ID or instruction matching disqualifies the system from ranking. Declare these systems as <code>task_specific</code>.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Evaluation source</h2>
+    <div>
+      <h3>Community</h3>
+      <p>The submitting team runs the evaluation. Archive validation checks coverage and recomputes scores.</p>
+      <h3>Official</h3>
+      <p>Organizers independently run the evaluation and assign this label. Both sources follow the same ranking rules.</p>
+      <h3>Open and Closed</h3>
+      <p>Open systems provide public code, instructions and any required weights for independent execution. Other systems are Closed. Both can enter the same rankings.</p>
+      <a class="action" href="submit.html">Prepare a submission <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
+    </div>
+  </section>
+</div>

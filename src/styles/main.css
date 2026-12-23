@@ -3,6 +3,7 @@
 @import "./components/navigation.css";
 @import "./sections/hero.css";
 @import "./sections/news.css";
+@import "./sections/leaderboard.css";
 @import "./components/player.css";
 @import "./sections/dexjoco.css";
 @import "./sections/tasks.css";

@@ -7,8 +7,8 @@ export function initNavigation() {
   const menus = [...nav.querySelectorAll(".chapters")];
   const links = [...nav.querySelectorAll(".chapters a")];
   // The two citation links appear after both projects in document order.
-  const sections = [...document.querySelectorAll(links.map(link => link.hash).join(","))];
-  const start = document.querySelector("#tasks");
+  const sections = links.length ? [...document.querySelectorAll(links.map(link => link.hash).join(","))] : [];
+  const start = document.querySelector("#tasks") || document.querySelector("#top");
   const mobile = window.matchMedia("(max-width: 720px)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 

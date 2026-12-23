@@ -11,7 +11,8 @@ export default function (config) {
   const bundles = {};
   config.on("eleventy.before", async () => {
     const result = await build({
-      entryPoints: ["src/scripts/main.js", "src/styles/main.css"],
+      entryPoints: ["src/scripts/main.js", "src/styles/main.css",
+        "src/scripts/benchmark.js", "src/styles/benchmark.css"],
       entryNames: "[name]-[hash]",
       outdir: "dist",
       external: ["assets/*"],
@@ -20,15 +21,16 @@ export default function (config) {
       metafile: true,
       target: "es2022"
     });
-    for (const file of Object.keys(result.metafile.outputs)) {
-      bundles[extname(file).slice(1)] = basename(file);
+    for (const [file, output] of Object.entries(result.metafile.outputs)) {
+      const name = basename(output.entryPoint, extname(file));
+      bundles[name + extname(file)] = basename(file);
     }
   });
   config.addFilter("downloadSize", ({ streams, sizes }, selectedOnly = false) => {
     const ids = streams.filter(stream => !selectedOnly || stream.selected).map(stream => stream.id);
     return downloadSize(sizes, ids);
   });
-  config.addFilter("bundle", extension => bundles[extension]);
+  config.addFilter("bundle", (extension, name = "main") => bundles[name + "." + extension]);
   return {
     dir: { input: "src", output: "dist", layouts: "_layouts" },
     templateFormats: ["njk"]

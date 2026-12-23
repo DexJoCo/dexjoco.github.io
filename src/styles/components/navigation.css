@@ -76,6 +76,10 @@
 }
 .nav-toggle { display: none; }
 
+@media (min-width: 721px) and (max-width: 840px) {
+  .site-nav { gap: 19px; font-size: 16px; }
+}
+
 @media (max-width: 720px) {
   .brand { width: 115px; }
   .nav-toggle {
