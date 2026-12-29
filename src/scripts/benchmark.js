@@ -103,20 +103,23 @@ function runMetrics(entry) {
     const successes = counts.reduce((a, b) => a + b, 0);
     values.push([label, number(successes * 100 / (entry.trials * counts.length)) + "%"]);
   }
-  if (Number.isFinite(latency)) values.push(["Mean latency", number(latency) + " ms"]);
+  return `<dl class="run-metrics">
+    <div class="run-overall"><dt>Overall</dt><dd>${score(entry)}${entry.std === null ? "" :
+      `<small title="Standard deviation across seeds">${spread(entry)}</small>`}</dd></div>
+    ${values.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}
+    ${Number.isFinite(latency) ? `<div class="run-latency"><dt>Mean latency</dt><dd>${number(latency)} ms</dd></div>` : ""}
+  </dl>`;
+}
+
+function runLinks(entry) {
   const links = Object.entries({paper: "Paper", code: "Code", checkpoint: "Checkpoint", project_url: "Project"})
     .filter(([key]) => /^https?:\/\//i.test(entry[key]) && URL.canParse(entry[key]))
-    .map(([key, label]) => `<a href="${escapeHTML(entry[key])}" target="_blank" rel="noopener">${label} ↗</a>`);
-  const extra = entry.external_data?.length ? "Additional training data · " + escapeHTML(entry.external_data.join(", ")) : "";
-  const resources = [extra, ...links].filter(Boolean).join(" · ");
-  return `<dl class="run-metrics">${values.map(([label, value]) =>
-    `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
-    ${resources ? `<p class="run-summary">${resources}</p>` : ""}`;
+    .map(([key, label]) => `<a href="${escapeHTML(entry[key])}" target="_blank" rel="noopener">${label} <span aria-hidden="true">↗</span></a>`);
+  return links.length ? `<div class="run-links">${links.join("")}</div>` : "";
 }
 
 function taskScores(entry) {
   const split = taskSplits(entry);
-  const trials = entry.trials / 2;
   const rows = suite.map((task, i) => {
     const overall = `<b title="${entry.counts[i]} of ${entry.trials} trials">${number(rate(entry, i))}%</b>`;
     if (!split) return `<li>${taskButton(task)}${overall}</li>`;
@@ -126,7 +129,8 @@ function taskScores(entry) {
     });
     return `<li>${taskButton(task)}<span><small>Overall</small>${overall}</span>${scores.join("")}</li>`;
   });
-  const summary = `<p class="run-summary">Task success rates · ${entry.trials} trials per task${split ? ` · ${trials} Standard and ${trials} Randomized` : ""}</p>`;
+  const summary = `<div class="task-summary"><h3>Task success rates</h3>
+    <span title="${entry.trials * suite.length} episodes">${entry.trials} trials per task</span></div>`;
   if (!split) return `${summary}<ul>${rows.join("")}</ul>`;
   const middle = Math.ceil(rows.length / 2);
   return `${summary}<section class="task-splits" aria-label="Task success rates by condition">
@@ -140,7 +144,7 @@ function taskScores(entry) {
 function submissionDate(entry) {
   if (!entry.submitted_at) return "—";
   const date = escapeHTML(entry.submitted_at);
-  return `<time datetime="${date}">${date}</time>`;
+  return `<time datetime="${date}" title="Submission date">${date}</time>`;
 }
 
 function details(entry, history, groups) {
@@ -150,15 +154,25 @@ function details(entry, history, groups) {
   const options = history.map((row, index) => `<option value="${index}" ${row === entry ? "selected" : ""}>
     ${escapeHTML(versionLabel(row.version))} · ${inputLabel(row)} · ${row.tier} · ${score(row)} · ${escapeHTML(row.source)}</option>`);
   return `<div class="expanded">
-    <div><strong>${escapeHTML(entry.name)} · ${escapeHTML(versionLabel(entry.version))} · ${entry.touch} · ${protocol()}</strong>
-    ${group ? `<a href="tactile-analysis.html?${query}">Compare tactile gain →</a>` : "No paired run"}</div>
+    <div class="run-header">
+      <div>
+        <div class="run-title"><strong>${escapeHTML(entry.name)} <span>${escapeHTML(versionLabel(entry.version))}</span></strong>
+          ${tierLabel(entry)}</div>
+        <div class="run-meta"><span>${entry.touch === "Vision" ? "Vision only" : entry.touch} · ${protocol()} · ${escapeHTML(entry.source)}</span>
+          ${entry.submitted_at ? submissionDate(entry) : ""}</div>
+      </div>
+      ${runLinks(entry)}
+    </div>
     ${history.length > 1 ? `<label class="history">Versions and configurations
       <select aria-label="Versions and configurations">${options.join("")}</select></label>` : ""}
-    <p class="run-summary">${tierLabel(entry)} · ${score(entry)}${spread(entry)} · ${entry.trials * suite.length} episodes · ${escapeHTML(entry.source)}
-    ${entry.submitted_at ? ` · Submitted ${submissionDate(entry)}` : ""}
-    ${entry.touch === "Vision" ? " · No tactile input" :
-      ` · Delivered ${frequencies(entry.delivered_hz)} · Used ${frequencies(entry.used_hz)}${entry.encoding ? " · Maps " + formatMap(entry) : ""}`}</p>
     ${runMetrics(entry)}
+    ${entry.external_data?.length ? `<dl class="training-data"><dt>Additional training data</dt>
+      <dd>${escapeHTML(entry.external_data.join(", "))}</dd></dl>` : ""}
+    ${entry.touch !== "Vision" || group ? `<div class="run-input">
+      ${entry.touch === "Vision" ? "" : `<span>Delivered ${frequencies(entry.delivered_hz)}</span>
+        <span>Used ${frequencies(entry.used_hz)}</span>${entry.encoding ? `<span>Maps ${formatMap(entry)}</span>` : ""}`}
+      ${group ? `<a href="tactile-analysis.html?${query}">Compare tactile gain →</a>` : "No paired run"}
+    </div>` : ""}
     ${taskScores(entry)}
   </div>`;
 }
@@ -179,7 +193,7 @@ function rowMarkup(entry, index) {
     <td>${touch === "Vision" ? '<span class="vision">Vision only</span>' : touch}</td>
     <td>${escapeHTML(access)}</td>
     <td><span class="status ${escapeHTML(source)}">${escapeHTML(source)}</span></td>
-    <td class="submitted"><span>Submitted </span>${submissionDate(entry)}</td>
+    <td class="submitted">${submissionDate(entry)}</td>
     <td class="score"><span>${score(entry)}</span><small title="${entry.trials * suite.length} episodes">${tierLabel(entry)}${spread(entry)}</small></td>
     <td class="task-profile"><span class="profile">${bars.join("")}</span></td>
     <td><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></td>

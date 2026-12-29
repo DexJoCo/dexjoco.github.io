@@ -58,7 +58,7 @@ test("the ranking graphic shows ties and opens the selected configuration", asyn
   await expect(detail.locator(".team")).toHaveText("Tern Studio");
   await detail.click();
   await expect(page.locator(".expanded strong")).toContainText("Kite");
-  await expect(page.locator(".expanded strong")).toContainText("Wrench");
+  await expect(page.locator(".run-meta")).toContainText("Wrench");
   const x = await selected.evaluate(pin => pin.style.left);
   await page.getByRole("searchbox").fill("kite");
   await expect(pins).toHaveCount(1);
@@ -114,6 +114,8 @@ test("task details and CSV keep overall rates and separate the two conditions by
   await page.goto(local("leaderboard"));
   await page.locator(".result button").click();
   const rows = page.locator(".task-splits li");
+  await expect(page.locator(".task-summary")).toHaveText(`Task success rates ${entry.sync.length * 50} trials per task`);
+  await expect(page.locator(".expanded")).not.toContainText("Submitted");
   await expect(rows).toHaveCount(tasks.length);
   await expect(rows.first().locator(":scope > span")).toHaveText(["Overall34%", "Standard68%", "Randomized0%"]);
   await expect(rows.nth(1).locator(":scope > span")).toHaveText(["Overall80%", "Standard100%", "Randomized60%"]);
@@ -193,11 +195,13 @@ test("home navigation, combined filters, CSV, reset and paired runs", async ({ p
   await row.locator("button").click();
   await expect(page.locator(".expanded li")).toHaveCount(tasks.length);
   await expect(page.locator(".expanded li button")).toHaveText(preview.tasks.map(id => tasks.find(task => task.id === id).title));
-  await expect(page.locator(".run-metrics dt")).toHaveText(["Standard", "Randomized", "Single-arm", "Bimanual", "Mean latency"]);
+  await expect(page.locator(".run-metrics dt")).toHaveText(["Overall", "Standard", "Randomized", "Single-arm", "Bimanual", "Mean latency"]);
   await expect(page.locator(".run-metrics")).toContainText("23.5 ms");
   await expect(page.locator(".expanded")).toContainText("uint8 TacMap");
-  await expect(page.locator(".expanded")).toContainText("Test data");
-  await expect(page.locator(".expanded a").filter({hasText:"Paper"})).toHaveAttribute("href", "https://example.org/paper");
+  await expect(page.locator(".training-data dt")).toHaveText("Additional training data");
+  await expect(page.locator(".training-data dd")).toHaveText("Test data");
+  await expect(page.locator(".training-data a")).toHaveCount(0);
+  await expect(page.locator(".run-links a").filter({hasText:"Paper"})).toHaveAttribute("href", "https://example.org/paper");
   await page.getByRole("link", {name:/Compare tactile/}).click();
   await expect(page.locator("#analysis select")).toHaveValue("Orbit 3");
   await expect(page.locator("#analysis option:checked")).toContainText("Birch Motion");
@@ -270,7 +274,7 @@ test("versions appear in details only, with a v prefix for numeric versions", as
   await page.goto(local("leaderboard"));
   await expect(page.locator(".result")).not.toContainText("DexJoCo2-60k");
   await page.locator(".result button").click();
-  await expect(page.locator(".expanded strong")).toContainText(" · DexJoCo2-60k · ");
+  await expect(page.locator(".run-title strong span")).toHaveText("DexJoCo2-60k");
   await expect(page.getByLabel("Versions and configurations").locator("option")).toHaveText([
     /^\s*DexJoCo2-60k ·/, /^\s*v2\.0 ·/, /^\s*v1\.0 ·/
   ]);
