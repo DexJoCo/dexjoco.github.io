@@ -69,6 +69,12 @@ function initTaskDemo() {
 
 const number = n => Number(n.toFixed(1));
 const rate = (entry, i) => entry.counts[i] * 100 / entry.trials;
+const taskSplits = entry => entry.metrics?.[mode]?.breakdown?.by_task;
+const conditions = [["standard", "Standard"], ["randomized", "Randomized"]];
+function conditionRate(entry, task, key) {
+  const value = taskSplits(entry)?.[task.id]?.[key];
+  return Number.isFinite(value) ? number(value * 100) : null;
+}
 const score = entry => entry.mean.toFixed(1) + "%";
 const versionLabel = version => /^\d+(?:\.\d+)*$/.test(version) ? "v" + version : version;
 const signed = n => (n > 0 ? "+" : "") + number(n);
@@ -85,11 +91,10 @@ const inputLabel = row => [frequencies(row.used_hz) || "Vision", row.used_hz.def
 
 function runMetrics(entry) {
   const metrics = entry.metrics?.[mode];
-  const conditions = metrics?.breakdown?.by_condition;
   const latency = metrics?.performance?.latency_ms?.mean;
   const values = [];
-  for (const [key, label] of [["standard", "Standard"], ["randomized", "Randomized"]]) {
-    const mean = conditions?.[key]?.mean;
+  for (const [key, label] of conditions) {
+    const mean = metrics?.breakdown?.by_condition?.[key]?.mean;
     if (Number.isFinite(mean)) values.push([label, number(mean * 100) + "%"]);
   }
   for (const [type, label] of [["Single-arm", "Single-arm"], ["Dual-arm", "Bimanual"]]) {
@@ -109,6 +114,35 @@ function runMetrics(entry) {
     ${resources ? `<p class="run-summary">${resources}</p>` : ""}`;
 }
 
+function taskScores(entry) {
+  const split = taskSplits(entry);
+  const trials = entry.trials / 2;
+  const rows = suite.map((task, i) => {
+    const overall = `<b title="${entry.counts[i]} of ${entry.trials} trials">${number(rate(entry, i))}%</b>`;
+    if (!split) return `<li>${taskButton(task)}${overall}</li>`;
+    const scores = conditions.map(([key, label]) => {
+      const value = conditionRate(entry, task, key);
+      return `<span><small>${label}</small>${value === null ? "—" : value + "%"}</span>`;
+    });
+    return `<li>${taskButton(task)}<span><small>Overall</small>${overall}</span>${scores.join("")}</li>`;
+  });
+  const summary = `<p class="run-summary">Task success rates · ${entry.trials} trials per task${split ? ` · ${trials} Standard and ${trials} Randomized` : ""}</p>`;
+  if (!split) return `${summary}<ul>${rows.join("")}</ul>`;
+  const middle = Math.ceil(rows.length / 2);
+  return `${summary}<section class="task-splits" aria-label="Task success rates by condition">
+    ${[rows.slice(0, middle), rows.slice(middle)].map(group => `<div>
+      <div class="split-head" aria-hidden="true"><span>Task</span><span>Overall</span><span>Standard</span><span>Randomized</span></div>
+      <ul>${group.join("")}</ul>
+    </div>`).join("")}
+  </section>`;
+}
+
+function submissionDate(entry) {
+  if (!entry.submitted_at) return "—";
+  const date = escapeHTML(entry.submitted_at);
+  return `<time datetime="${date}">${date}</time>`;
+}
+
 function details(entry, history, groups) {
   const group = groups.find(rows => rows.includes(entry));
   const query = new URLSearchParams({ mode, model: entry.name, team: entry.team, version: entry.version,
@@ -121,12 +155,11 @@ function details(entry, history, groups) {
     ${history.length > 1 ? `<label class="history">Versions and configurations
       <select aria-label="Versions and configurations">${options.join("")}</select></label>` : ""}
     <p class="run-summary">${tierLabel(entry)} · ${score(entry)}${spread(entry)} · ${entry.trials * suite.length} episodes · ${escapeHTML(entry.source)}
+    ${entry.submitted_at ? ` · Submitted ${submissionDate(entry)}` : ""}
     ${entry.touch === "Vision" ? " · No tactile input" :
       ` · Delivered ${frequencies(entry.delivered_hz)} · Used ${frequencies(entry.used_hz)}${entry.encoding ? " · Maps " + formatMap(entry) : ""}`}</p>
     ${runMetrics(entry)}
-    <p class="run-summary">Task success rates · ${entry.trials} trials per task</p>
-    <ul>${suite.map((task, i) => `<li>${taskButton(task)}
-      <b title="${entry.counts[i]} of ${entry.trials} trials">${number(rate(entry, i))}%</b></li>`).join("")}</ul>
+    ${taskScores(entry)}
   </div>`;
 }
 
@@ -146,19 +179,24 @@ function rowMarkup(entry, index) {
     <td>${touch === "Vision" ? '<span class="vision">Vision only</span>' : touch}</td>
     <td>${escapeHTML(access)}</td>
     <td><span class="status ${escapeHTML(source)}">${escapeHTML(source)}</span></td>
+    <td class="submitted"><span>Submitted </span>${submissionDate(entry)}</td>
     <td class="score"><span>${score(entry)}</span><small title="${entry.trials * suite.length} episodes">${tierLabel(entry)}${spread(entry)}</small></td>
-    <td><span class="profile">${bars.join("")}</span></td>
+    <td class="task-profile"><span class="profile">${bars.join("")}</span></td>
     <td><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></td>
-  </tr><tr id="details-${index}" hidden><td colspan="9"></td></tr>`;
+  </tr><tr id="details-${index}" hidden><td colspan="10"></td></tr>`;
 }
 
 function exportRows(rows, view) {
+  const splits = rows.some(taskSplits) ? conditions : [];
   const fields = ["Protocol", "View", "Rank", "Model", "Team", "Version", "Method", "Input", "Access",
-    "Source", "Evaluation", "Episodes", "Delivered", "Used", "Deformation encoding", "Success (%)", "Seed SD (pp)", ...submissions.tasks.map(id => id + " (%)")];
+    "Source", "Submitted", "Evaluation", "Episodes", "Delivered", "Used", "Deformation encoding", "Success (%)", "Seed SD (pp)",
+    ...submissions.tasks.map(id => id + " (%)"),
+    ...suite.flatMap(task => splits.map(([, label]) => `${task.id} ${label} (%)`))];
   const data = rows.map(row => [protocol(), view, row.rank, row.name, row.team, row.version,
-    row.method, row.touch, row.access, row.source, row.tier, row.trials * suite.length,
+    row.method, row.touch, row.access, row.source, row.submitted_at ?? "", row.tier, row.trials * suite.length,
     frequencies(row.delivered_hz), frequencies(row.used_hz), row.encoding ?? "", row.mean.toFixed(1), row.std?.toFixed(1) ?? "",
-    ...suite.map((_, i) => number(rate(row, i)))]);
+    ...suite.map((_, i) => number(rate(row, i))),
+    ...suite.flatMap(task => splits.map(([key]) => conditionRate(row, task, key) ?? ""))]);
   const csv = [fields, ...data].map(row => row.map(value =>
     '"' + String(value).replaceAll('"', '""') + '"').join(",")).join("\r\n");
   const link = document.createElement("a");

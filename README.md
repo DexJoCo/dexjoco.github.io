@@ -39,11 +39,19 @@ Use one suite per dataset. Each entry records `team`, `name`, `version`, `tier`
 [method_type](src/_data/methods.json). Copy `delivered_hz`, `used_hz` and, for
 maps, `deform_format` from the validated run. Use `comparison_id` for matched runs.
 
+Maintainers set `submitted_at` to the date the final ZIP for that entry arrived
+in the submission inbox (`YYYY-MM-DD`). A replacement ZIP uses its own receipt
+date. Teams do not need to provide this field. Keep separate entries for runs
+received on different dates.
+
 Each mode (`sync` or `rt` for `real_time_async`) stores one success-count array per
 seed, with 50 trials per task in `tasks` order. Core has one seed and Full has three.
 Include the run's `async_settings` for `rt`. Earlier Async schedules are ineligible.
 Optional `metrics.sync` and `metrics.rt` use the evaluator's `breakdown.by_condition`
-and `performance.latency_ms` fields. Entry-level `external_data`, `paper`, `code`,
+and `performance.latency_ms` fields. Copy each task's `standard` and `randomized`
+rates from `breakdown.by_task` using the task ID as the key. These fractions
+appear as percentages in task details and the CSV. Entries without `by_task`
+still show overall task scores. Entry-level `external_data`, `paper`, `code`,
 `checkpoint` and `project_url` appear only in expanded results.
 For a team or model logo, place its SVG or PNG in `assets/image/leaderboard/`
 and set the entry's optional `logo` to the filename, such as `primotion.svg`.

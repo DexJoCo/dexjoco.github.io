@@ -104,6 +104,36 @@ test("all six views use complete trials and independent ranks", async ({ page })
   }
 });
 
+test("task details and CSV keep overall rates and separate the two conditions by task ID", async ({ page }) => {
+  const by_task = {
+    [preview.tasks[1]]: { standard: 1, randomized: 0.6 },
+    [preview.tasks[0]]: { standard: 0.68, randomized: 0 }
+  };
+  const entry = { ...preview.entries[0], submitted_at: "2026-12-29", metrics: { sync: { breakdown: { by_task } } } };
+  await withSampleResults(page, { ...preview, entries: [entry] });
+  await page.goto(local("leaderboard"));
+  await page.locator(".result button").click();
+  const rows = page.locator(".task-splits li");
+  await expect(rows).toHaveCount(tasks.length);
+  await expect(rows.first().locator(":scope > span")).toHaveText(["Overall34%", "Standard68%", "Randomized0%"]);
+  await expect(rows.nth(1).locator(":scope > span")).toHaveText(["Overall80%", "Standard100%", "Randomized60%"]);
+  await expect(rows.nth(2)).toContainText("Randomized—");
+  expect(await page.locator(".expanded").evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+  const download = page.waitForEvent("download");
+  await page.locator(".export").click();
+  const [fields, values] = readFileSync(await (await download).path(), "utf8").split("\r\n")
+    .map(line => line.slice(1, -1).split('","'));
+  expect(values[fields.indexOf("Submitted")]).toBe(entry.submitted_at);
+  expect(values[fields.indexOf(preview.tasks[0] + " (%)")]).toBe("34");
+  expect(values[fields.indexOf(preview.tasks[0] + " Randomized (%)")]).toBe("0");
+  expect(values[fields.indexOf(preview.tasks[1] + " Standard (%)")]).toBe("100");
+  expect(values[fields.indexOf(preview.tasks[2] + " Standard (%)")]).toBe("");
+  await page.locator('[data-mode="rt"]').click();
+  await page.locator(".result button").click();
+  await expect(page.locator(".expanded li")).toHaveCount(tasks.length);
+  await expect(page.locator(".task-splits")).toHaveCount(0);
+});
+
 test("task videos play in place with the demonstration source visible", async ({ page }) => {
   await withSampleResults(page);
   for (const [name, selector] of [["leaderboard", ".expanded"], ["tactile-analysis", ".breakdown"]]) {
@@ -214,6 +244,24 @@ test("submission guide separates local evaluation, emailed results and optional 
     expect(url.searchParams.get("subject")).toBe("DexJoCo2 " + subject);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+});
+
+test("submission dates follow the ranked entry and the selected version in details", async ({ page }) => {
+  const entries = ["2026-12-29", "2026-12-20", undefined].map((submitted_at, i) =>
+    ({ ...preview.entries[0], version: String(3 - i), submitted_at }));
+  await withSampleResults(page, { ...preview, entries });
+  await page.goto(local("leaderboard"));
+  const date = page.locator(".result .submitted time");
+  await expect(date).toBeVisible();
+  await expect(date).toHaveText("2026-12-29");
+  await page.locator(".result button").click();
+  const history = page.getByLabel("Versions and configurations");
+  await expect(page.locator(".expanded time")).toHaveAttribute("datetime", "2026-12-29");
+  await history.selectOption({ index: 1 });
+  await expect(page.locator(".expanded time")).toHaveText("2026-12-20");
+  await history.selectOption({ index: 2 });
+  await expect(page.locator(".expanded time")).toHaveCount(0);
+  await expect(date).toHaveText("2026-12-29");
 });
 
 test("versions appear in details only, with a v prefix for numeric versions", async ({ page }) => {

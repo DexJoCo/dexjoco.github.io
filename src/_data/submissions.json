@@ -27,6 +27,7 @@
       "method_type": "vla",
       "access": "Open",
       "version": "DexJoCo2-60k",
+      "submitted_at": "2026-12-29",
       "tier": "Full",
       "source": "Community",
       "policy_scope": "single_frozen",
@@ -46,6 +47,26 @@
       "metrics": {
         "sync": {
           "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.29333333333333333, "randomized": 0.30666666666666664},
+              "power_screwdriving": {"standard": 0.4, "randomized": 0.21333333333333335},
+              "card_swiping": {"standard": 0.5866666666666667, "randomized": 0.36},
+              "insert_usb": {"standard": 0.24, "randomized": 0.06666666666666667},
+              "childproof_bottle": {"standard": 0.05333333333333334, "randomized": 0.21333333333333335},
+              "cabinet_retrieval": {"standard": 0.36, "randomized": 0.18666666666666668},
+              "weigh_boxes": {"standard": 0.48, "randomized": 0.48},
+              "microwave_cook": {"standard": 0.7333333333333333, "randomized": 0.5733333333333334},
+              "assembly": {"standard": 0.05333333333333334, "randomized": 0.02666666666666667},
+              "water_plant": {"standard": 0.76, "randomized": 0.84},
+              "unlock_phone": {"standard": 0.30666666666666664, "randomized": 0.04},
+              "hanoi": {"standard": 0.68, "randomized": 0.5733333333333334},
+              "photograph": {"standard": 0.44, "randomized": 0.16},
+              "safe_unlocking": {"standard": 0.9066666666666666, "randomized": 0.76},
+              "fold_glasses": {"standard": 0.56, "randomized": 0.3466666666666667},
+              "click_mouse": {"standard": 0.6666666666666666, "randomized": 0.4266666666666667},
+              "pick_bucket": {"standard": 0.92, "randomized": 0.72},
+              "hammer_nail": {"standard": 0.8533333333333334, "randomized": 0.8}
+            },
             "by_condition": {
               "randomized": {
                 "episodes": 1350,
