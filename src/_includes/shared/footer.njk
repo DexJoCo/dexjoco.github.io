@@ -1,7 +1,8 @@
 <footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="{% if benchmark %}index.html{% else %}#top{% endif %}"><img src="assets/image/icon/dexjoco_logo_light.svg" width="144" height="30" alt="DexJoCo home"></a>
-    <a href="mailto:DexJoCo@outlook.com">DexJoCo@outlook.com</a>
+    {% if benchmark %}{% include "shared/community-links.njk" %}{% endif %}
+    <a href="mailto:{{ community.email }}">{{ community.email }}</a>
     <a class="text-link" href="#top">Back to top<svg class="arrow up" aria-hidden="true"><use href="#down"/></svg></a>
   </div>
 </footer>

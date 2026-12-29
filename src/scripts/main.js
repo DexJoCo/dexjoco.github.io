@@ -12,6 +12,7 @@ import { initVideos } from "./core/playback.js";
 import { initNavigation } from "./components/navigation.js";
 import { initCarousels } from "./components/carousels.js";
 import { initCitation } from "./components/citation.js";
+import { initCommunity } from "./components/community.js";
 
 // Initialize the viewers before applying the document-wide playback policy.
 initIntro();
@@ -28,3 +29,4 @@ initNavigation();
 initNotes();
 initCarousels();
 initCitation();
+initCommunity();

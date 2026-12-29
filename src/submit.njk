@@ -5,7 +5,7 @@ benchmark: Submit
 description: Evaluate your model locally and email the validated ZIP.
 ---
 {% from "shared/notes.njk" import trigger, panel %}
-{% set email = "DexJoCo@outlook.com" %}
+{% set email = community.email %}
 <div class="wrap guide submission">
   <section>
     <h2><span>01</span>Connect your model</h2>

@@ -2,11 +2,13 @@ import { initNotes } from "./components/notes.js";
 import { escapeHTML } from "./core/escape.js";
 import { resultsFor, rankResults, comparisonGroups } from "./core/ranking.js";
 import { initNavigation } from "./components/navigation.js";
+import { initCommunity } from "./components/community.js";
 import { initAscent, modelMark } from "./components/ascent.js";
 import { drawContact } from "./components/contact-surface.js";
 import tasks from "../_data/tasks.json";
 
 initNavigation();
+initCommunity();
 initNotes();
 drawContact(document.querySelector(".board-heading canvas"));
 

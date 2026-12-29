@@ -1,5 +1,7 @@
 # [DexJoCo website](https://dexjoco.github.io/)
 
+[Community](https://dexjoco.github.io/#community) · [Discord](https://discord.gg/ZTxu5r5zpS) · [Discord QR](https://dexjoco.github.io/#discord) · [WeChat](https://dexjoco.github.io/#wechat)
+
 ## Preview locally
 
 Use Node.js 24. Run `npm ci` on first setup or when the lockfile changes.
@@ -18,6 +20,18 @@ Run `npm run dev` and open the URL printed in the terminal.
 | Published images and videos | [assets/](assets/) |
 
 Keep original footage in `assets_raw/`. The build generates `dist/` automatically.
+
+## Community invitations
+
+The homepage and benchmark footers share [community.json](src/_data/community.json).
+To renew WeChat, replace [wechat.png](assets/image/wechat.png) with a QR-only PNG
+and set `wechat.expiresAt` to the first invalid instant, including the time zone.
+For example, “before January 5” means `2027-01-05T00:00:00+08:00` in Beijing.
+Never commit the original group screenshot. The dialog switches to email at expiry
+without a rebuild. If the Discord invite changes, update `discord.invite`, the
+README link and [discord.png](assets/image/discord.png) together. Verify both codes
+by scanning them before publishing. Use the stable `#wechat` and `#discord` links
+above when sharing QR codes.
 
 ## Local reference notes
 

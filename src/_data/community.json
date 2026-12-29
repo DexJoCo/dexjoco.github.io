@@ -1,0 +1,11 @@
+{
+  "discord": {
+    "invite": "https://discord.gg/ZTxu5r5zpS",
+    "image": "assets/image/discord.png"
+  },
+  "wechat": {
+    "image": "assets/image/wechat.png",
+    "expiresAt": "2027-01-05T00:00:00+08:00"
+  },
+  "email": "DexJoCo@outlook.com"
+}

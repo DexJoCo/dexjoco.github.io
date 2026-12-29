@@ -1,5 +1,5 @@
 /* Series citations and footer */
-.citation-block {
+.citation-block, .community {
   display: grid;
   grid-template-columns: 25% minmax(0, 1fr);
   column-gap: 5%;
@@ -59,7 +59,7 @@ sup { font-size: .68em; }
 .site-footer .brand { margin-right: auto; }
 
 @media (max-width: 800px) {
-  .citation-block { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
+  .citation-block, .community { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
   .bibtex-block { padding: 14px; font-size: 14px; }
   .site-footer .wrap { flex-wrap: wrap; padding-block: 40px; }
   .site-footer a[href^="mailto:"] { order: 1; width: 100%; }

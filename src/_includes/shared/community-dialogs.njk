@@ -1,0 +1,23 @@
+{% for key, name in {"discord":"Discord", "wechat":"WeChat"} %}
+{% set channel = community[key] %}
+<dialog class="join-dialog" id="join-{{ key }}" aria-label="Join DexJoCo on {{ name }}"
+        data-channel="{{ key }}"{% if channel.expiresAt %} data-expires="{{ channel.expiresAt }}"{% endif %}>
+  <div>
+    <button type="button" aria-label="Close" autofocus>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <img data-qr-src="{{ channel.image }}?v={{ (channel.expiresAt or channel.invite) | urlencode }}"
+         width="784" height="784" alt="Scan to join DexJoCo on {{ name }}">
+    <div class="join-help" role="status" hidden>
+      <h3>Join DexJoCo on {{ name }}</h3>
+      {% if key == "wechat" %}
+      <p><span>The QR code is unavailable.</span> Email us for a group invitation.</p>
+      <a class="text-link" href="mailto:{{ community.email }}?subject=DexJoCo%20WeChat%20group%20invitation">{{ community.email }}</a>
+      {% else %}
+      <p>The QR code is unavailable.</p>
+      <a class="text-link" href="{{ channel.invite }}" target="_blank" rel="noopener">Join Discord <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+      {% endif %}
+    </div>
+  </div>
+</dialog>
+{% endfor %}

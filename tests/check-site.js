@@ -25,7 +25,7 @@ function visit(node) {
   for (const name of ["aria-controls", "aria-describedby", "aria-labelledby", "for", "popovertarget"]) {
     if (attrs[name]) attrs[name].split(/\s+/).forEach(id => links.add(id));
   }
-  for (const name of ["src", "srcset", "href", "poster", "data-poster", "data-sd"]) {
+  for (const name of ["src", "srcset", "href", "poster", "data-poster", "data-sd", "data-qr-src"]) {
     if (!(name in attrs)) continue;
     const value = attrs[name];
     if (value.startsWith("#")) links.add(value.slice(1));

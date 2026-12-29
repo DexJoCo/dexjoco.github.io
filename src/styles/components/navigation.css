@@ -76,6 +76,11 @@
 }
 .nav-toggle { display: none; }
 
+@media (min-width: 721px) and (max-width: 890px) {
+  .top-nav .brand { width: 32px; }
+  .top-nav .brand img { content: url("assets/image/icon/dexjoco_mark.svg"); }
+}
+
 @media (min-width: 721px) and (max-width: 840px) {
   .site-nav { gap: 19px; font-size: 16px; }
 }

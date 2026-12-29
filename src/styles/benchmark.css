@@ -4,6 +4,7 @@
 @import "./components/notes.css";
 @import "./components/navigation.css";
 @import "./sections/citations.css";
+@import "./components/community.css";
 
 .back-home {
   margin-inline: clamp(16px, 2vw, 32px) auto;
@@ -11,10 +12,6 @@
   gap: 6px;
 }
 .back-home .arrow { color: #bf4900; }
-@media (min-width: 721px) and (max-width: 890px) {
-  .top-nav .brand { width: 32px; }
-  .top-nav .brand img { content: url("assets/image/icon/dexjoco_mark.svg"); }
-}
 @media (max-width: 720px) {
   .back-home { margin-inline: auto 12px; font-size: 14px; }
 }
