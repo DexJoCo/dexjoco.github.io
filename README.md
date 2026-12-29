@@ -45,6 +45,8 @@ Include the run's `async_settings` for `rt`. Earlier Async schedules are ineligi
 Optional `metrics.sync` and `metrics.rt` use the evaluator's `breakdown.by_condition`
 and `performance.latency_ms` fields. Entry-level `external_data`, `paper`, `code`,
 `checkpoint` and `project_url` appear only in expanded results.
+For a team or model logo, place its SVG or PNG in `assets/image/leaderboard/`
+and set the entry's optional `logo` to the filename, such as `primotion.svg`.
 
 [Ranking logic](src/scripts/core/ranking.js) checks input declarations and
 trial counts before selecting a single result per model. Validate archives separately before publishing results.

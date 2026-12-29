@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { rankResults, resultsFor } from "../src/scripts/core/ranking.js";
 
 const home = pathToFileURL("dist/index.html").href;
 test.beforeEach(async ({ page }) => {
@@ -39,8 +40,20 @@ test("the homepage links to the published rankings or invites the first submissi
   if (published.entries.length) {
     const labels = await preview.locator(".ascent-pin b").allTextContents();
     expect(labels.length).toBeGreaterThan(0);
+    const sync = resultsFor(published, "sync");
+    const ranked = rankResults(sync.length ? sync : resultsFor(published, "rt"), "overall");
+    const logos = ranked.filter(row => row.logo).map(row => "assets/image/leaderboard/" + encodeURIComponent(row.logo));
+    async function checkLogos(container) {
+      const images = container.locator("img.model-mark");
+      await expect(images).toHaveCount(logos.length);
+      expect(await images.evaluateAll(nodes => nodes.map(img => img.getAttribute("src")))).toEqual(logos);
+      await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
+    }
+    await checkLogos(preview);
     await link.click();
     await expect(page.locator(".ascent-pin b")).toHaveText(labels);
+    await checkLogos(page.locator(".ascent-pins"));
+    await checkLogos(page.locator(".ranks"));
     return;
   }
   await expect(link).toHaveAccessibleDescription("Awaiting the first submission");

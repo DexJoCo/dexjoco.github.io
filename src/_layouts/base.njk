@@ -44,6 +44,7 @@
     {% if benchmark %}{% include "benchmark/heading.njk" %}{% endif %}
     {{ content | safe }}
   </main>
+  {% if results %}{% include "benchmark/task-demo.njk" %}{% endif %}
   {% include "shared/footer.njk" %}
   <script data-goatcounter="https://dexjoco.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>

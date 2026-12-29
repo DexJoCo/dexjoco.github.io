@@ -1,6 +1,7 @@
 @import "./ridge.css";
 
 .result th button { display: inline-flex; align-items: center; gap: 9px; scroll-margin-top: 20px; }
+.result img.model-mark { flex: none; width: clamp(34px, 3.6vw, 48px); height: 42px; object-fit: contain; }
 .ascent { position: relative; margin-bottom: 22px; border-radius: 14px; background: var(--stage); }
 .ascent-scroll { overflow-x: auto; border-radius: inherit; scrollbar-width: thin; scrollbar-color: #66665f55 transparent; }
 .ascent .ascent-scene { min-width: 840px; }
@@ -42,10 +43,10 @@
 @media (max-width: 720px) {
   .ascent { margin-bottom: 14px; }
   .result th button { gap: 5px; }
-  .result .model-mark { width: 18px; height: 18px; }
+  .result svg.model-mark { width: 18px; height: 18px; }
 }
 @media (max-width: 380px) {
-  .result .model-mark { display: none; }
+  .result svg.model-mark { display: none; }
   .ascent-detail { right: 6px; font-size: 13px; padding-inline: 8px; }
   .ascent-steps { left: 8px; gap: 4px; }
 }

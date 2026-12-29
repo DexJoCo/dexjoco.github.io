@@ -1,6 +1,9 @@
 import { escapeHTML } from "../core/escape.js";
 
-export function modelMark() {
+export function modelMark({ logo }) {
+  if (logo) {
+    return `<img class="model-mark" src="assets/image/leaderboard/${encodeURIComponent(logo)}" alt="">`;
+  }
   return '<svg class="model-mark" style="--mark:#555550" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8"/></svg>';
 }
 
@@ -91,7 +94,7 @@ export function initAscent(score, showDetails) {
       pin.dataset.key = key;
       pin.type = "button";
       pin.className = "ascent-pin" + (row.place === 0 ? " summit" : "");
-      pin.innerHTML = modelMark() + `<b>#${row.rank}</b>`;
+      pin.innerHTML = modelMark(row) + `<b>#${row.rank}</b>`;
       pin.setAttribute("aria-label", `Rank ${row.rank}, ${row.name} by ${row.team}, ${row.touch}, ${score(row)}`);
       pin.setAttribute("aria-pressed", "false");
       const start = {left: pin.style.left, top: pin.style.top};

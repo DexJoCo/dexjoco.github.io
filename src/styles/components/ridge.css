@@ -1,4 +1,4 @@
-.model-mark {
+svg.model-mark {
   width: 1.4em;
   height: 1.4em;
   border-radius: 50%;
@@ -10,7 +10,7 @@
   stroke-linejoin: round;
 }
 .ascent-scene { position: relative; container-type: size; aspect-ratio: 3; }
-.ascent-scene img, .ridge-path { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ascent-scene > img, .ridge-path { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ridge-path {
   fill: none;
   stroke: var(--orange);
@@ -65,7 +65,16 @@
 }
 .ascent-pin.summit .model-mark {
   width: calc(1.15 * var(--mark-size));
+}
+.ascent-pin.summit svg.model-mark {
   background: #f2680a;
+}
+.ascent-pin img.model-mark {
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 5%;
+  background: white;
+  border-radius: 24%;
 }
 .ascent-pin.summit b {
   left: 105%;
@@ -107,7 +116,7 @@
   .ridge-banner p { margin-top: 6px; font-size: clamp(15px, 4cqw, 17px); }
   .ridge-banner .action { margin-top: 16px; padding: 12px 18px; }
   .ridge-banner .ascent-scene { aspect-ratio: auto; height: clamp(100cqw / 3, 220px, 50cqw); }
-  .ridge-banner .ascent-scene img { mask-image: linear-gradient(transparent, black 26%); }
+  .ridge-banner .ascent-scene > img { mask-image: linear-gradient(transparent, black 26%); }
   .ridge-banner .ascent-pin {
     --mark-size: clamp(20px, 6.4cqw, 31px);
     --rank-size: clamp(11px, 3.2cqw, 13px);

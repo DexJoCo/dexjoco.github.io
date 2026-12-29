@@ -19,5 +19,58 @@
     "pick_bucket",
     "hammer_nail"
   ],
-  "entries": []
+  "entries": [
+    {
+      "name": "Paidex",
+      "team": "Primotion",
+      "logo": "primotion.svg",
+      "method_type": "vla",
+      "access": "Open",
+      "version": "DexJoCo2-60k",
+      "tier": "Full",
+      "source": "Community",
+      "policy_scope": "single_frozen",
+      "delivered_hz": {},
+      "used_hz": {},
+      "external_data": [
+        "Paidex 4B pretraining"
+      ],
+      "code": "https://github.com/primotion-ai/Paidex",
+      "checkpoint": "https://huggingface.co/primotion-ai/Paidex/tree/main/weights/dexjoco2",
+      "project_url": "https://primotion-ai.github.io/Paidex/",
+      "sync": [
+        [18, 18, 25, 7, 7, 14, 20, 32, 0, 41, 13, 31, 15, 45, 18, 30, 38, 41],
+        [11, 19, 19, 5, 6, 13, 27, 37, 4, 38, 6, 34, 14, 38, 25, 27, 41, 42],
+        [16, 9, 27, 11, 7, 14, 25, 29, 2, 41, 7, 29, 16, 42, 25, 25, 44, 41]
+      ],
+      "metrics": {
+        "sync": {
+          "breakdown": {
+            "by_condition": {
+              "randomized": {
+                "episodes": 1350,
+                "failure": 818,
+                "mean": 0.3940740740740741,
+                "success": 532
+              },
+              "standard": {
+                "episodes": 1350,
+                "failure": 653,
+                "mean": 0.5162962962962963,
+                "success": 697
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 450.64796008557255,
+              "p50": 356.169207,
+              "p95": 900.399195,
+              "p99": 1358.087347
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -20,17 +20,19 @@ results: true
     <label class="search"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
       <input type="search" name="q" aria-label="Search models or teams" placeholder="Model or team" autocomplete="off">
     </label>
-    {% for key, options in {"method":["Method"],"touch":["Tactile input","Wrench","Deform","Both"],"access":["Access","Open","Closed"],"source":["Source","Community","Official"]} %}
-    <label class="picker">
-      <select name="{{ key }}" aria-label="{{ options[0] }}">
-        {% for value in options %}<option{% if loop.first %} value=""{% endif %}>{{ value }}</option>{% endfor %}
-        {% if key == "method" %}
-        {% for id, label in methods %}<option>{{ label }}</option>{% endfor %}
-        {% endif %}
-      </select>
-      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </label>
-    {% endfor %}
+    <div class="filter-pickers">
+      {% for key, options in {"method":["Method"],"touch":["Tactile input","Wrench","Deform","Both"],"access":["Access","Open","Closed"],"source":["Source","Community","Official"]} %}
+      <label class="picker">
+        <select name="{{ key }}" aria-label="{{ options[0] }}">
+          {% for value in options %}<option{% if loop.first %} value=""{% endif %}>{{ value }}</option>{% endfor %}
+          {% if key == "method" %}
+          {% for id, label in methods %}<option>{{ label }}</option>{% endfor %}
+          {% endif %}
+        </select>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      {% endfor %}
+    </div>
     <label class="full-only"><input type="checkbox" name="full"> Full only</label>
     <button type="reset" hidden>Clear filters</button>
     <span class="count" role="status"></span>

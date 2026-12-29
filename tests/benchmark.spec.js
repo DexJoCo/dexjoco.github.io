@@ -12,8 +12,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 // Inject sample trials into local test pages only. The published site never imports them.
-async function withSampleResults(page) {
-  const data = JSON.stringify(preview).replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+async function withSampleResults(page, results = preview) {
+  const data = JSON.stringify(results).replaceAll("&", "&amp;").replaceAll('"', "&quot;");
   for (const name of ["leaderboard", "tactile-analysis"]) {
     const html = readFileSync("dist/" + name + ".html", "utf8");
     const body = html.replace(/data-submissions="[^"]*"/, () => 'data-submissions="' + data + '"');
@@ -38,7 +38,8 @@ test("the ranking graphic shows ties and opens the selected configuration", asyn
   await expect(pins).toHaveCount(6);
   const first = pins.first();
   await expect(first).toBeInViewport();
-  await page.locator(".ascent .ascent-scene img").evaluate(img => img.decode());
+  await page.locator(".ascent .ascent-scene > img").evaluate(img => img.decode());
+  await expect(pins.locator("svg.model-mark")).toHaveCount(6);
   const left = page.getByRole("button", {name: "Previous model on the left"});
   if (await left.isVisible()) {
     await left.click();
@@ -103,6 +104,34 @@ test("all six views use complete trials and independent ranks", async ({ page })
   }
 });
 
+test("task videos play in place with the demonstration source visible", async ({ page }) => {
+  await withSampleResults(page);
+  for (const [name, selector] of [["leaderboard", ".expanded"], ["tactile-analysis", ".breakdown"]]) {
+    await page.goto(local(name));
+    if (name === "leaderboard") await page.locator(".result button").first().click();
+    const tasks = page.locator(selector + " .task-preview");
+    const dialog = page.locator(".task-demo");
+    const video = dialog.locator("video");
+    await expect(video).not.toHaveAttribute("src");
+    for (const index of [0, 1]) {
+      const button = tasks.nth(index);
+      await button.click();
+      await expect(page).toHaveURL(local(name));
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator("#demo-source")).toBeInViewport();
+      await expect(dialog.locator("#demo-source")).toHaveText("DexJoCo2 · Human demonstration");
+      await expect(dialog.locator("#demo-title")).toHaveText(await button.innerText());
+      await expect(video).toHaveAttribute("src", "assets/video/dexjoco2/" + preview.tasks[index] + "_ego_tactile_960x1080.mp4");
+      await expect.poll(() => video.evaluate(v => v.currentTime)).toBeGreaterThan(0);
+      if (index) await page.keyboard.press("Escape");
+      else await dialog.getByRole("button", { name: "Close demonstration" }).click();
+      await expect(dialog).toBeHidden();
+      await expect(video).not.toHaveAttribute("src");
+      await expect(button).toBeFocused();
+    }
+  }
+});
+
 test("home navigation, combined filters, CSV, reset and paired runs", async ({ page }) => {
   await withSampleResults(page);
   await page.goto(local("index"));
@@ -133,6 +162,7 @@ test("home navigation, combined filters, CSV, reset and paired runs", async ({ p
   await expect(page.locator(".result")).toHaveCount(6);
   await row.locator("button").click();
   await expect(page.locator(".expanded li")).toHaveCount(tasks.length);
+  await expect(page.locator(".expanded li button")).toHaveText(preview.tasks.map(id => tasks.find(task => task.id === id).title));
   await expect(page.locator(".run-metrics dt")).toHaveText(["Standard", "Randomized", "Single-arm", "Bimanual", "Mean latency"]);
   await expect(page.locator(".run-metrics")).toContainText("23.5 ms");
   await expect(page.locator(".expanded")).toContainText("uint8 TacMap");
@@ -143,6 +173,7 @@ test("home navigation, combined filters, CSV, reset and paired runs", async ({ p
   await expect(page.locator("#analysis option:checked")).toContainText("Birch Motion");
   await expect(page.getByRole("button", {name:"Real-Time Async", exact:true})).toHaveAttribute("aria-pressed","true");
   await expect(page.locator("[data-input]")).toHaveText("Deform");
+  await expect(page.locator(".breakdown .task-preview")).toHaveCount(tasks.length);
   await page.locator('[data-touch="Both"]').click();
   await page.locator("[data-sort]").click();
   const gains = (await page.locator(".gain").allTextContents()).map(Number);
@@ -185,23 +216,43 @@ test("submission guide separates local evaluation, emailed results and optional 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
+test("versions appear in details only, with a v prefix for numeric versions", async ({ page }) => {
+  const entries = ["DexJoCo2-60k", "v2.0", "1.0"].map(version => ({ ...preview.entries[0], version }));
+  await withSampleResults(page, { ...preview, entries });
+  await page.goto(local("leaderboard"));
+  await expect(page.locator(".result")).not.toContainText("DexJoCo2-60k");
+  await page.locator(".result button").click();
+  await expect(page.locator(".expanded strong")).toContainText(" · DexJoCo2-60k · ");
+  await expect(page.getByLabel("Versions and configurations").locator("option")).toHaveText([
+    /^\s*DexJoCo2-60k ·/, /^\s*v2\.0 ·/, /^\s*v1\.0 ·/
+  ]);
+});
+
 test("Full only recomputes winners and preserves all versions in details", async ({ page }) => {
   await withSampleResults(page);
   await page.goto(local("leaderboard"));
   const kite = page.locator(".result").filter({hasText:"Kite"});
-  await expect(kite).toContainText("v2.0");
+  await expect(kite).not.toContainText("v2.0");
   await expect(kite.locator(".score small")).toHaveText("Core");
+  await expect(kite.locator(".full-badge")).toHaveCount(0);
   await kite.click();
+  await expect(page.locator(".expanded strong")).toContainText("v2.0");
   const history = page.getByLabel("Versions and configurations");
   await expect(history.locator("option")).toHaveCount(3);
   await history.selectOption({index:2});
   await expect(page.locator(".expanded strong")).toContainText("v1.0");
+  await expect(page.locator(".expanded .full-badge")).toHaveText("Full");
+  const detailsWidth = await page.locator(".expanded").evaluate(el => el.clientWidth);
+  expect(detailsWidth).toBeGreaterThanOrEqual(await page.locator(".ranks").evaluate(el => el.clientWidth - 2));
   await expect(page.locator(".expanded")).toContainText("150 trials per task");
   await expect(page.locator(".expanded")).toContainText("No paired run");
   await page.getByLabel("Full only").check();
   await expect(page.locator(".result")).toHaveCount(4);
-  await expect(kite).toContainText("v1.0");
+  await expect(kite).not.toContainText("v1.0");
   await expect(kite.locator(".score small")).toContainText("Full ±");
+  await expect(kite.locator(".score .full-badge")).toHaveText("Full");
+  await kite.click();
+  await expect(page.locator(".expanded strong")).toContainText("v1.0");
   await expect(page.locator(".ascent-pin")).toHaveCount(4);
   await page.locator("[data-view=vision]").click();
   await expect(kite).toHaveCount(0);

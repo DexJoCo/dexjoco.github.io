@@ -11,7 +11,7 @@ export const eleventyComputed = {
       tasks: suite.tasks.length,
       url: !sync.length && rows.length ? "leaderboard.html?mode=rt" : "leaderboard.html",
       pins: rows.map(row => ({
-        rank: row.rank, mark: modelMark(), style: pinStyle(row, rows.length)
+        rank: row.rank, mark: modelMark(row), style: pinStyle(row, rows.length)
       }))
     };
   }

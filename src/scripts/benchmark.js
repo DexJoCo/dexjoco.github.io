@@ -35,20 +35,49 @@ function initExecution(render) {
   change(mode);
 }
 
-function taskLink(task) {
+function taskButton(task) {
   const file = task.id + "_ego_tactile_960x1080";
-  return `<a href="assets/video/dexjoco2/${file}.mp4" target="_blank" rel="noopener">
-      <img src="assets/image/video-posters/dexjoco2/thumbs/${file}.webp" loading="lazy" alt="">
-      ${task.title}</a>`;
+  return `<button type="button" class="task-preview" data-demo="${file}" aria-haspopup="dialog"
+      aria-label="Watch human demonstration of ${escapeHTML(task.title)}">
+    <span><img src="assets/image/video-posters/dexjoco2/thumbs/${file}.webp" loading="lazy" alt=""></span>
+    ${escapeHTML(task.title)}
+  </button>`;
+}
+
+function initTaskDemo() {
+  const dialog = document.querySelector(".task-demo");
+  const video = dialog.querySelector("video");
+  board.addEventListener("click", event => {
+    const button = event.target.closest("[data-demo]");
+    if (!button) return;
+    dialog.querySelector("#demo-title").textContent = button.textContent.trim();
+    video.src = `assets/video/dexjoco2/${button.dataset.demo}.mp4`;
+    dialog.showModal();
+    video.play().catch(() => {
+      // Native controls remain available if playback requires another tap.
+    });
+  });
+  dialog.querySelector("button").onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target === dialog) dialog.close();
+  };
+  dialog.onclose = () => {
+    video.removeAttribute("src");
+    video.load();
+  };
 }
 
 const number = n => Number(n.toFixed(1));
 const rate = (entry, i) => entry.counts[i] * 100 / entry.trials;
 const score = entry => entry.mean.toFixed(1) + "%";
+const versionLabel = version => /^\d+(?:\.\d+)*$/.test(version) ? "v" + version : version;
 const signed = n => (n > 0 ? "+" : "") + number(n);
 const frequencies = hz => [hz.finger_wrench && `Wrench ${hz.finger_wrench} Hz`,
   hz.deform_map && `Deform ${hz.deform_map} Hz`].filter(Boolean).join(" + ");
 const spread = row => row.std === null ? "" : ` ± ${row.std.toFixed(1)} pp`;
+const tierLabel = entry => entry.tier === "Full"
+  ? '<span class="full-badge" title="Recommended evaluation across three seeds">Full</span>'
+  : "Core";
 
 const formatMap = row => row.encoding === "mm" ? "float32 mm" : row.encoding ? "uint8 TacMap" : "";
 const inputLabel = row => [frequencies(row.used_hz) || "Vision", row.used_hz.deform_map && formatMap(row)]
@@ -85,19 +114,19 @@ function details(entry, history, groups) {
   const query = new URLSearchParams({ mode, model: entry.name, team: entry.team, version: entry.version,
     tier: entry.tier, comparison: entry.comparison_id, config: entry.config });
   const options = history.map((row, index) => `<option value="${index}" ${row === entry ? "selected" : ""}>
-    v${escapeHTML(row.version)} · ${inputLabel(row)} · ${row.tier} · ${score(row)} · ${escapeHTML(row.source)}</option>`);
+    ${escapeHTML(versionLabel(row.version))} · ${inputLabel(row)} · ${row.tier} · ${score(row)} · ${escapeHTML(row.source)}</option>`);
   return `<div class="expanded">
-    <div><strong>${escapeHTML(entry.name)} · v${escapeHTML(entry.version)} · ${entry.touch} · ${protocol()}</strong>
+    <div><strong>${escapeHTML(entry.name)} · ${escapeHTML(versionLabel(entry.version))} · ${entry.touch} · ${protocol()}</strong>
     ${group ? `<a href="tactile-analysis.html?${query}">Compare tactile gain →</a>` : "No paired run"}</div>
     ${history.length > 1 ? `<label class="history">Versions and configurations
       <select aria-label="Versions and configurations">${options.join("")}</select></label>` : ""}
-    <p class="run-summary">${entry.tier} · ${score(entry)}${spread(entry)} · ${entry.trials * suite.length} episodes · ${escapeHTML(entry.source)}
+    <p class="run-summary">${tierLabel(entry)} · ${score(entry)}${spread(entry)} · ${entry.trials * suite.length} episodes · ${escapeHTML(entry.source)}
     ${entry.touch === "Vision" ? " · No tactile input" :
       ` · Delivered ${frequencies(entry.delivered_hz)} · Used ${frequencies(entry.used_hz)}${entry.encoding ? " · Maps " + formatMap(entry) : ""}`}</p>
     ${runMetrics(entry)}
-    <ul>${suite.map((task, i) => `<li>${taskLink(task)}
+    <p class="run-summary">Task success rates · ${entry.trials} trials per task</p>
+    <ul>${suite.map((task, i) => `<li>${taskButton(task)}
       <b title="${entry.counts[i]} of ${entry.trials} trials">${number(rate(entry, i))}%</b></li>`).join("")}</ul>
-    <small>${entry.trials} trials per task. Select a task to watch its benchmark demonstration.</small>
   </div>`;
 }
 
@@ -110,14 +139,14 @@ function rowMarkup(entry, index) {
   return `<tr class="result" data-index="${index}">
     <td>${rank}</td>
     <th scope="row"><button aria-expanded="false" aria-controls="details-${index}">
-      ${modelMark()}<span>${escapeHTML(name)} <small class="version">v${escapeHTML(entry.version)}</small><small class="team"><span class="sr-only">Submitted by </span>${escapeHTML(team)}</small></span>
+      ${modelMark(entry)}<span>${escapeHTML(name)}<small class="team"><span class="sr-only">Submitted by </span>${escapeHTML(team)}</small></span>
       <span class="sr-only"> · ${touch}</span>
     </button></th>
     <td><span class="method" data-method="${entry.method_type}">${method}</span></td>
     <td>${touch === "Vision" ? '<span class="vision">Vision only</span>' : touch}</td>
     <td>${escapeHTML(access)}</td>
     <td><span class="status ${escapeHTML(source)}">${escapeHTML(source)}</span></td>
-    <td class="score"><span>${score(entry)}</span><small title="${entry.trials * suite.length} episodes">${entry.tier}${spread(entry)}</small></td>
+    <td class="score"><span>${score(entry)}</span><small title="${entry.trials * suite.length} episodes">${tierLabel(entry)}${spread(entry)}</small></td>
     <td><span class="profile">${bars.join("")}</span></td>
     <td><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></td>
   </tr><tr id="details-${index}" hidden><td colspan="9"></td></tr>`;
@@ -250,7 +279,7 @@ function initAnalysis() {
     if (sorted) breakdown.sort((a, b) => b.gain - a.gain);
     const extent = Math.max(1, ...breakdown.map(row => Math.abs(row.gain)));
     document.querySelector(".breakdown tbody").innerHTML = breakdown.map(({task, vision, value, gain}) =>
-      `<tr><th scope="row">${taskLink(task)}</th><td>${number(vision)}%</td><td>${number(value)}%</td>
+      `<tr><th scope="row">${taskButton(task)}</th><td>${number(vision)}%</td><td>${number(value)}%</td>
       <td><div class="gain ${gain < 0 ? "negative" : ""}">
         <span style="--size:${50 * Math.abs(gain) / extent}%"></span>${signed(gain)}</div></td></tr>`
     ).join("");
@@ -275,7 +304,7 @@ function initAnalysis() {
     groups = comparisonGroups(results[mode]);
     picker.replaceChildren();
     for (const [row] of groups) {
-      picker.add(new Option(`${row.name} · ${row.team} · v${row.version} · ${row.tier} · ${row.comparison_id}`, row.name));
+      picker.add(new Option(`${row.name} · ${row.team} · ${versionLabel(row.version)} · ${row.tier} · ${row.comparison_id}`, row.name));
     }
     document.querySelector("#analysis .no-results").hidden = !!groups.length;
     picker.disabled = !groups.length;
@@ -297,6 +326,7 @@ if (board) {
     analysis ? comparisonGroups(results[key]).length : results[key].length);
   document.querySelector(".board-welcome").hidden = !!firstMode;
   if (firstMode) {
+    initTaskDemo();
     if (!params.has("mode")) mode = firstMode;
     board.hidden = false;
     if (analysis) initAnalysis();
