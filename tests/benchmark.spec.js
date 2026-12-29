@@ -172,7 +172,8 @@ test("submission guide separates local evaluation, emailed results and optional 
   await expect(page).toHaveURL(local("submit"));
   await guide.locator("summary").click();
   await expect(guide.locator("details p").first()).toContainText("including failures");
-  await expect(guide.getByText("only the validated ZIP")).toBeVisible();
+  await expect(guide.getByText("Email the validated ZIP")).toBeVisible();
+  await expect(guide.getByText("you may attach your model or team logo as a separate SVG or transparent PNG file")).toBeVisible();
   for (const [name, subject] of [["Submit by email", "public submission"], ["Request private evaluation", "private evaluation"]]) {
     const link = guide.getByRole("link", { name });
     await expect(link).toBeVisible();
