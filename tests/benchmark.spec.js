@@ -313,6 +313,72 @@ test("Full only recomputes winners and preserves all versions in details", async
   await expect(kite).toHaveCount(1);
 });
 
+test("only designated official runs carry the Baseline badge", async ({ page }) => {
+  const run = preview.entries[0];
+  await withSampleResults(page, { ...preview, entries: [
+    { ...run, baseline: true },
+    { ...run, name: "Retest" },
+    { ...run, name: "Third party", source: "Community", baseline: true }
+  ] });
+  await page.goto(local("leaderboard"));
+  await expect(page.locator(".result .Official")).toHaveCount(2);
+  const badge = page.locator(".result .baseline-badge");
+  await expect(badge).toHaveCount(1);
+  await expect(badge).toBeVisible();
+  await badge.click();
+  await expect(page.locator(".run-meta")).toContainText("Official baseline");
+});
+
+test("differently named variants rank separately and link to the correct comparison ID", async ({ page }) => {
+  const [vision, tactile] = preview.entries;
+  const variant = { ...tactile, name: "Orbit Touch", team: "BIRCH MOTION",
+    comparison_notes: "Separate training runs." };
+  const other = [vision, tactile].map(row => ({ ...row, name: "Other", comparison_id: "other" }));
+  const data = { ...preview, entries: [...other, variant, vision] };
+  await withSampleResults(page, data);
+  await page.goto(local("leaderboard"));
+  await expect(page.locator(".result")).toHaveCount(3);
+  await page.locator(".result").filter({ hasText: variant.name }).locator("button").click();
+  await page.getByRole("link", { name: /Compare tactile/ }).click();
+  await expect(page.locator("#analysis select")).toHaveValue(vision.name);
+  await expect(page.locator(".comparisons [aria-pressed=true]")).toContainText(variant.name);
+  await expect(page.locator("[data-comparison-notes]")).toHaveText(variant.comparison_notes);
+  await page.locator("#analysis select").selectOption("Other");
+  await expect(page.locator("[data-comparison-notes]")).toBeHidden();
+});
+
+test("standalone tactile runs rank with or without a comparison ID", () => {
+  const tactile = preview.entries[1];
+  for (const comparison_id of [undefined, "standalone"]) {
+    const rows = resultsFor({ ...preview, entries: [{ ...tactile, comparison_id }] }, "sync");
+    expect(comparisonGroups(rows)).toEqual([]);
+    for (const view of ["overall", "visuotactile"]) {
+      expect(rankResults(rows, view)).toMatchObject([{ name: tactile.name, rank: 1 }]);
+    }
+  }
+});
+
+test("automatic comparisons require exactly one vision run and matching metadata", () => {
+  const [vision, tactile, wrench] = preview.entries;
+  const variant = { ...tactile, name: "Orbit Touch" };
+  const rows = (...entries) => resultsFor({ ...preview, entries }, "sync");
+  const valid = comparisonGroups(rows(variant, vision, wrench));
+  expect(valid.map(group => group.map(row => row.name))).toEqual([[vision.name, variant.name, wrench.name]]);
+  expect(comparisonGroups(rows(vision, variant, { ...vision, name: "Other baseline" }))).toEqual([]);
+  expect(comparisonGroups(rows(variant, wrench))).toEqual([]);
+  expect(comparisonGroups(rows(vision))).toEqual([]);
+  for (const patch of [{ team: "Unrelated" }, { version: "2" }, { tier: "Core", sync: variant.sync.slice(0, 1) },
+    { comparison_id: "other" }, { comparison_id: undefined }]) {
+    expect(comparisonGroups(rows(vision, { ...variant, ...patch }))).toEqual([]);
+  }
+  for (const comparison_id of [undefined, "", " "]) {
+    expect(comparisonGroups(rows({ ...vision, comparison_id }, { ...variant, comparison_id }))).toEqual([]);
+  }
+  const asyncRows = resultsFor({ ...preview, entries: [variant] }, "rt");
+  expect(asyncRows).toHaveLength(1);
+  expect(comparisonGroups([...rows(vision), ...asyncRows])).toEqual([]);
+});
+
 test("invalid streams, partial runs, Quick and task-specific systems cannot enter any board", () => {
   const row = preview.entries[0];
   const wrench = { finger_wrench: 120 };

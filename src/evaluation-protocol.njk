@@ -37,8 +37,10 @@ description: How we evaluate systems and rank results.
       <p>Use fingertip forces and torques (Wrench), deformation maps (Deform), or both. Maps use uint8 TacMaps by default or float32 millimeters with <code>--deform-format mm</code>.</p>
       <p>For each enabled input, declare delivery at 30, 60 or 120 Hz and actual use at the same or a lower supported rate. Set use to <code>0</code> for an unused input.</p>
       <p class="rule"><strong>At least one delivered tactile input must be used.</strong> If both are delivered and only Wrench is used, the result counts as Wrench.</p>
-      <h3>Tactile gain</h3>
-      <p>Pair the same model version, mode and tier using <code>--comparison-id</code>. Record training differences in <code>--comparison-notes</code>. <a href="tactile-analysis.html">Tactile gain</a> is the change from the vision baseline in percentage points.</p>
+      <h3>Tactile gain (optional)</h3>
+      <p>A tactile model can rank in Overall and Visuotactile without a vision baseline. Pairing is only needed to calculate tactile gain.</p>
+      <p>For each comparison, use a unique <code>--comparison-id</code> for one vision run and one or more tactile runs. The team, version, mode and tier must match. Model names may differ.</p>
+      <p>Record training differences in <code>--comparison-notes</code>. <a href="tactile-analysis.html">Tactile gain</a> is the change from the vision baseline in percentage points.</p>
     </div>
   </section>
   <section>
@@ -65,7 +67,8 @@ description: How we evaluate systems and rank results.
   <section>
     <h2>Evaluation source</h2>
     <div>
-      <p><strong>Community</strong> results come from submitting teams. <strong>Official</strong> results come from independent organizer runs. Both rank together.</p>
+      <p><strong>Community</strong> results come from submitting teams. <strong>Official</strong> results come from evaluations run by the organizers. Both rank together.</p>
+      <p>The <strong>Baseline</strong> badge marks reference models that the DexJoCo team provides for comparison.</p>
       <p><strong>Open</strong> models provide public code, instructions and any required weights. <strong>Closed</strong> models can enter the same rankings.</p>
       <a class="action" href="submit.html">Prepare a submission <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
     </div>

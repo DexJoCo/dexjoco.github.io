@@ -51,7 +51,7 @@ export function resultsFor({ entries, tasks }, mode) {
     const mean = points * 100 / (150 * tasks.length);
     const std = tier === "Full" ? Math.sqrt(sum(seeds.map(seed =>
       (sum(seed) * 100 / (50 * tasks.length) - mean) ** 2)) / 2) : null;
-    return [{ ...entry, method: methods[entry.method_type], encoding, id, family, config, touch, trials, counts, points, mean, std }];
+    return [{ ...entry, mode, method: methods[entry.method_type], encoding, id, family, config, touch, trials, counts, points, mean, std }];
   });
 }
 
@@ -79,14 +79,17 @@ export function rankResults(results, view, fullOnly) {
   });
 }
 
-// Comparison groups are scoped to one protocol, family, version and sample size.
+// Model names determine rankings. The team's comparison ID links variants.
+// Only return unambiguous groups, with the vision run first for the analysis UI.
 export function comparisonGroups(results) {
   const groups = new Map();
   for (const row of results) {
-    if (!row.comparison_id) continue;
-    const key = JSON.stringify([row.family, row.version, row.tier, row.comparison_id]);
+    if (typeof row.comparison_id !== "string" || !row.comparison_id.trim()) continue;
+    const key = JSON.stringify([normalize(row.team), row.comparison_id, row.version, row.tier, row.mode]);
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(row);
+    const group = groups.get(key);
+    if (row.touch === "Vision") group.unshift(row);
+    else group.push(row);
   }
   return [...groups.values()].filter(group =>
     group.filter(row => row.touch === "Vision").length === 1 && group.length > 1);

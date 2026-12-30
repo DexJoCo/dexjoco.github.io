@@ -92,6 +92,152 @@
           }
         }
       }
+    },
+    {
+      "name": "ACT",
+      "team": "DexJoCo",
+      "method_type": "il",
+      "access": "Closed",
+      "version": "600K-a30",
+      "submitted_at": "2026-12-30",
+      "tier": "Core",
+      "source": "Official",
+      "baseline": true,
+      "policy_scope": "single_frozen",
+      "delivered_hz": {},
+      "used_hz": {},
+      "external_data": [],
+      "comparison_id": "DexJoCo-ACT-600K-a30",
+      "comparison_type": "modality",
+      "comparison_notes": "Separate 600K checkpoints. ACT uses vision without tactile input. ACT-Deform adds 30 Hz deformation maps. Both use n_action_steps=30.",
+      "sync": [
+        [2, 1, 3, 0, 0, 14, 5, 0, 0, 28, 0, 0, 9, 13, 0, 1, 8, 25]
+      ],
+      "metrics": {
+        "sync": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.08, "randomized": 0.0},
+              "power_screwdriving": {"standard": 0.0, "randomized": 0.04},
+              "card_swiping": {"standard": 0.08, "randomized": 0.04},
+              "insert_usb": {"standard": 0.0, "randomized": 0.0},
+              "childproof_bottle": {"standard": 0.0, "randomized": 0.0},
+              "cabinet_retrieval": {"standard": 0.36, "randomized": 0.2},
+              "weigh_boxes": {"standard": 0.12, "randomized": 0.08},
+              "microwave_cook": {"standard": 0.0, "randomized": 0.0},
+              "assembly": {"standard": 0.0, "randomized": 0.0},
+              "water_plant": {"standard": 0.6, "randomized": 0.52},
+              "unlock_phone": {"standard": 0.0, "randomized": 0.0},
+              "hanoi": {"standard": 0.0, "randomized": 0.0},
+              "photograph": {"standard": 0.28, "randomized": 0.08},
+              "safe_unlocking": {"standard": 0.36, "randomized": 0.16},
+              "fold_glasses": {"standard": 0.0, "randomized": 0.0},
+              "click_mouse": {"standard": 0.04, "randomized": 0.0},
+              "pick_bucket": {"standard": 0.2, "randomized": 0.12},
+              "hammer_nail": {"standard": 0.52, "randomized": 0.48}
+            },
+            "by_condition": {
+              "randomized": {
+                "episodes": 450,
+                "failure": 407,
+                "mean": 0.09555555555555556,
+                "success": 43
+              },
+              "standard": {
+                "episodes": 450,
+                "failure": 384,
+                "mean": 0.14666666666666667,
+                "success": 66
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 20.759456130308077,
+              "p50": 19.735532,
+              "p95": 24.328426,
+              "p99": 28.584463
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ACT-Deform",
+      "team": "DexJoCo",
+      "method_type": "il",
+      "access": "Closed",
+      "version": "600K-a30",
+      "submitted_at": "2026-12-30",
+      "tier": "Core",
+      "source": "Official",
+      "baseline": true,
+      "policy_scope": "single_frozen",
+      "delivered_hz": {
+        "deform_map": 30
+      },
+      "used_hz": {
+        "deform_map": 30
+      },
+      "deform_format": {
+        "compression": "none",
+        "encoding": "tacmap_uint8_v1"
+      },
+      "external_data": [],
+      "comparison_id": "DexJoCo-ACT-600K-a30",
+      "comparison_type": "modality",
+      "comparison_notes": "Separate 600K checkpoints. ACT uses vision without tactile input. ACT-Deform adds 30 Hz deformation maps. Both use n_action_steps=30.",
+      "sync": [
+        [3, 1, 0, 1, 0, 15, 10, 1, 0, 25, 0, 0, 4, 14, 1, 6, 6, 23]
+      ],
+      "metrics": {
+        "sync": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.12, "randomized": 0.0},
+              "power_screwdriving": {"standard": 0.04, "randomized": 0.0},
+              "card_swiping": {"standard": 0.0, "randomized": 0.0},
+              "insert_usb": {"standard": 0.0, "randomized": 0.04},
+              "childproof_bottle": {"standard": 0.0, "randomized": 0.0},
+              "cabinet_retrieval": {"standard": 0.28, "randomized": 0.32},
+              "weigh_boxes": {"standard": 0.36, "randomized": 0.04},
+              "microwave_cook": {"standard": 0.04, "randomized": 0.0},
+              "assembly": {"standard": 0.0, "randomized": 0.0},
+              "water_plant": {"standard": 0.52, "randomized": 0.48},
+              "unlock_phone": {"standard": 0.0, "randomized": 0.0},
+              "hanoi": {"standard": 0.0, "randomized": 0.0},
+              "photograph": {"standard": 0.12, "randomized": 0.04},
+              "safe_unlocking": {"standard": 0.52, "randomized": 0.04},
+              "fold_glasses": {"standard": 0.04, "randomized": 0.0},
+              "click_mouse": {"standard": 0.08, "randomized": 0.16},
+              "pick_bucket": {"standard": 0.16, "randomized": 0.08},
+              "hammer_nail": {"standard": 0.6, "randomized": 0.32}
+            },
+            "by_condition": {
+              "randomized": {
+                "episodes": 450,
+                "failure": 412,
+                "mean": 0.08444444444444445,
+                "success": 38
+              },
+              "standard": {
+                "episodes": 450,
+                "failure": 378,
+                "mean": 0.16,
+                "success": 72
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 46.38423197401884,
+              "p50": 44.436671,
+              "p95": 54.392692,
+              "p99": 68.032451
+            }
+          }
+        }
+      }
     }
   ]
 }

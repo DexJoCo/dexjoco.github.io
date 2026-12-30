@@ -15,7 +15,8 @@ results: true
     </label>
     {% include "benchmark/execution.njk" %}
   </div>
-  <p class="board-note">Gain is the change from the same model’s vision baseline in percentage points (pp). Runs share a version, tier and comparison ID.</p>
+  <p class="board-note">Gain is the difference in success rate from the paired vision baseline in percentage points (pp). Models without a vision baseline can still rank on the <a href="leaderboard.html">leaderboard</a>.</p>
+  <p class="board-note" data-comparison-notes hidden></p>
   <p class="no-results" hidden>No paired runs for this protocol.</p>
   <div class="comparisons" role="group" aria-label="Choose a tactile input"></div>
   <div class="task-heading"><h2>Task breakdown</h2><button type="button" data-sort>Sort by gain ↓</button></div>

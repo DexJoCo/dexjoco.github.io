@@ -51,7 +51,20 @@ until eligible results are published. Only add validated public results to
 Use one suite per dataset. Each entry records `team`, `name`, `version`, `tier`
 (Core or Full), `source`, `access`, `policy_scope` and the evaluator's
 [method_type](src/_data/methods.json). Copy `delivered_hz`, `used_hz` and, for
-maps, `deform_format` from the validated run. Use `comparison_id` for matched runs.
+maps, `deform_format` from the validated run.
+
+Tactile comparisons are optional. Publish eligible standalone runs even when
+there is no vision baseline or comparison ID. For Tactile Analysis, copy the
+submitted `comparison_id` and any `comparison_notes`. The site groups runs by
+team, comparison ID, version, mode and tier. It calculates gain only for groups
+with a nonempty ID, exactly one vision run and at least one tactile run.
+Pairing has no effect on leaderboard eligibility or rank.
+
+Set `source` to `Official` for organizer runs
+and `Community` for team submissions. The public ZIP validator defaults to
+`community` and cannot establish who ran the evaluation.
+Set `baseline: true` only on official DexJoCo reference runs. Other organizer
+evaluations retain the Official source without a Baseline badge.
 
 Maintainers set `submitted_at` to the date the final ZIP for that entry arrived
 in the submission inbox (`YYYY-MM-DD`). A replacement ZIP uses its own receipt

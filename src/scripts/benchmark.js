@@ -149,18 +149,22 @@ function submissionDate(entry) {
   return `<time datetime="${date}" title="Submission date">${date}</time>`;
 }
 
+const isBaseline = entry => entry.source === "Official" && entry.baseline === true;
+const sourceLabel = entry => isBaseline(entry) ? "Official baseline" : escapeHTML(entry.source);
+
 function details(entry, history, groups) {
   const group = groups.find(rows => rows.includes(entry));
-  const query = new URLSearchParams({ mode, model: entry.name, team: entry.team, version: entry.version,
+  const baseline = group?.[0] ?? entry;
+  const query = new URLSearchParams({ mode, model: baseline.name, team: baseline.team, version: entry.version,
     tier: entry.tier, comparison: entry.comparison_id, config: entry.config });
   const options = history.map((row, index) => `<option value="${index}" ${row === entry ? "selected" : ""}>
-    ${escapeHTML(versionLabel(row.version))} · ${inputLabel(row)} · ${row.tier} · ${score(row)} · ${escapeHTML(row.source)}</option>`);
+    ${escapeHTML(versionLabel(row.version))} · ${inputLabel(row)} · ${row.tier} · ${score(row)} · ${sourceLabel(row)}</option>`);
   return `<div class="expanded">
     <div class="run-header">
       <div>
         <div class="run-title"><strong>${escapeHTML(entry.name)} <span>${escapeHTML(versionLabel(entry.version))}</span></strong>
           ${tierLabel(entry)}</div>
-        <div class="run-meta"><span>${entry.touch === "Vision" ? "Vision only" : entry.touch} · ${protocol()} · ${escapeHTML(entry.source)}</span>
+        <div class="run-meta"><span>${entry.touch === "Vision" ? "Vision only" : entry.touch} · ${protocol()} · ${sourceLabel(entry)}</span>
           ${entry.submitted_at ? submissionDate(entry) : ""}</div>
       </div>
       ${runLinks(entry)}
@@ -181,6 +185,9 @@ function details(entry, history, groups) {
 
 function rowMarkup(entry, index) {
   const { rank, name, team, touch, method, access, source } = entry;
+  const badge = isBaseline(entry)
+    ? '<span class="baseline-badge" title="Official DexJoCo baseline"><span class="sr-only">Official </span>Baseline</span>'
+    : "";
   const bars = suite.map((task, i) => {
     const value = number(rate(entry, i));
     return `<i style="--rate:${value}%" title="${task.title} · ${value}%"></i>`;
@@ -188,7 +195,7 @@ function rowMarkup(entry, index) {
   return `<tr class="result" data-index="${index}">
     <td>${rank}</td>
     <th scope="row"><button aria-expanded="false" aria-controls="details-${index}">
-      ${modelMark(entry)}<span>${escapeHTML(name)}<small class="team"><span class="sr-only">Submitted by </span>${escapeHTML(team)}</small></span>
+      ${modelMark(entry)}<span>${escapeHTML(name)}<small class="team"><span class="sr-only">Submitted by </span>${escapeHTML(team)}${badge}</small></span>
       <span class="sr-only"> · ${touch}</span>
     </button></th>
     <td><span class="method" data-method="${entry.method_type}">${method}</span></td>
@@ -295,6 +302,7 @@ function initRanking() {
 
 function initAnalysis() {
   const picker = document.querySelector("#analysis select");
+  const notes = document.querySelector("[data-comparison-notes]");
   const comparisons = document.querySelector(".comparisons");
   const sort = document.querySelector("[data-sort]");
   let sorted = false;
@@ -313,15 +321,19 @@ function initAnalysis() {
 
   function render() {
     const group = groups[picker.selectedIndex];
-    const baseline = group.find(row => row.touch === "Vision");
+    const baseline = group[0];
+    notes.textContent = selected.comparison_notes || baseline.comparison_notes || "";
+    notes.hidden = !notes.textContent;
     touch = selected.touch;
     const label = row => group.filter(other => other.touch === row.touch).length > 1 ?
       inputLabel(row) : row.touch;
-    comparisons.innerHTML = `<div>Vision<strong>${score(baseline)}</strong>Baseline</div>` +
+    const showNames = group.some(row => row.family !== baseline.family);
+    const modelName = row => showNames ? ` <small>${escapeHTML(row.name)}</small>` : "";
+    comparisons.innerHTML = `<div>Vision${modelName(baseline)}<strong>${score(baseline)}</strong>Baseline</div>` +
       ["Wrench", "Deform", "Both"].map(input => {
         const matches = group.filter(row => row.touch === input);
         if (!matches.length) return `<div>${input}<strong>—</strong>No paired run</div>`;
-        return matches.map(row => `<button data-row="${group.indexOf(row)}" data-touch="${input}" aria-pressed="${selected === row}">${label(row)}
+        return matches.map(row => `<button data-row="${group.indexOf(row)}" data-touch="${input}" aria-pressed="${selected === row}">${label(row)}${modelName(row)}
           <strong>${score(row)}</strong>${signed(row.mean - baseline.mean)} pp</button>`).join("");
       }).join("");
     document.querySelector("[data-input]").textContent = label(selected);
@@ -362,12 +374,13 @@ function initAnalysis() {
     }
     document.querySelector("#analysis .no-results").hidden = !!groups.length;
     picker.disabled = !groups.length;
+    notes.hidden = true;
     for (const element of document.querySelectorAll(".comparisons, .breakdown, .task-heading")) {
       element.hidden = !groups.length;
     }
     if (!groups.length) return;
     const initial = groups.findIndex(([row]) => previous ?
-      row.family === previous.family && row.version === previous.version && row.comparison_id === previous.comparison_id :
+      row.team === previous.team && row.version === previous.version && row.tier === previous.tier && row.comparison_id === previous.comparison_id :
       row.name === params.get("model") && ["team", "version", "tier", "comparison"].every(key =>
         !params.has(key) || params.get(key) === row[key === "comparison" ? "comparison_id" : key]));
     picker.selectedIndex = Math.max(0, initial);

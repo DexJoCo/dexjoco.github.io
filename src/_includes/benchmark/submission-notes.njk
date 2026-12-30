@@ -70,5 +70,6 @@ dexjoco2-leaderboard evaluate --core \
   --team "Your team" --access closed
 
 dexjoco2-leaderboard validate "$RUN.zip"</pre>
-  <p>For open models, use <code>--access open</code> with <code>--code URL</code> and any required <code>--checkpoint URL</code>. For matched runs, reuse the same <code>--comparison-id</code>.</p>
+  <p>For open models, use <code>--access open</code> with <code>--code URL</code> and any required <code>--checkpoint URL</code>.</p>
+  <p><strong>Optional tactile comparison.</strong> You can submit a tactile model on its own. To compare it with a vision baseline, use the same <code>--comparison-id</code> for both runs. Match the team, version, mode and tier.</p>
 {% endcall %}
