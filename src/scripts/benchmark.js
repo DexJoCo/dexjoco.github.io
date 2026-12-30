@@ -3,7 +3,8 @@ import { escapeHTML } from "./core/escape.js";
 import { resultsFor, rankResults, comparisonGroups } from "./core/ranking.js";
 import { initNavigation } from "./components/navigation.js";
 import { initCommunity } from "./components/community.js";
-import { initAscent, modelMark } from "./components/ascent.js";
+import { initAscent, isBaseline, modelMark } from "./components/ascent.js";
+import { capabilityBars, capabilityProfile, initRadar } from "./components/capability-profile.js";
 import { drawContact } from "./components/contact-surface.js";
 import tasks from "../_data/tasks.json";
 
@@ -131,7 +132,7 @@ function taskScores(entry) {
     });
     return `<li>${taskButton(task)}<span><small>Overall</small>${overall}</span>${scores.join("")}</li>`;
   });
-  const summary = `<div class="task-summary"><h3>Task success rates</h3>
+  const summary = `<div class="run-summary task-summary"><h3>Task success rates</h3>
     <span title="${entry.trials * suite.length} episodes">${entry.trials} trials per task</span></div>`;
   if (!split) return `${summary}<ul>${rows.join("")}</ul>`;
   const middle = Math.ceil(rows.length / 2);
@@ -144,12 +145,11 @@ function taskScores(entry) {
 }
 
 function submissionDate(entry) {
-  if (!entry.submitted_at) return "—";
+  if (!entry.submitted_at) return "";
   const date = escapeHTML(entry.submitted_at);
   return `<time datetime="${date}" title="Submission date">${date}</time>`;
 }
 
-const isBaseline = entry => entry.source === "Official" && entry.baseline === true;
 const sourceLabel = entry => isBaseline(entry) ? "Official baseline" : escapeHTML(entry.source);
 
 function details(entry, history, groups) {
@@ -165,7 +165,7 @@ function details(entry, history, groups) {
         <div class="run-title"><strong>${escapeHTML(entry.name)} <span>${escapeHTML(versionLabel(entry.version))}</span></strong>
           ${tierLabel(entry)}</div>
         <div class="run-meta"><span>${entry.touch === "Vision" ? "Vision only" : entry.touch} · ${protocol()} · ${sourceLabel(entry)}</span>
-          ${entry.submitted_at ? submissionDate(entry) : ""}</div>
+          ${submissionDate(entry)}</div>
       </div>
       ${runLinks(entry)}
     </div>
@@ -179,6 +179,7 @@ function details(entry, history, groups) {
         <span>Used ${frequencies(entry.used_hz)}</span>${entry.encoding ? `<span>Maps ${formatMap(entry)}</span>` : ""}`}
       ${group ? `<a href="tactile-analysis.html?${query}">Compare tactile gain →</a>` : "No paired run"}
     </div>` : ""}
+    ${capabilityProfile(entry, suite)}
     ${taskScores(entry)}
   </div>`;
 }
@@ -188,25 +189,22 @@ function rowMarkup(entry, index) {
   const badge = isBaseline(entry)
     ? '<span class="baseline-badge" title="Official DexJoCo baseline"><span class="sr-only">Official </span>Baseline</span>'
     : "";
-  const bars = suite.map((task, i) => {
-    const value = number(rate(entry, i));
-    return `<i style="--rate:${value}%" title="${task.title} · ${value}%"></i>`;
-  });
   return `<tr class="result" data-index="${index}">
     <td>${rank}</td>
     <th scope="row"><button aria-expanded="false" aria-controls="details-${index}">
       ${modelMark(entry)}<span>${escapeHTML(name)}<small class="team"><span class="sr-only">Submitted by </span>${escapeHTML(team)}${badge}</small></span>
       <span class="sr-only"> · ${touch}</span>
     </button></th>
-    <td><span class="method" data-method="${entry.method_type}">${method}</span></td>
-    <td>${touch === "Vision" ? '<span class="vision">Vision only</span>' : touch}</td>
-    <td>${escapeHTML(access)}</td>
-    <td><span class="status ${escapeHTML(source)}">${escapeHTML(source)}</span></td>
-    <td class="submitted">${submissionDate(entry)}</td>
     <td class="score"><span>${score(entry)}</span><small title="${entry.trials * suite.length} episodes">${tierLabel(entry)}${spread(entry)}</small></td>
-    <td class="task-profile"><span class="profile">${bars.join("")}</span></td>
+    <td class="capability-column">${capabilityBars(entry, suite)}</td>
+    <td class="method-column"><span class="method" data-method="${entry.method_type}">${method}</span></td>
+    <td>${touch === "Vision" ? '<span class="vision">Vision only</span>' : touch}</td>
+    <td class="origin"><span class="status ${escapeHTML(source)}">${escapeHTML(source)}</span>
+      ${access === "Open" ? `<small class="open-badge" title="Public code, instructions and any required weights">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="7.5" width="10" height="7" rx="1.8"/>
+          <path d="M8.5 7.5V4.6a3 3 0 0 1 6 0V6M6.5 10.5v1.2"/></svg>Open</small>` : `<small>${escapeHTML(access)}</small>`}</td>
     <td><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></td>
-  </tr><tr id="details-${index}" hidden><td colspan="10"></td></tr>`;
+  </tr><tr id="details-${index}" hidden><td colspan="8"></td></tr>`;
 }
 
 function exportRows(rows, view) {
@@ -271,6 +269,7 @@ function initRanking() {
       const groups = comparisonGroups(results[mode]);
       function display(entry) {
         panel.cells[0].innerHTML = details(entry, history, groups);
+        initRadar(panel);
         const picker = panel.querySelector("select");
         if (picker) picker.onchange = () => {
           display(history[picker.value]);

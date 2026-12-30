@@ -1,4 +1,4 @@
-svg.model-mark {
+svg.model-mark:where(:not(.baseline-mark)) {
   width: 1.4em;
   height: 1.4em;
   border-radius: 50%;
@@ -8,6 +8,14 @@ svg.model-mark {
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+svg.baseline-mark {
+  border-radius: 23%;
+  background: #e5ebef;
+  color: #384f61;
+  fill: currentColor;
+  font-weight: 790;
+  letter-spacing: -.035em;
 }
 .ascent-scene { position: relative; container-type: size; aspect-ratio: 3; }
 .ascent-scene > img, .ridge-path { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -66,7 +74,7 @@ svg.model-mark {
 .ascent-pin.summit .model-mark {
   width: calc(1.15 * var(--mark-size));
 }
-.ascent-pin.summit svg.model-mark {
+.ascent-pin.summit svg.model-mark:where(:not(.baseline-mark)) {
   background: #f2680a;
 }
 .ascent-pin img.model-mark {

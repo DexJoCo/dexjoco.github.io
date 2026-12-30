@@ -104,6 +104,53 @@ test("all six views use complete trials and independent ranks", async ({ page })
   }
 });
 
+test("capability radar averages overlapping tasks by ID and follows the selected run", async ({ page }) => {
+  const ids = preview.tasks.toReversed();
+  const seed = (...passed) => ids.map(id => passed.includes(id) ? 50 : 0);
+  const full = { ...preview.entries[0],
+    sync: [seed("power_screwdriving", "pipette_transfer"), seed("power_screwdriving"), seed("power_screwdriving")],
+    rt: [seed(...ids), seed(...ids), seed(...ids)] };
+  const core = { ...full, version: "2.0", tier: "Core", sync: [seed("insert_usb")], rt: [seed()] };
+  await withSampleResults(page, { tasks: ids, entries: [full, core] });
+  await page.goto(local("leaderboard"));
+  const bars = page.locator(".result .capability-bars");
+  await expect(bars).toBeVisible();
+  await expect(bars.locator("span")).toHaveText(["D1", "D2", "D3", "D4", "D5", "D6"]);
+  await expect(bars).toHaveAccessibleName(/D1 · Precision alignment · 25.0%.*D6 · Planning and reasoning · 4.2%/);
+  await page.locator(".result button").click();
+  const profile = page.getByRole("region", { name: "Capability profile" });
+  const scores = profile.locator("summary b");
+  const points = profile.locator(".capability-radar circle");
+  await expect(points).toHaveCount(6);
+  await expect(points.first()).toHaveAttribute("cy", "-25.00");
+  const tip = profile.locator(".radar-tip");
+  await expect(profile.locator(".capability-radar")).not.toContainText(/50%|100%/);
+  await expect(tip).toBeHidden();
+  await points.first().hover();
+  await expect(tip).toBeVisible();
+  await expect(tip).toHaveText("25.0%");
+  await profile.locator("h3").hover();
+  await expect(tip).toBeHidden();
+  await profile.locator(".radar-axis").last().focus();
+  await expect(tip).toBeVisible();
+  await expect(tip).toHaveText("4.2%");
+  await page.keyboard.press("Escape");
+  await expect(tip).toBeHidden();
+  await expect(scores).toHaveText(["25.0%", "22.2%", "26.7%", "22.2%", "6.7%", "4.2%"]);
+  await expect(profile.locator(".task-count")).toHaveText(["4 tasks", "6 tasks", "5 tasks", "6 tasks", "5 tasks", "8 tasks"]);
+  await profile.locator("summary").first().click();
+  await expect(profile.locator("details[open] dt")).toHaveText(
+    ["power_screwdriving", "card_swiping", "insert_usb", "assembly"].map(id => tasks.find(t => t.id === id).title));
+  await page.getByLabel("Versions and configurations").selectOption({ index: 1 });
+  await expect(scores).toHaveText(["25.0%", "0.0%", "0.0%", "0.0%", "0.0%", "0.0%"]);
+  await expect(bars).toHaveAccessibleName(/D6 · Planning and reasoning · 4.2%/);
+  await page.locator('[data-mode="rt"]').click();
+  await expect(bars).toHaveAccessibleName(/D6 · Planning and reasoning · 100.0%/);
+  await page.locator(".result button").click();
+  await expect(scores).toHaveText(Array(6).fill("100.0%"));
+  await expect(points.first()).toHaveAttribute("cy", "-100.00");
+});
+
 test("task details and CSV keep overall rates and separate the two conditions by task ID", async ({ page }) => {
   const by_task = {
     [preview.tasks[1]]: { standard: 1, randomized: 0.6 },
@@ -250,14 +297,13 @@ test("submission guide separates local evaluation, emailed results and optional 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
-test("submission dates follow the ranked entry and the selected version in details", async ({ page }) => {
+test("submission dates appear only in details and follow the selected version", async ({ page }) => {
   const entries = ["2026-12-29", "2026-12-20", undefined].map((submitted_at, i) =>
     ({ ...preview.entries[0], version: String(3 - i), submitted_at }));
   await withSampleResults(page, { ...preview, entries });
   await page.goto(local("leaderboard"));
-  const date = page.locator(".result .submitted time");
-  await expect(date).toBeVisible();
-  await expect(date).toHaveText("2026-12-29");
+  await expect(page.locator(".ranks thead")).not.toContainText("Submitted");
+  await expect(page.locator(".result")).not.toContainText("2026-12-29");
   await page.locator(".result button").click();
   const history = page.getByLabel("Versions and configurations");
   await expect(page.locator(".expanded time")).toHaveAttribute("datetime", "2026-12-29");
@@ -265,7 +311,6 @@ test("submission dates follow the ranked entry and the selected version in detai
   await expect(page.locator(".expanded time")).toHaveText("2026-12-20");
   await history.selectOption({ index: 2 });
   await expect(page.locator(".expanded time")).toHaveCount(0);
-  await expect(date).toHaveText("2026-12-29");
 });
 
 test("versions appear in details only, with a v prefix for numeric versions", async ({ page }) => {
@@ -313,15 +358,43 @@ test("Full only recomputes winners and preserves all versions in details", async
   await expect(kite).toHaveCount(1);
 });
 
-test("only designated official runs carry the Baseline badge", async ({ page }) => {
+test("model and team names align across logos, fallback marks and baseline badges", async ({ page }) => {
   const run = preview.entries[0];
   await withSampleResults(page, { ...preview, entries: [
-    { ...run, baseline: true },
-    { ...run, name: "Retest" },
-    { ...run, name: "Third party", source: "Community", baseline: true }
+    { ...run, name: "Paidex", team: "Primotion", source: "Community", logo: "primotion.svg" },
+    { ...run, name: "ACT", team: "DexJoCo", baseline: true },
+    { ...run, name: "Orbit", source: "Community" }
+  ] });
+  await page.goto(local("leaderboard"));
+  await page.evaluate(() => document.fonts.ready);
+  const rows = page.locator(".result th button");
+  await expect(rows).toHaveCount(3);
+  const positions = await rows.evaluateAll(buttons => buttons.map(button => {
+    const mark = button.querySelector(".model-mark").getBoundingClientRect();
+    const name = button.querySelector("span").getBoundingClientRect();
+    const team = button.querySelector(".team").getBoundingClientRect();
+    return [mark.x + mark.width / 2, name.x, team.x, name.y - mark.y - mark.height / 2, team.y - name.y];
+  }));
+  for (const position of positions) {
+    expect(position[1]).toBe(position[2]);
+    position.forEach((value, i) => expect(Math.abs(value - positions[0][i])).toBeLessThan(1));
+  }
+});
+
+test("official baseline flags and open access badges are independent", async ({ page }) => {
+  const run = preview.entries[0];
+  await withSampleResults(page, { ...preview, entries: [
+    { ...run, baseline: true, baseline_label: "O-3", logo: "primotion.svg", access: "Closed" },
+    { ...run, name: "Retest", access: "Closed" },
+    { ...run, name: "Third party", source: "Community", baseline: true, access: "Open" }
   ] });
   await page.goto(local("leaderboard"));
   await expect(page.locator(".result .Official")).toHaveCount(2);
+  await expect(page.locator(".result .baseline-mark text")).toHaveText(["O-3"]);
+  await expect(page.locator(".ascent-pin .baseline-mark text")).toHaveText(["O-3"]);
+  await expect(page.locator(".result img.model-mark")).toHaveCount(0);
+  await expect(page.locator(".result .open-badge")).toHaveCount(1);
+  await expect(page.locator(".result").filter({ hasText: "Third party" }).locator(".open-badge")).toBeVisible();
   const badge = page.locator(".result .baseline-badge");
   await expect(badge).toHaveCount(1);
   await expect(badge).toBeVisible();

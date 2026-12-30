@@ -42,8 +42,12 @@ test("the homepage links to the published rankings or invites the first submissi
     expect(labels.length).toBeGreaterThan(0);
     const sync = resultsFor(published, "sync");
     const ranked = rankResults(sync.length ? sync : resultsFor(published, "rt"), "overall");
-    const logos = ranked.filter(row => row.logo).map(row => "assets/image/leaderboard/" + encodeURIComponent(row.logo));
+    const baselines = ranked.filter(row => row.source === "Official" && row.baseline);
+    const logos = ranked.filter(row => row.logo && !baselines.includes(row))
+      .map(row => "assets/image/leaderboard/" + encodeURIComponent(row.logo));
     async function checkLogos(container) {
+      await expect(container.locator(".baseline-mark text")).toHaveText(
+        baselines.map(row => row.baseline_label || row.name.slice(0, 5)));
       const images = container.locator("img.model-mark");
       await expect(images).toHaveCount(logos.length);
       expect(await images.evaluateAll(nodes => nodes.map(img => img.getAttribute("src")))).toEqual(logos);

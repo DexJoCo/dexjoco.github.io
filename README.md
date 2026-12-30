@@ -63,7 +63,9 @@ Pairing has no effect on leaderboard eligibility or rank.
 Set `source` to `Official` for organizer runs
 and `Community` for team submissions. The public ZIP validator defaults to
 `community` and cannot establish who ran the evaluation.
-Set `baseline: true` only on official DexJoCo reference runs. Other organizer
+Set `baseline: true` only on official DexJoCo reference runs. Baseline pins show a flag
+and the first five characters of the model name in place of a logo. Set `baseline_label`
+to a short label (up to five characters) to distinguish variants, e.g. `ACT-D`. Other organizer
 evaluations retain the Official source without a Baseline badge.
 
 Maintainers set `submitted_at` to the date the final ZIP for that entry arrived

@@ -1,6 +1,17 @@
 import { escapeHTML } from "../core/escape.js";
 
-export function modelMark({ logo }) {
+export const isBaseline = entry => entry.source === "Official" && entry.baseline === true;
+
+export function modelMark(entry) {
+  const { logo, name } = entry;
+  if (isBaseline(entry)) {
+    const label = entry.baseline_label || name.slice(0, 5);
+    return `<svg class="model-mark baseline-mark" viewBox="0 0 44 44" aria-hidden="true">
+      <path d="M10 20h24M17 20V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17 7h13l-3 4 3 4H17z"/>
+      <text x="22" y="36" font-size="${label.length > 3 ? 12 : 15}" text-anchor="middle">${escapeHTML(label)}</text>
+    </svg>`;
+  }
   if (logo) {
     return `<img class="model-mark" src="assets/image/leaderboard/${encodeURIComponent(logo)}" alt="">`;
   }

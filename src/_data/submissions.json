@@ -164,6 +164,7 @@
     },
     {
       "name": "ACT-Deform",
+      "baseline_label": "ACT-D",
       "team": "DexJoCo",
       "method_type": "il",
       "access": "Closed",
