@@ -1,4 +1,5 @@
 import { downloadSize } from "./src/scripts/core/download-size.js";
+import loadResearch from "./src/research.js";
 import { build } from "esbuild";
 import { basename, extname } from "node:path";
 
@@ -6,6 +7,8 @@ export default function (config) {
   config.addPassthroughCopy("assets");
   config.addWatchTarget("src/styles/");
   config.addWatchTarget("src/scripts/");
+  config.addWatchTarget("docs/research-with-dexjoco.json");
+  config.addGlobalData("research", loadResearch);
 
   // Keep paths relative so the same output works on Pages and from file://.
   const bundles = {};

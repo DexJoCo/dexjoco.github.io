@@ -20,6 +20,14 @@
   letter-spacing: .02em;
 }
 .news-list strong { font-weight: 650; color: var(--ink); }
+.news-list b, .news-list .news-highlight {
+  color: #a33e00;
+  font-size: 1.12em;
+  font-weight: 750;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(transparent 68%, #ff761735 68%);
+}
 .news-links {
   display: inline-flex;
   flex-wrap: wrap;

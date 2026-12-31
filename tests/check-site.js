@@ -6,6 +6,7 @@ import tasks from "../src/_data/tasks.json" with { type: "json" };
 import datasets from "../src/_data/datasets.json" with { type: "json" };
 import signals from "../src/_data/trajectory.json" with { type: "json" };
 import counts from "../src/_data/contact.json" with { type: "json" };
+import works from "../docs/research-with-dexjoco.json" with { type: "json" };
 
 // Match case exactly even on Windows. Pages serves case-sensitive paths.
 const files = new Set(readdirSync("dist", { recursive: true }).map(path => path.replaceAll("\\", "/")));
@@ -13,6 +14,7 @@ const ids = new Set();
 const links = new Set();
 const resources = new Set();
 const skills = new Set();
+const researchEntries = [];
 const html = readFileSync("dist/index.html", "utf8");
 
 function visit(node) {
@@ -22,6 +24,7 @@ function visit(node) {
     ids.add(attrs.id);
   }
   if (attrs["data-skill"]) skills.add(attrs["data-skill"]);
+  if (node.tagName === "li" && attrs["data-usage"]) researchEntries.push(attrs["data-usage"]);
   for (const name of ["aria-controls", "aria-describedby", "aria-labelledby", "for", "popovertarget"]) {
     if (attrs[name]) attrs[name].split(/\s+/).forEach(id => links.add(id));
   }
@@ -38,6 +41,8 @@ function visit(node) {
 }
 
 visit(parse(html));
+assert(works.length > 0, "Empty research collection");
+assert.deepEqual(researchEntries.sort(), works.map(work => work.usage).sort(), "Incomplete research list");
 for (const id of links) assert(ids.has(id), "Missing target #" + id);
 for (const file of ["plate-motion.webp", "depth-maps.webp", "single-simulation.png"]) {
   resources.add("assets/image/dexjoco2/fingertip-contact/" + file);

@@ -12,7 +12,8 @@ Run `npm run dev` and open the URL printed in the terminal.
 | To change | Edit |
 | --- | --- |
 | Section order | [src/index.njk](src/index.njk) |
-| News | Add entries to the top of [src/_data/news.json](src/_data/news.json) using `YYYY-MM`. The first five are visible by default. |
+| Research | Add each verified work once to [the collection](docs/research-with-dexjoco.json). Set `kind` to `Paper`, `Report` or `Project` and `usage` to `evaluated`, `derived` or `cited`. Include the first-listed `institution` when available, a public `url`, evidence and a short English `scope` for evaluations and extensions. Omit scores. See the [research notes](docs/research-with-dexjoco.md). |
+| News | Add entries to the top of [src/_data/news.json](src/_data/news.json) using `YYYY-MM`. The first five are visible by default. Standalone counts are highlighted automatically. Set `highlightHeadline` to emphasize a name. The entry with `researchSummary` uses live collection counts. |
 | Leaderboard | [Published results](src/_data/submissions.json), [ranking and analysis](src/scripts/benchmark.js), [ranking rules](src/evaluation-protocol.njk), [submission guide](src/submit.njk) |
 | Page content and layout | [Templates](src/_includes/) and [base layout](src/_layouts/base.njk) |
 | Tasks, video lists, datasets and citations | [src/_data/](src/_data/) |

@@ -1,6 +1,11 @@
+{% macro newsText(value) -%}
+  {# Highlight standalone counts, leaving versions and model names alone. #}
+  {{ value | escape | replace(r/(^|\s)(\d+(?:,\d{3})*)(?=\s|$)/g, '$1<b>$2</b>') | safe }}
+{%- endmacro %}
+
 {% macro newsLink(label, url) -%}
   {% set external = url[0] != "#" -%}
-  <a href="{{ url | escape }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ label | escape }}<svg class="arrow" aria-hidden="true"><use href="{% if external %}#out{% else %}#down{% endif %}"/></svg></a>
+  <a href="{{ url | escape }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ newsText(label) }}<svg class="arrow" aria-hidden="true"><use href="{% if external %}#out{% else %}#down{% endif %}"/></svg></a>
 {%- endmacro %}
 
 {% macro newsList(items) %}
@@ -9,8 +14,10 @@
     <li>
       <time datetime="{{ item.date | escape }}">{{ item.date | replace("-", ".") }}</time>
       <div>
-        <strong>{% if item.url %}{{ newsLink(item.headline, item.url) }}{% else %}{{ item.headline | escape }}{% endif %}</strong>
-        {% if item.text %}{{ item.text | escape }}{% endif %}
+        <strong{% if item.highlightHeadline %} class="news-highlight"{% endif %}>{% if item.url %}{{ newsLink(item.headline, item.url) }}{% else %}{{ newsText(item.headline) }}{% endif %}</strong>
+        {% if item.researchSummary %}
+        features <b>{{ research.works.length }}</b> papers, reports and projects, including <b>{{ research.adoptionCount }}</b> that use or extend the benchmark.
+        {% elif item.text %}{{ newsText(item.text) }}{% endif %}
         {% if item.links %}
         <span class="news-links">
           {% for label, url in item.links %}

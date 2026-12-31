@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12",
+    "headline": "Research with DexJoCo",
+    "researchSummary": true,
+    "links": { "Explore research": "#research" }
+  },
+  {
+    "date": "2026-12",
     "headline": "DexJoCo datasets surpass 100,000 downloads on Hugging Face.",
     "url": "https://huggingface.co/DexJoCo/datasets"
   },
@@ -23,6 +29,7 @@
   {
     "date": "2026-11",
     "headline": "RLinf",
+    "highlightHeadline": true,
     "text": "now supports SFT and PPO for CNN and π₀.₅ policies on DexJoCo.",
     "links": {
       "Tutorial": "https://rlinf.readthedocs.io/en/latest/rst_source/examples/embodied/dexjoco.html"

@@ -1,0 +1,42 @@
+<svg class="paper-stack" viewBox="0 0 640 500" aria-hidden="true">
+  <defs>
+    <linearGradient id="sheet-tone" x2="1" y2=".3">
+      <stop stop-color="#fdfcf9"/>
+      <stop offset=".34" stop-color="#e7e5df"/>
+      <stop offset=".67" stop-color="#fffefa"/>
+      <stop offset="1" stop-color="#d7d3cb"/>
+    </linearGradient>
+    <linearGradient id="sheet-shadow" x2="0" y2="1">
+      <stop offset=".82" stop-color="#3c2a10" stop-opacity="0"/>
+      <stop offset=".97" stop-color="#3c2a10" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#3c2a10" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="cover-tone" x2=".85" y2="1">
+      <stop stop-color="#ff983f"/>
+      <stop offset="1" stop-color="#ff6705"/>
+    </linearGradient>
+    <radialGradient id="stack-shade">
+      <stop stop-color="#3e311e" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#463c26" stop-opacity="0"/>
+    </radialGradient>
+    <rect id="paper-sheet" x="-170" y="-212" width="340" height="424" rx="5"/>
+  </defs>
+  <ellipse fill="url(#stack-shade)" cx="305" cy="372" rx="314" ry="128"/>
+  {% for layer in research.layers %}
+  <g transform="translate(320 {{ layer.y }}) scale(1 .49) rotate({{ layer.angle }})">
+    {% if loop.last %}
+    <use href="#paper-sheet" fill="url(#cover-tone)" stroke="#e76406"/>
+    <g fill="#1a1916">
+      <path d="M-139 -175H139M-139 171H139" stroke="currentColor" stroke-width="2"/>
+      <text x="-140" y="-127" font-size="32" font-weight="650" letter-spacing="-1.5">DexJoCo</text>
+      <path d="M104 -133l30-30m-28 0h28v28" stroke="currentColor" stroke-width="4" fill="none"/>
+      <text x="-150" y="85" font-size="{{ 228 if research.works.length < 100 else 150 }}" letter-spacing="-.085em" font-weight="560">{{ research.works.length }}</text>
+      <text x="-139" y="143" font-size="40" letter-spacing="-2" font-weight="550">Works</text>
+    </g>
+    {% else %}
+    <use href="#paper-sheet" fill="url(#sheet-tone)" stroke="#aaa69b"/>
+    <use href="#paper-sheet" fill="url(#sheet-shadow)"/>
+    {% endif %}
+  </g>
+  {% endfor %}
+</svg>
