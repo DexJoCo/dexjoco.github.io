@@ -8,6 +8,7 @@ export default function (config) {
   config.addWatchTarget("src/scripts/");
   config.addWatchTarget("docs/research-with-dexjoco.json");
   config.addWatchTarget("src/research-logos.json");
+  config.addWatchTarget("src/institutions.json");
 
   // Keep paths relative so the same output works on Pages and from file://.
   const bundles = {};

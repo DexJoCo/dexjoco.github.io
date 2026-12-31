@@ -1,0 +1,155 @@
+---
+layout: base.njk
+permalink: 2026.html
+sectionPage: review
+pageTitle: DexJoCo 2026 — Year in Review
+description: In our first year, 67 papers, reports and projects used or extended DexJoCo. See how robotic hands learned to work with tools and sense contact.
+preview: assets/image/2026/share.jpg
+previewAlt: DexJoCo 2026 Year in Review with robotic hands inside the digits
+---
+{% macro arrow(icon="right") %}<svg class="arrow" aria-hidden="true"><use href="#{{ icon }}"/></svg>{% endmacro %}
+{% macro poster() %}<a class="text-link" href="assets/image/2026/DexJoCo-2026.png" download>Download poster{{ arrow("down") }}</a>{% endmacro %}
+{% macro stat(number, label) %}
+  <div><dt>{{ label }}</dt><dd data-count>{{ number }}</dd></div>
+{% endmacro %}
+<div class="review">
+  <header class="wrap year-cover">
+    <div>
+      <span class="year-label">DexJoCo · 2026</span>
+      <h1>Year in Review<span class="period"></span></h1>
+      <p>From dexterous manipulation to the sense of touch.</p>
+      <div class="actions"><a class="action" href="#generations">Explore our year{{ arrow("down") }}</a>{{ poster() }}</div>
+    </div>
+    {% include "shared/year-art.njk" %}
+  </header>
+  <dl class="wrap year-stats">
+    {{ stat("120,000+", "Dataset downloads on Hugging Face") }}
+    {{ stat("67", "Works using or extending DexJoCo") }}
+    {{ stat("332", "GitHub stars") }}
+    {{ stat("29", "Tasks across two releases") }}
+  </dl>
+
+  <section class="wrap year-section" id="generations">
+    <span class="year-label">01 / The benchmarks</span>
+    <h2>Watering a plant, two generations<span class="period"></span></h2>
+    <div class="year-pair">
+      {% for name, path, engine, description, url in [
+        ["DexJoCo", "tasks/water-plant_compressed", "MuJoCo · 11 tasks", "In May, we asked a robotic hand to pick up a watering can and tilt it over a plant.", "dexjoco.html"],
+        ["DexJoCo2", "dexjoco2/water_plant_ego_tactile_960x1080", "Isaac Sim · 18 tasks", "In December, we open-sourced DexJoCo2. Fingertip sensors reveal how contact changes as the hand squeezes the trigger.", "index.html#dexjoco2"]
+      ] %}
+      <article>
+        <video data-comparison loop muted playsinline controls preload="none" aria-label="Watering a plant in {{ engine }}" poster="assets/image/video-posters/{{ path }}.webp" src="assets/video/{{ path }}.mp4"></video>
+        <div><h3><a href="{{ url }}">{{ name }}{{ arrow() }}</a></h3><span>{{ engine }}</span></div>
+        <p>{{ description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wrap year-section">
+    <span class="year-label">02 / Community adoption</span>
+    <div class="year-split">
+      <h2>Research with DexJoCo<span class="period"></span></h2>
+      <p>Of the <strong>87</strong> papers, reports and projects we tracked for the original DexJoCo, <strong>51</strong> ran evaluations and <strong>16</strong> built extensions. Another <strong>20</strong> cited DexJoCo.</p>
+    </div>
+    <figure class="year-chart">
+      <figcaption>
+        <div><b>67</b> works used or extended DexJoCo</div>
+        <p>59 of them first reported that work in the last three months of the year.</p>
+        <a href="research.html" class="text-link">Explore research{{ arrow() }}</a>
+      </figcaption>
+      <div>
+        <div class="year-legend"><span>All works</span><span>Used or extended</span></div>
+        {% set total = 0 %}
+        {% set adopted = 0 %}
+        {% set points = "" %}
+        {% set uses = "" %}
+        <div class="year-plot" role="group" aria-label="Cumulative works by month. Select a month to inspect counts.">
+          <span aria-hidden="true" class="year-scale"><span>90</span><span>60</span><span>30</span><span>0</span></span>
+          {% for month in year2026.months %}
+          {% set total = total + month.added %}
+          {% set adopted = adopted + month.adopted %}
+          {% set points = points + " " + loop.index0 * 100 + "," + (90 - total) %}
+          {% set uses = uses + " " + loop.index0 * 100 + "," + (90 - adopted) %}
+          <button type="button" style="--all:{{ total / 90 * 100 }}%;--used:{{ adopted / 90 * 100 }}%"
+            aria-label="{{ month.name }}: {{ total }} total, {{ adopted }} used or extended. {{ month.added }} new works, {{ month.adopted }} new uses or extensions."
+            aria-pressed="{{ 'true' if loop.last else 'false' }}"
+            data-detail="{{ month.name }} · {{ total }} total (+{{ month.added }}) · {{ adopted }} used or extended (+{{ month.adopted }})"><span>{{ month.name }}</span></button>
+          {% endfor %}
+          <svg viewBox="0 0 700 90" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,90 {{ uses }} 700,90" fill="#ff76171c"/>
+            <polyline points="{{ points }}" stroke="#888882"/>
+            <polyline points="{{ uses }}" stroke="#ff7617"/>
+          </svg>
+        </div>
+        <output>Dec · {{ total }} total (+{{ year2026.months[7].added }}) · {{ adopted }} used or extended (+{{ year2026.months[7].adopted }})</output>
+      </div>
+    </figure>
+    {% include "shared/institutions.njk" %}
+  </section>
+
+  <section class="wrap year-section year-work">
+    <span class="year-label">03 / Selected work</span>
+    <h2>Six ways to use DexJoCo<span class="period"></span></h2>
+    <div>
+      {% for work in year2026.features %}
+      <a href="{{ work.url }}">
+        <span><img src="assets/image/research/{{ work.logo }}" loading="lazy" alt="">{{ work.field }}{{ arrow("out") }}</span>
+        <h3>{{ work.name }}</h3>
+        <p>{{ work.copy }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wrap year-section year-open">
+    <span class="year-label">04 / Open source</span>
+    <h2>Code and checkpoints<span class="period"></span></h2>
+    <div class="year-pair">
+      <div>
+        <h3><a href="https://github.com/brave-eai/dexjoco">GitHub{{ arrow("out") }}</a></h3>
+        <div class="year-stars"><span>June<b>100</b></span><span>December<b>300</b></span><span>Dec 31<b>332</b></span></div>
+        <p>Our repository reached 332 stars and 37 forks. Three contributors made 32 commits to the main branch. We tracked 16 issues and 22 pull requests.</p>
+      </div>
+      <div>
+        <h3><a href="https://huggingface.co/models?search=dexjoco">Hugging Face{{ arrow("out") }}</a></h3>
+        <p>We found <strong>156 community model repositories</strong> with DexJoCo in the name and downloadable checkpoint files, including variants of DexJoCo-X.</p>
+        <div class="year-models">
+          {% for label, repo in {"HWM-0":"HorizonRobotics/HWM-0-DexJoCo", "TouchWAM":"PHANES-AI/TouchWAM-DexJoCo-VA", "SageVLA-D0":"InternRobotics/SageVLA-D0-Dexjoco"} %}
+          <a class="text-link" href="https://huggingface.co/{{ repo }}">{{ label }}{{ arrow("out") }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap year-section">
+    <span class="year-label">05 / Milestones</span>
+    <h2>Our first eight months<span class="period"></span></h2>
+    <ol class="year-timeline">
+      <li><b>May</b>We released DexJoCo with 11 MuJoCo tasks.</li>
+      <li><b>June</b>The project reached 100 stars on GitHub.</li>
+      <li><b>October</b>We shared a preview of the DexJoCo2 dataset.</li>
+      <li><b>November</b>RLinf added DexJoCo support. DexJoCo2 data joined Open-X-Tactile.</li>
+      <li><b>December</b>We open-sourced DexJoCo2 and released 1,800 demonstrations with 1,000,000+ synchronized frames.</li>
+    </ol>
+    <details class="year-notes">
+      <summary>How we counted</summary>
+      <p>Snapshot taken December 31, 2026. The <a href="https://huggingface.co/api/datasets?author=DexJoCo&amp;expand=downloadsAllTime">six official datasets</a> recorded 120,082 cumulative downloads. A person can download multiple formats. The 3,600 Open-X-Tactile episodes pair two views of each of 1,800 demonstrations. We count tasks within each release, so watering a plant appears twice.</p>
+      <p>We counted each <a href="research.html">research entry</a> once, in the month of the first public version we could verify that used, extended or cited DexJoCo. The 67 exclude citation-only entries. All 87 entries concern the original benchmark. Dots show approximate campus and company locations. The map includes author affiliations and teams confirmed by their organizations. A shared publication can appear under several institutions and counts once in the chart. Nearby markers may overlap. Map from <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a>.</p>
+      <p>Stars are <a href="index.html#news">reported milestones</a> and a <a href="https://github.com/brave-eai/dexjoco">repository snapshot</a>. Issues exclude pull requests. The <a href="https://huggingface.co/models?search=dexjoco">model search</a> counts public third-party repositories with DexJoCo in their ID and files ending in .safetensors, .pth, .bin, .pt or .ckpt. Multiple repositories can represent one model family.</p>
+    </details>
+  </section>
+  <section class="year-end">
+    <div class="wrap">
+      <div class="year-strip" aria-hidden="true">
+        {% for group in legacy %}{% for task in group.tasks %}<img loading="lazy" alt="" src="assets/image/video-posters/tasks/{{ task.id }}_compressed.webp">{% endfor %}{% endfor %}
+        {% for task in tasks %}<img loading="lazy" alt="" src="assets/image/video-posters/dexjoco2/thumbs/{{ task.id }}_ego_tactile_960x1080.webp">{% endfor %}
+        <span>→</span>
+      </div>
+      <h2>Thank you. See you in 2027<span class="period"></span></h2>
+      <p>To everyone who trained a policy, ran an evaluation, built an extension or opened an issue, thank you for shaping our first year.</p>
+      <div class="actions">{{ poster() }}<a class="text-link" href="index.html#community">Join the community{{ arrow() }}</a></div>
+    </div>
+  </section>
+</div>

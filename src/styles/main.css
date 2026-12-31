@@ -4,6 +4,7 @@
 @import "./components/navigation.css";
 @import "./sections/hero.css";
 @import "./sections/news.css";
+@import "./sections/review.css";
 @import "./sections/leaderboard.css";
 @import "./components/player.css";
 @import "./sections/dexjoco.css";
@@ -15,6 +16,7 @@
 @import "./sections/domains.css";
 @import "./sections/highlights.css";
 @import "./sections/research.css";
+@import "./components/institutions.css";
 @import "./sections/citations.css";
 @import "./components/community.css";
 

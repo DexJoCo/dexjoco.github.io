@@ -3,21 +3,7 @@ import { readFileSync } from "node:fs";
 const source = new URL("../../docs/research-with-dexjoco.json", import.meta.url);
 const logoSource = new URL("../research-logos.json", import.meta.url);
 
-// Display only affiliations represented by an evaluation or extension.
-const selectedAffiliations = [
-  ["Massachusetts Institute of Technology", "MIT"],
-  ["Harvard University", "Harvard"],
-  ["Cornell University", "Cornell"],
-  ["Carnegie Mellon University", "CMU"],
-  ["National University of Singapore", "NUS"],
-  ["KAIST", "KAIST"],
-  ["Tsinghua University", "Tsinghua"],
-  ["Peking University", "PKU"],
-  ["Fudan University", "Fudan"],
-  ["The University of Hong Kong", "HKU"],
-  ["Horizon Robotics", "Horizon"],
-  ["Sharpa Robotics", "Sharpa"]
-];
+const institutionSource = new URL("../institutions.json", import.meta.url);
 
 const categories = {
   evaluated: { label: "Evaluations", tag: "Evaluation" },
@@ -48,7 +34,7 @@ export default function loadResearch() {
   const logos = JSON.parse(readFileSync(logoSource, "utf8"));
   const works = JSON.parse(readFileSync(source, "utf8"))
     .map(work => ({
-      ...work, evidenceDate: evidenceDate(work),
+      ...work, evidenceDate: evidenceDate(work), groups: [], affiliationKeywords: [...(work.coAffiliations || [])],
       logo: logos[work.institution || work.label]
     }))
     .sort((a, b) => b.evidenceDate.localeCompare(a.evidenceDate) || b.url.localeCompare(a.url));
@@ -68,11 +54,30 @@ export default function loadResearch() {
     if (!work || work.usage === "cited") throw new Error("Invalid research highlight " + label);
     return { ...work, description, credit: credit || work.institution, repository: "https://github.com/" + repository };
   });
-  const affiliations = selectedAffiliations.map(([name, label]) => {
-    const entry = works.find(work => work.institution === name && work.usage !== "cited");
-    if (!entry?.logo) throw new Error("Missing adoption or logo for " + name);
-    entry.anchor = "affiliation-" + entry.logo.split(".")[0];
-    return { name, label, logo: entry.logo, anchor: entry.anchor };
+  // The directory can grow independently of the frozen review selection.
+  const { places, regions } = JSON.parse(readFileSync(institutionSource, "utf8"));
+  const affiliations = places.map(place => {
+    const logo = logos[place.institution];
+    const adopted = works.filter(work => work.usage !== "cited" && (
+      work.institution === place.institution || place.aliases?.includes(work.institution)
+      || work.coAffiliations?.includes(place.institution)
+    ));
+    const example = adopted.find(work => work.url === place.review2026);
+    if (!logo || !adopted.length || (place.review2026 && !example)) {
+      throw new Error("Missing adoption, example or logo for " + place.institution);
+    }
+    for (const work of adopted) {
+      work.groups.push(place.institution);
+      work.affiliationKeywords.push(place.short, place.keywords || "");
+    }
+    // Stable per-institution links can share a fallback row without sharing an ID.
+    const anchor = "institution-" + place.short.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    (adopted[0].anchors ??= []).push(anchor);
+    return { ...place, logo, anchor, count: adopted.length };
   });
-  return { works, categories, filters, layers, adoptionCount, featured, affiliations, logos };
+  const sectors = ["Universities", "Research institutes", "Industry"];
+  return {
+    works, categories, filters, layers, adoptionCount, featured, logos, regions, sectors, affiliations,
+    reviewAffiliations: affiliations.filter(place => place.review2026)
+  };
 }

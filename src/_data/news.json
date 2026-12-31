@@ -3,17 +3,17 @@
     "date": "2026-12",
     "headline": "Research with DexJoCo",
     "researchSummary": true,
-    "links": { "Explore research": "research.html" }
+    "links": { "Explore research": "research.html", "Year in Review": "2026.html" }
   },
   {
     "date": "2026-12",
-    "headline": "DexJoCo datasets surpass 100,000 downloads on Hugging Face.",
+    "headline": "DexJoCo datasets surpass 120,000 downloads on Hugging Face.",
     "url": "https://huggingface.co/DexJoCo/datasets"
   },
   {
     "date": "2026-12",
     "headline": "DexJoCo2",
-    "text": "code and 1,800 human demonstrations across 18 visuotactile tasks are now available.",
+    "text": "is now open source. We released the code and 1,800 human demonstrations across 18 visuotactile tasks.",
     "links": {
       "Code": "https://github.com/brave-eai/dexjoco/tree/main/dexjoco2",
       "Raw": "https://huggingface.co/datasets/DexJoCo/DexJoCo2-Raw",
@@ -48,7 +48,7 @@
   {
     "date": "2026-11",
     "headline": "DexJoCo2",
-    "text": "joined Open-X-Tactile. The latest release includes 3,600 episodes across all 18 tasks.",
+    "text": "data joined Open-X-Tactile. The current dataset includes 3,600 episodes across all 18 tasks.",
     "links": {
       "Project": "https://open-x-tactile.github.io/",
       "Dataset": "https://huggingface.co/datasets/DexJoCo/DexJoCo2_OXT"
@@ -56,8 +56,8 @@
   },
   {
     "date": "2026-10",
-    "headline": "Introducing DexJoCo2,",
-    "text": "a benchmark and toolkit for visuotactile dexterous manipulation in Isaac Sim.",
+    "headline": "DexJoCo2 data preview",
+    "text": "offers a first look at recorded vision and touch data ahead of the code release.",
     "links": {
       "Explore": "#tasks-title"
     }

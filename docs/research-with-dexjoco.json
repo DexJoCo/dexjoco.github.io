@@ -1,5 +1,49 @@
 [
   {
+    "submitted": "2026-12-30",
+    "label": "OpenLAM",
+    "title": "OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control",
+    "authors": [
+      "Zuojin Tang",
+      "Yunchuan Peng",
+      "Jingzhou You",
+      "Zeyu Guo",
+      "Yechi Liu",
+      "Renwen Cui",
+      "Siyi Lang",
+      "Feifan Luo",
+      "Haisen He",
+      "Tiancai Jiao",
+      "Yifan Bai",
+      "Xizhou Bu",
+      "Bin Liu",
+      "De Ma",
+      "Zhengqin Lai",
+      "Xinpan Meng",
+      "Haoyun Liu",
+      "Zihao Liu",
+      "Songlin Dong",
+      "De Cheng",
+      "Zhijie Kang",
+      "Hanqi Zhang",
+      "Chunsen Huang",
+      "Gangcheng Zhang",
+      "Xinyuan Chang",
+      "Zhiheng Ma",
+      "Gang Pan"
+    ],
+    "institution": "Primotion",
+    "institutionRole": "Report publisher",
+    "benchmark": "DexJoCo-X",
+    "usage": "derived",
+    "kind": "Report",
+    "url": "https://primotion-ai.github.io/OpenLAM/OpenLAM.pdf",
+    "evidence": "https://primotion-ai.github.io/OpenLAM/OpenLAM.pdf#page=33",
+    "locator": "第 13、33、35 页",
+    "note": "在衍生基准 DexJoCo-X 上研究 6 项任务和 7 种手型，包含消融实验。",
+    "scope": "Cross-hand control on 6 DexJoCo-X tasks with 7 hand designs"
+  },
+  {
     "arxiv": "2612.46251",
     "version": "v1",
     "submitted": "2026-12-29",
@@ -23,7 +67,10 @@
     "scope": "11 tasks with object randomization",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.46251v1",
-    "institution": "The University of Hong Kong"
+    "institution": "The University of Hong Kong",
+    "coAffiliations": [
+      "INFIFORCE"
+    ]
   },
   {
     "arxiv": "2612.44304",
@@ -84,6 +131,42 @@
     "institution": "Beihang University"
   },
   {
+    "submitted": "2026-12-24",
+    "label": "Drill",
+    "title": "Drill: Not Every Trial Deserves a Token — Accelerating Robot Agents with Local Drilling",
+    "authors": [
+      "Junqi Jing",
+      "Yuyang Wang",
+      "Mingyuan Jia",
+      "Yuxiang Xie",
+      "Ruoqu Chen",
+      "Liangliang",
+      "Pingyue Sheng",
+      "Jiaxin Fang",
+      "Xiaoyan Cong",
+      "Weikang Wan",
+      "Mengdi Xu",
+      "Yuxiang Gao"
+    ],
+    "institution": "COCOMatrix",
+    "benchmark": "DexJoCo",
+    "usage": "evaluated",
+    "kind": "Project",
+    "url": "https://yuankjing.github.io/Drill-project-page/",
+    "evidence": "https://github.com/YuanKJing/Drill-code/tree/59bb90216a810695913ee73faabae1044b80f8d0",
+    "locator": "项目页实验、首版 README",
+    "note": "项目公布分任务实验，首版代码覆盖 11 个原版任务和 6 个长程变体。",
+    "scope": "Robot agents on 11 original tasks and 6 long-horizon variants",
+    "coAffiliations": [
+      "California Institute of Technology",
+      "Tsinghua University",
+      "The Chinese University of Hong Kong, Shenzhen",
+      "Shanghai Jiao Tong University",
+      "Fudan University",
+      "Brown University"
+    ]
+  },
+  {
     "arxiv": "2612.39252",
     "version": "v1",
     "submitted": "2026-12-23",
@@ -110,7 +193,10 @@
     "scope": "11 tasks with spatial, physical and visual variations",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.39252v1",
-    "institution": "Fudan University"
+    "institution": "Fudan University",
+    "coAffiliations": [
+      "Robbyant"
+    ]
   },
   {
     "arxiv": "2612.38661",
@@ -138,7 +224,27 @@
     "scope": "2 tasks in Embodied First Exam",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.38661v1",
-    "institution": "University of Washington"
+    "institution": "University of Washington",
+    "coAffiliations": [
+      "Northwestern University",
+      "Tsinghua University"
+    ]
+  },
+  {
+    "submitted": "2026-12-22",
+    "label": "DINO-JEPA",
+    "title": "DINO-JEPA: Joint-Embedding Prediction and Control for Robotic Manipulation",
+    "authors": [
+      "Sound-Zero"
+    ],
+    "benchmark": "DexJoCo",
+    "usage": "evaluated",
+    "kind": "Project",
+    "url": "https://github.com/Sound-Zero/DINO-JEPA/blob/main/dexjoco/README.md",
+    "evidence": "https://github.com/Sound-Zero/DINO-JEPA/commit/8c9ffac9ee1fd6642b932f1e6a63a07e204f5c85",
+    "locator": "首版基准记录、v6.2 实验",
+    "note": "发布 v1.1 评测代码与实验记录，后续 v6.2 报告列出全部 11 项 rand_full 任务。",
+    "scope": "Policy control and predictive planning on 11 randomized tasks"
   },
   {
     "arxiv": "2612.37438",
@@ -166,7 +272,10 @@
     "scope": "6 single-arm tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.37438v2",
-    "institution": "Tianjin University"
+    "institution": "Tianjin University",
+    "coAffiliations": [
+      "The Hong Kong University of Science and Technology"
+    ]
   },
   {
     "arxiv": "2612.36161",
@@ -348,7 +457,10 @@
     "scope": "7 tasks in the main study",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.30343v2",
-    "institution": "Imperial College London"
+    "institution": "Imperial College London",
+    "coAffiliations": [
+      "WorldLeap"
+    ]
   },
   {
     "arxiv": "2612.29869",
@@ -377,6 +489,55 @@
     "institution": "Beihang University"
   },
   {
+    "submitted": "2026-12-17",
+    "label": "XSteer",
+    "title": "XSteer: A Benchmark for Robot Policy Steerability",
+    "authors": [
+      "He-Yang Xu",
+      "Pingyue Sheng",
+      "Xinyao Qin",
+      "Yujie Zhao",
+      "Jiaxin Fang",
+      "Ruoqu Chen",
+      "Chenyu Zhang",
+      "Yidan Lu",
+      "Yuxiang Xie",
+      "Wenbo Zhang",
+      "Mingyuan Jia",
+      "Feiyang Xue",
+      "Jiajun Liu",
+      "Lvpan Cai",
+      "Yiduo Li",
+      "Jiyuan Liu",
+      "Baijun Ye",
+      "Junqi Jing",
+      "Xiaoyan Cong",
+      "Yuyang Wang",
+      "Qiwei Li",
+      "Tianfan Xue",
+      "Ping Luo",
+      "Xiu-Shen Wei",
+      "Wei Sui",
+      "Weiyu Liu",
+      "Xueyan Zou",
+      "Jiayuan Gu",
+      "Hang Zhao",
+      "Weikang Wan",
+      "Yuxiang Gao",
+      "Mengdi Xu"
+    ],
+    "institution": "COCOMatrix",
+    "institutionRole": "Organization named in the project citation",
+    "benchmark": "DexJoCo",
+    "usage": "derived",
+    "kind": "Project",
+    "url": "https://github.com/CoCoMatrix/XSteer",
+    "evidence": "https://github.com/CoCoMatrix/XSteer/blob/0726ea81d2d51fb87bc7b4f08854c9500d62a0ae/platforms/dexjoco/README.md",
+    "locator": "首版 DexJoCo 平台说明",
+    "note": "以 v1.1 为基础提供状态快照、11 项训练任务和 8 组共 16 种干预条件。",
+    "scope": "A simulator adapter and 16 conditions for steering robot policies"
+  },
+  {
     "arxiv": "2612.28344",
     "version": "v1",
     "submitted": "2026-12-17",
@@ -398,6 +559,42 @@
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.28344v1",
     "institution": "Sharpa Robotics"
+  },
+  {
+    "arxiv": "2610.23479",
+    "version": "v4",
+    "first_evidence_version": "v4",
+    "submitted": "2026-10-16",
+    "version_date": "2026-12-17",
+    "label": "HexaShell",
+    "title": "HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World",
+    "authors": [
+      "Hongcheng Gao",
+      "Jianshu Zeng",
+      "Alex Zhou",
+      "Shijia Ge",
+      "Zelin Zheng",
+      "Xuan Shangguan",
+      "Yazhe Wang",
+      "Jay Zhu",
+      "Yexing Wan",
+      "Xiping Li",
+      "Di Wu",
+      "Yongli Wang",
+      "Lingyu He",
+      "Zhiqi Jia",
+      "Sihang Wu",
+      "Xiao He"
+    ],
+    "institution": "HexaFuture",
+    "benchmark": "DexJoCo",
+    "usage": "derived",
+    "kind": "Paper",
+    "url": "https://arxiv.org/abs/2610.23479v4",
+    "evidence": "https://arxiv.org/pdf/2610.23479v4#page=27",
+    "locator": "附录 B.4",
+    "note": "以 Wuji 手在衍生基准 DexJoCo-X 的 6 个任务上测试。",
+    "scope": "Six DexJoCo-X tasks with the Wuji hand"
   },
   {
     "arxiv": "2612.25986",
@@ -652,7 +849,12 @@
     "scope": "6 tasks with and without distractors",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.17667v1",
-    "institution": "The University of Texas at Dallas"
+    "institution": "The University of Texas at Dallas",
+    "coAffiliations": [
+      "NVIDIA",
+      "Cornell University",
+      "DeepReach AI"
+    ]
   },
   {
     "arxiv": "2612.12561",
@@ -706,7 +908,13 @@
     "scope": "11 tasks with XHand",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.10606v2",
-    "institution": "National University of Singapore"
+    "institution": "National University of Singapore",
+    "coAffiliations": [
+      "University of Pennsylvania",
+      "Carnegie Mellon University",
+      "Stanford University",
+      "RoboScience"
+    ]
   },
   {
     "arxiv": "2612.09653",
@@ -741,7 +949,10 @@
     "scope": "11 tasks plus a tactile feedback study",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.09653v1",
-    "institution": "Harbin Institute of Technology, Shenzhen"
+    "institution": "Harbin Institute of Technology, Shenzhen",
+    "coAffiliations": [
+      "Phanes AI"
+    ]
   },
   {
     "arxiv": "2612.08995",
@@ -767,7 +978,11 @@
     "scope": "World model scheduling across 11 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.08995v1",
-    "institution": "The Hong Kong University of Science and Technology"
+    "institution": "The Hong Kong University of Science and Technology",
+    "coAffiliations": [
+      "Harvard University",
+      "The University of Hong Kong"
+    ]
   },
   {
     "arxiv": "2612.08770",
@@ -798,7 +1013,12 @@
     "scope": "Hand shape prediction and control on 11 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.08770v2",
-    "institution": "Tsinghua University"
+    "institution": "Tsinghua University",
+    "coAffiliations": [
+      "JD Explore Academy",
+      "Peking University",
+      "TsingTec"
+    ]
   },
   {
     "arxiv": "2612.06259",
@@ -851,7 +1071,12 @@
     "scope": "One policy for 11 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.06185v1",
-    "institution": "Fudan University"
+    "institution": "Fudan University",
+    "coAffiliations": [
+      "Shanghai Jiao Tong University",
+      "Huazhong University of Science and Technology",
+      "Horizon Robotics"
+    ]
   },
   {
     "arxiv": "2612.03165",
@@ -951,7 +1176,10 @@
     "scope": "Online reinforcement learning on 6 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.01035v1",
-    "institution": "KAIST"
+    "institution": "KAIST",
+    "coAffiliations": [
+      "RLWRLD"
+    ]
   },
   {
     "arxiv": "2612.00916",
@@ -975,7 +1203,10 @@
     "scope": "5 bimanual tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2612.00916v1",
-    "institution": "Elastic Robotics"
+    "institution": "Elastic Robotics",
+    "coAffiliations": [
+      "Shanghai Jiao Tong University"
+    ]
   },
   {
     "arxiv": "2611.38699",
@@ -1057,7 +1288,12 @@
     "scope": "Program synthesis for 11 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2611.33144v2",
-    "institution": "Peking University"
+    "institution": "Peking University",
+    "coAffiliations": [
+      "National University of Singapore",
+      "NVIDIA",
+      "University of Chicago"
+    ]
   },
   {
     "arxiv": "2611.32654",
@@ -1085,7 +1321,12 @@
     "scope": "Policy and world model evaluation on 8 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2611.32654v2",
-    "institution": "University of California, San Diego"
+    "institution": "University of California, San Diego",
+    "coAffiliations": [
+      "EPFL",
+      "Peking University",
+      "Tsinghua University"
+    ]
   },
   {
     "arxiv": "2611.31535",
@@ -1140,6 +1381,29 @@
     "institution": "Institute of Computing Technology, Chinese Academy of Sciences"
   },
   {
+    "submitted": "2026-11-20",
+    "label": "CleanRUA",
+    "title": "CleanRUA: Clean Implementations of Robot-Use Agents",
+    "authors": [
+      "Mingqi Yuan",
+      "Xudong Wu",
+      "Dongchen Zheng",
+      "Jiayu Chen"
+    ],
+    "institution": "The University of Hong Kong",
+    "benchmark": "DexJoCo",
+    "usage": "evaluated",
+    "kind": "Project",
+    "url": "https://agentic-intelligence-lab.org/CleanRUA/",
+    "evidence": "https://github.com/Agentic-Intelligence-Lab/CleanRUA/commit/db2ff9f8a8f2b16964dd91398645f4c5a7eda8ea",
+    "locator": "第一轮评测记录",
+    "note": "比较多种机器人智能体的执行流程，公开了首轮评测记录和提桶任务示例。",
+    "scope": "Testing different ways for robot agents to plan and execute actions",
+    "coAffiliations": [
+      "INFIFORCE"
+    ]
+  },
+  {
     "arxiv": "2611.26613",
     "version": "v1",
     "submitted": "2026-11-19",
@@ -1166,7 +1430,10 @@
     "scope": "Agent failure analysis across 11 episodes",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2611.26613v1",
-    "institution": "Carnegie Mellon University"
+    "institution": "Carnegie Mellon University",
+    "coAffiliations": [
+      "Bosch Research North America"
+    ]
   },
   {
     "arxiv": "2611.26444",
@@ -1258,7 +1525,12 @@
     "scope": "5 bimanual tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2611.21607v1",
-    "institution": "Tsinghua University"
+    "institution": "Tsinghua University",
+    "coAffiliations": [
+      "Peking University",
+      "Shanghai Jiao Tong University",
+      "Galbot"
+    ]
   },
   {
     "arxiv": "2611.18359",
@@ -1356,7 +1628,14 @@
     "scope": "2 tasks in the core evaluation",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2611.12177v1",
-    "institution": "Northwestern University"
+    "institution": "Northwestern University",
+    "coAffiliations": [
+      "Carnegie Mellon University",
+      "University of California, Berkeley",
+      "University of Washington",
+      "Stanford University",
+      "University of North Carolina at Chapel Hill"
+    ]
   },
   {
     "submitted": "2026-11-08",
@@ -1544,7 +1823,11 @@
     "scope": "5 tasks in HandsOn Core-50",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.26765v1",
-    "institution": "Tsinghua University"
+    "institution": "Tsinghua University",
+    "coAffiliations": [
+      "Peking University",
+      "NatureWill"
+    ]
   },
   {
     "arxiv": "2610.25961",
@@ -1573,7 +1856,10 @@
     "scope": "6 single-arm tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.25961v2",
-    "institution": "KAIST"
+    "institution": "KAIST",
+    "coAffiliations": [
+      "RLWRLD"
+    ]
   },
   {
     "arxiv": "2610.25632",
@@ -1606,7 +1892,14 @@
     "scope": "Few-shot steering on 9 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.25632v1",
-    "institution": "Massachusetts Institute of Technology"
+    "institution": "Massachusetts Institute of Technology",
+    "coAffiliations": [
+      "Harvard University",
+      "Stanford University",
+      "Imperial College London",
+      "Northwestern University",
+      "Princeton University"
+    ]
   },
   {
     "arxiv": "2610.25459",
@@ -1632,42 +1925,6 @@
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.25459v2",
     "institution": "Zhejiang University"
-  },
-  {
-    "arxiv": "2610.23479",
-    "version": "v4",
-    "first_evidence_version": "v4",
-    "submitted": "2026-10-16",
-    "version_date": "2026-12-17",
-    "label": "HexaShell",
-    "title": "HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World",
-    "authors": [
-      "Hongcheng Gao",
-      "Jianshu Zeng",
-      "Alex Zhou",
-      "Shijia Ge",
-      "Zelin Zheng",
-      "Xuan Shangguan",
-      "Yazhe Wang",
-      "Jay Zhu",
-      "Yexing Wan",
-      "Xiping Li",
-      "Di Wu",
-      "Yongli Wang",
-      "Lingyu He",
-      "Zhiqi Jia",
-      "Sihang Wu",
-      "Xiao He"
-    ],
-    "institution": "HexaFuture",
-    "benchmark": "DexJoCo",
-    "usage": "derived",
-    "kind": "Paper",
-    "url": "https://arxiv.org/abs/2610.23479v4",
-    "evidence": "https://arxiv.org/pdf/2610.23479v4#page=27",
-    "locator": "附录 B.4",
-    "note": "以 Wuji 手在衍生基准 DexJoCo-X 的 6 个任务上测试。",
-    "scope": "Six DexJoCo-X tasks with the Wuji hand"
   },
   {
     "arxiv": "2610.22496",
@@ -1706,7 +1963,13 @@
     "scope": "Online exploration across 11 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.22496v1",
-    "institution": "Harvard University"
+    "institution": "Harvard University",
+    "coAffiliations": [
+      "NVIDIA",
+      "University of California, Berkeley",
+      "Massachusetts Institute of Technology",
+      "Stanford University"
+    ]
   },
   {
     "arxiv": "2610.22471",
@@ -1789,7 +2052,11 @@
     "scope": "Two interaction budgets across 11 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.22471v3",
-    "team": "Team SenseNova"
+    "team": "Team SenseNova",
+    "institution": "SenseTime",
+    "institutionSource": "https://www.sensetime.com/cn/news/gpt-6-astra-sensenova-roborsi-20261019-1513",
+    "institutionRole": "Team affiliation confirmed by SenseTime",
+    "searchAliases": "商汤 商汤科技 日日新 OpenSenseNova SenseNova-RoboRSI"
   },
   {
     "arxiv": "2610.22342",
@@ -1888,7 +2155,10 @@
     "scope": "Coordination across 5 bimanual tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.19753v1",
-    "institution": "Shanghai Jiao Tong University"
+    "institution": "Shanghai Jiao Tong University",
+    "coAffiliations": [
+      "The University of Hong Kong"
+    ]
   },
   {
     "arxiv": "2610.13643",
@@ -1949,7 +2219,10 @@
     "scope": "11 tasks with object randomization",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.13212v2",
-    "institution": "Sun Yat-sen University"
+    "institution": "Sun Yat-sen University",
+    "coAffiliations": [
+      "Yinwang Intelligent Technology"
+    ]
   },
   {
     "submitted": "2026-10-04",
@@ -1989,7 +2262,10 @@
     "scope": "6 tasks across 7 hand designs",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.03278v2",
-    "institution": "University of Electronic Science and Technology of China"
+    "institution": "University of Electronic Science and Technology of China",
+    "coAffiliations": [
+      "Shanghai Jiao Tong University"
+    ]
   },
   {
     "arxiv": "2610.02840",
@@ -2016,7 +2292,11 @@
     "scope": "One policy for 10 tasks",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2610.02840v1",
-    "institution": "POSTECH"
+    "institution": "POSTECH",
+    "coAffiliations": [
+      "KAIST",
+      "RLWRLD"
+    ]
   },
   {
     "arxiv": "2609.38537",
@@ -2094,6 +2374,23 @@
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2609.37398v1",
     "institution": "Harbin Institute of Technology"
+  },
+  {
+    "submitted": "2026-09-27",
+    "label": "Robo Use",
+    "title": "Robo Use: DexJoCo simulator integration",
+    "authors": [
+      "Xiangyi Li"
+    ],
+    "team": "BenchFlow AI",
+    "benchmark": "DexJoCo",
+    "usage": "derived",
+    "kind": "Project",
+    "url": "https://robouse.ai/docs/suites/",
+    "evidence": "https://pypi.org/project/robouse/0.1.0/",
+    "locator": "0.1.0 发行包",
+    "note": "0.1.0 发行包已有 DexJoCo 仿真后端和执行进程，后续 RoboHub 公开任务包。",
+    "scope": "A DexJoCo simulation backend for the Robo Use evaluation suite"
   },
   {
     "arxiv": "2609.21449",
@@ -2185,6 +2482,44 @@
     "institution": "Shanghai Jiao Tong University"
   },
   {
+    "arxiv": "2602.05513",
+    "version": "v4",
+    "first_evidence_version": "v4",
+    "submitted": "2026-02-05",
+    "version_date": "2026-08-17",
+    "label": "DECO",
+    "title": "DECO: Decoupled Multimodal Diffusion Transformer for Bimanual Dexterous Manipulation with a Plugin Tactile Adapter",
+    "authors": [
+      "Xukun Li",
+      "Yu Sun",
+      "Lei Zhang",
+      "Bosheng Huang",
+      "Yibo Peng",
+      "Yuan Meng",
+      "Haojun Jiang",
+      "Shaoxuan Xie",
+      "Guocai Yao",
+      "Alois Knoll",
+      "Zhenshan Bing",
+      "Xinlong Wang",
+      "Zhenguo Sun"
+    ],
+    "benchmark": "DexJoCo",
+    "usage": "evaluated",
+    "evidence": "https://arxiv.org/html/2602.05513v4",
+    "locator": "附录 C.4，表 25、26",
+    "note": "11 个任务，分别在 rand-obj 和 rand-full 下评测。这里核对的是 8 月修订版，不能据首发日期推断采用时间。",
+    "scope": "11 tasks under two randomization settings",
+    "kind": "Paper",
+    "url": "https://arxiv.org/abs/2602.05513v4",
+    "institution": "XYZ Embodied AI",
+    "coAffiliations": [
+      "Technical University of Munich",
+      "Beijing Academy of Artificial Intelligence",
+      "Tsinghua University"
+    ]
+  },
+  {
     "arxiv": "2607.28243",
     "version": "v1",
     "submitted": "2026-07-30",
@@ -2213,7 +2548,12 @@
     "scope": "1,000 DexJoCo clips in a mixed training dataset",
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2607.28243v1",
-    "institution": "Shanghai Jiao Tong University"
+    "institution": "Shanghai Jiao Tong University",
+    "coAffiliations": [
+      "Alibaba Group",
+      "The Hong Kong University of Science and Technology",
+      "Tianji KernalMind"
+    ]
   },
   {
     "arxiv": "2607.08751",
@@ -2424,38 +2764,5 @@
     "kind": "Paper",
     "url": "https://arxiv.org/abs/2606.13677v1",
     "institution": "University of California, Berkeley"
-  },
-  {
-    "arxiv": "2602.05513",
-    "version": "v4",
-    "first_evidence_version": "v4",
-    "submitted": "2026-02-05",
-    "version_date": "2026-08-17",
-    "label": "DECO",
-    "title": "DECO: Decoupled Multimodal Diffusion Transformer for Bimanual Dexterous Manipulation with a Plugin Tactile Adapter",
-    "authors": [
-      "Xukun Li",
-      "Yu Sun",
-      "Lei Zhang",
-      "Bosheng Huang",
-      "Yibo Peng",
-      "Yuan Meng",
-      "Haojun Jiang",
-      "Shaoxuan Xie",
-      "Guocai Yao",
-      "Alois Knoll",
-      "Zhenshan Bing",
-      "Xinlong Wang",
-      "Zhenguo Sun"
-    ],
-    "benchmark": "DexJoCo",
-    "usage": "evaluated",
-    "evidence": "https://arxiv.org/html/2602.05513v4",
-    "locator": "附录 C.4，表 25、26",
-    "note": "11 个任务，分别在 rand-obj 和 rand-full 下评测。这里核对的是 8 月修订版，不能据首发日期推断采用时间。",
-    "scope": "11 tasks under two randomization settings",
-    "kind": "Paper",
-    "url": "https://arxiv.org/abs/2602.05513v4",
-    "institution": "XYZ Embodied AI"
   }
 ]

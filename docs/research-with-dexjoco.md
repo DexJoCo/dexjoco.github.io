@@ -2,7 +2,7 @@
 
 **社区工作核查 · 2026-12-31**
 
-共收录 **81 项**，其中 **61 项**实际使用或扩展了 DexJoCo，包括 48 项评测和 13 项衍生工作。其余 20 项仅引用。合计数涵盖三类，不能当作评测数量。[官网数据](./research-with-dexjoco.json) 包含完整题名、来源、署名、公开日期和证据位置。
+共收录 **87 项**，其中 **67 项**实际使用或扩展了 DexJoCo，包括 51 项评测和 16 项衍生工作。其余 20 项仅引用。合计数涵盖三类，不能当作评测数量。[官网数据](./research-with-dexjoco.json) 包含完整题名、来源、署名、公开日期和证据位置。
 
 ## 收录口径
 
@@ -11,19 +11,23 @@
 - **仅引用**（`cited`）可核实文献引用、背景介绍或基准属性对比，尚未找到作者自己运行或改造 DexJoCo 的证据。
 - 合并同一工作的多版本、配套代码和数据。未改动的 fork、待办事项和转引其他方法的分数均不作为采用证据。不汇总分数，不要求与官方榜单协议一致，未独立复现实验。
 - 按最早能核实该类使用、扩展或引用的公开版本日期倒序排列。多版本 arXiv 记录用 `first_evidence_version` 标明这一版，保留首次投稿日期和所链接版本的日期。条目仍链接到核查实验细节的版本。项目取相关提交或文档日期。公开日期不代表实验实际发生时间。
-- 署名取第一作者或集体署名，项目使用公开维护者或仓库所有者。机构取公开版本首页首列的机构，必要时简写至大学或组织名称。编号顺序和首位作者的单位可能不同。仅有团队署名或未明确列出机构时留空，不据邮箱猜测。
+- 署名取第一作者或集体署名，项目使用公开维护者或仓库所有者。机构取公开版本首页首列的机构，必要时简写至大学或组织名称。编号顺序和首位作者的单位可能不同。集体署名的工作若有机构官方发布且明确认领同一研究，则单独注明团队隶属关系和来源。其余留空，不据邮箱、项目发起者或个人履历猜测。
 - 点击工作名可查看原始来源，点击证据列可核对表格、章节、仓库文件或实验记录。英文 `scope` 用于概述评测或衍生工作。
 
-## 评测（48 项）
+地图还会展示已核实的合作署名机构（见 JSON 的 coAffiliations 字段）。每项工作只计一次，列表仍保留首列机构。详见[补查记录](research-audit-2026-12-31.md)。
+
+## 评测（51 项）
 
 | 日期 | 工作与署名 | 首列机构 | 依据 | 原文证据 |
 |---|---|---|---|---|
 | 2026-12-29 | [Code-Guided Policy Learning](https://arxiv.org/abs/2612.46251v1)<br>Yaoyutong Shen | The University of Hong Kong | 在全部 11 个 rand-obj 任务上测试代码引导的策略学习，附逐任务结果。 | [v1 · 表 I、VI](https://arxiv.org/html/2612.46251v1) |
 | 2026-12-25 | [DexWAR](https://arxiv.org/abs/2612.41909v1)<br>Changhong He | Beihang University | 5 个单臂、3 个双臂任务，含 rand-obj 和 rand-full。二代实验列为未来工作。 | [v1 · §IV-B，表 II](https://arxiv.org/html/2612.41909v1) |
+| 2026-12-24 | [Drill](https://yuankjing.github.io/Drill-project-page/)<br>Junqi Jing | COCOMatrix | 项目公布分任务实验，首版代码覆盖 11 个原版任务和 6 个长程变体。 | [项目页实验、首版 README](https://github.com/YuanKJing/Drill-code/tree/59bb90216a810695913ee73faabae1044b80f8d0) |
 | 2026-12-23 | [Ego2Dex](https://arxiv.org/abs/2612.39252v1)<br>Qingyu Fan | Fudan University | 11 个任务，分别评测空间随机化、加入动力学变化和加入外观变化的条件。 | [v1 · 表 1、S5](https://arxiv.org/html/2612.39252v1) |
 | 2026-12-23 | [What Makes a Good Harness for Robot-Use Agents?](https://arxiv.org/abs/2612.38661v1)<br>Hengyi Liu | University of Washington | 通过 Embodied First Exam 的 Standard 核心集，在 2 个 DexJoCo 任务上比较 Robo-Pi 和 Codex。 | [v1 · 表 9](https://arxiv.org/html/2612.38661v1) |
 | 2026-12-22 | [Roll-JEPA](https://arxiv.org/abs/2612.37438v2)<br>Fan Yang | Tianjin University | 6 个单臂任务，随机化物体摆放。论文正文与项目页均有实验依据。 | [v2 · 表 4](https://arxiv.org/html/2612.37438v2) |
 | 2026-12-22 | [DexDual](https://arxiv.org/abs/2612.36161v1)<br>Di Wu | Linkerbot EvoLabs | 一代 5 个双臂任务，含物体和完整随机化。§IV-C 的 DexJoCo-X 结果另列。 | [v1 · §IV-B，表 I、III](https://arxiv.org/html/2612.36161v1) |
+| 2026-12-22 | [DINO-JEPA](https://github.com/Sound-Zero/DINO-JEPA/blob/main/dexjoco/README.md)<br>Sound-Zero | — | 发布 v1.1 评测代码与实验记录，后续 v6.2 报告列出全部 11 项 rand_full 任务。 | [首版基准记录、v6.2 实验](https://github.com/Sound-Zero/DINO-JEPA/commit/8c9ffac9ee1fd6642b932f1e6a63a07e204f5c85) |
 | 2026-12-21 | [DexWLA](https://arxiv.org/abs/2612.35449v2)<br>Sharpa | Sharpa Robotics | 11 个任务，采用一代异步 rand-obj 多任务评测。 | [v2 · §5.3.3，表 1 右侧](https://arxiv.org/html/2612.35449v2) |
 | 2026-12-21 | [AfterImage](https://arxiv.org/abs/2612.34384v1)<br>Kai Cheng | Zhejiang University | 在 11 个任务的两种随机化条件下测试位置编码消融，另选 2 个任务训练适配器。 | [v1 · §3.3，表 2、6](https://arxiv.org/html/2612.34384v1) |
 | 2026-12-21 | [KRUG](https://arxiv.org/abs/2612.34092v1)<br>Zhijing Cheng | University of Science and Technology of China | 在 11 个任务上评测多任务操作策略，同时测试深度、法线和分割预测。 | [v1 · 表 2、5，图 4](https://arxiv.org/html/2612.34092v1) |
@@ -48,6 +52,7 @@
 | 2026-11-24 | [DexWAC](https://arxiv.org/abs/2611.32654v2)<br>Hongjia Liu | University of California, San Diego | 8 个任务子集，包含策略执行、世界模型预测和逐种子结果。 | [v2 · 表 1、3、12](https://arxiv.org/html/2611.32654v2) |
 | 2026-11-23 | [Hi3R-VLA](https://arxiv.org/abs/2611.31535v1)<br>Shizhe Chen | Inria | 同一策略评测 6 个单臂与 4 个双臂任务，未含 Unlock iPad。 | [v1 · 附录 F.3，表 14](https://arxiv.org/html/2611.31535v1) |
 | 2026-11-23 | [OVOGO](https://arxiv.org/abs/2611.30477v1)<br>Rongzheng Yang | Institute of Computing Technology, Chinese Academy of Sciences | 在全部 11 个任务上评测多任务策略，比较离线策略优化方法。 | [v1 · 表 1，附录 B](https://arxiv.org/html/2611.30477v1) |
+| 2026-11-20 | [CleanRUA](https://agentic-intelligence-lab.org/CleanRUA/)<br>Mingqi Yuan | The University of Hong Kong | 比较多种机器人智能体的执行流程，公开了首轮评测记录和提桶任务示例。 | [第一轮评测记录](https://github.com/Agentic-Intelligence-Lab/CleanRUA/commit/db2ff9f8a8f2b16964dd91398645f4c5a7eda8ea) |
 | 2026-11-19 | [AgentRoboCritic](https://arxiv.org/abs/2611.26613v1)<br>Yiyang Du | Carnegie Mellon University | 作者为 DexJoCo 采集了新的交互记录，表 3 列出 11 个回合，分析动作失败，并单列浇花任务的重复尝试。11 指回合数。 | [v1 · 表 3、5、11](https://arxiv.org/html/2611.26613v1) |
 | 2026-11-16 | [ScaleVLA](https://arxiv.org/abs/2611.21607v1)<br>Ruixi Yu | Tsinghua University | 每种骨干网络与随机化设置训练一个策略，覆盖全部 5 个双臂任务。 | [v1 · 表 5](https://arxiv.org/html/2611.21607v1) |
 | 2026-11-11 | [OpenDexRL](https://github.com/friedrichyuan/OpenDexRL)<br>friedrichyuan | — | 作者在 4 个单臂任务上报告 rand_obj 实验。 | [README · Results](https://github.com/friedrichyuan/OpenDexRL#results) |
@@ -58,7 +63,7 @@
 | 2026-10-19 | [PaceVLA](https://arxiv.org/abs/2610.25961v2)<br>Hojin Jeon | KAIST | 6 个单臂任务，评测时序动作量化对接触操作和推理效率的影响。 | [v2 · 表 3](https://arxiv.org/html/2610.25961v2) |
 | 2026-10-19 | [SteerAct](https://arxiv.org/abs/2610.25632v1)<br>Kaichen Zhou | Massachusetts Institute of Technology | 选取 9 个任务，在 π₀.₅ 和 Fast-WAM 上评测少样本时序引导。 | [v1 · §4.2，表 1](https://arxiv.org/html/2610.25632v1) |
 | 2026-10-15 | [RAX](https://arxiv.org/abs/2610.22496v1)<br>Runhan Huang | Harvard University | 在 11 个任务上评测机器人智能体的在线探索，采用 rand-obj。 | [v1 · §5.2.4，表 5](https://arxiv.org/html/2610.22496v1) |
-| 2026-10-15 | [Team SenseNova · GPT-6-Astra](https://arxiv.org/abs/2610.22471v3)<br>Team SenseNova | — | 11 个任务，rand-full，比较两种交互预算。采用 5 个固定测试种子。 | [v3 · 表 8，DexJoCo 评测说明](https://arxiv.org/html/2610.22471v3) |
+| 2026-10-15 | [Team SenseNova · GPT-6-Astra](https://arxiv.org/abs/2610.22471v3)<br>Team SenseNova | [SenseTime（商汤官方确认）](https://www.sensetime.com/cn/news/gpt-6-astra-sensenova-roborsi-20261019-1513) | 11 个任务，rand-full，比较两种交互预算。采用 5 个固定测试种子。 | [v3 · 表 8，DexJoCo 评测说明](https://arxiv.org/html/2610.22471v3) |
 | 2026-10-14 | [Coordi-π](https://arxiv.org/abs/2610.19753v1)<br>Yiming Meng | Shanghai Jiao Tong University | 全部 5 个双臂任务，含两种随机化设置及双手协调性分析。 | [v1 · 表 I、II、III](https://arxiv.org/html/2610.19753v1) |
 | 2026-10-09 | [AFCE](https://arxiv.org/abs/2610.13212v2)<br>Min Lin | Sun Yat-sen University | 在 11 个任务上评测动作与效果监督，采用 rand-obj，另有输入消融。 | [v2 · 表 1、3，附录 B](https://arxiv.org/html/2610.13212v2) |
 | 2026-10-02 | [PointWAM](https://arxiv.org/abs/2610.02840v1)<br>Chunghyun Park | POSTECH | 主实验用一个策略测 10 个任务，排除 Unlock iPad。另有单任务实验。 | [v1 · 表 1，附录 C.2、D.1](https://arxiv.org/html/2610.02840v1) |
@@ -67,12 +72,14 @@
 | 2026-09-18 | [ME-Dex 1.0](https://arxiv.org/abs/2609.21449v2)<br>Xuancheng Zhang | Li Auto | 6 个单臂和 5 个双臂任务，多任务策略。作者从仿真传感器补充触觉信号，使用的是一代。 | [v2 · §4.2.2，表 3](https://arxiv.org/html/2609.21449v2) |
 | 2026-08-17 | [DECO](https://arxiv.org/abs/2602.05513v4)<br>Xukun Li | XYZ Embodied AI | 11 个任务，分别在 rand-obj 和 rand-full 下评测。这里核对的是 8 月修订版，不能据首发日期推断采用时间。 | [v4 · 附录 C.4，表 25、26](https://arxiv.org/html/2602.05513v4) |
 
-## 衍生（13 项）
+## 衍生（16 项）
 
 | 日期 | 工作与署名 | 首列机构 | 依据 | 原文证据 |
 |---|---|---|---|---|
+| 2026-12-30 | [OpenLAM](https://primotion-ai.github.io/OpenLAM/OpenLAM.pdf)<br>Zuojin Tang | Primotion | 在衍生基准 DexJoCo-X 上研究 6 项任务和 7 种手型，包含消融实验。 | [第 13、33、35 页](https://primotion-ai.github.io/OpenLAM/OpenLAM.pdf#page=33) |
 | 2026-12-28 | [Paidex](https://arxiv.org/abs/2612.44304v1)<br>Primotion Team | Primotion | §3.5.2、表 17–18 使用 DexJoCo-X Training v1，未找到单独在原版上的评测。 | [v1 · §3.5.2，表 17–18](https://arxiv.org/html/2612.44304v1) |
 | 2026-12-17 | [HexaShell](https://arxiv.org/abs/2610.23479v4)<br>Hongcheng Gao | HexaFuture | 以 Wuji 手在衍生基准 DexJoCo-X 的 6 个任务上测试。 | [v4 · 附录 B.4](https://arxiv.org/pdf/2610.23479v4#page=27) |
+| 2026-12-17 | [XSteer](https://github.com/CoCoMatrix/XSteer)<br>He-Yang Xu | COCOMatrix | 以 v1.1 为基础提供状态快照、11 项训练任务和 8 组共 16 种干预条件。 | [首版 DexJoCo 平台说明](https://github.com/CoCoMatrix/XSteer/blob/0726ea81d2d51fb87bc7b4f08854c9500d62a0ae/platforms/dexjoco/README.md) |
 | 2026-12-07 | [DexRUA-Zero](https://arxiv.org/abs/2612.10606v2)<br>Yijie Liao | National University of Singapore | 作者将一代手型改为 XHand，称为 DexJoCo-XHand，在 6 个单臂和 5 个双臂任务上测试。与独立的 DexJoCo-X 基准有别。 | [v2 · 第 V 节，表 I](https://arxiv.org/html/2612.10606v2) |
 | 2026-12-03 | [L2D](https://arxiv.org/abs/2612.06259v1)<br>Kehlani Fay | University of California, San Diego | 作者将注明来自 DexJoCo 的 Hammer 敲钉任务用于 Panda 夹爪的形态与控制联合设计，比较改造前后的机器人。未将仅注明场景来源的 USB 任务计入。 | [v1 · 正文实验，附录 A.1、A.5](https://arxiv.org/html/2612.06259v1) |
 | 2026-11-28 | [DexWM-Bench](https://arxiv.org/abs/2611.38699v1)<br>Xinyi Chen | Fudan University | 使用一代演示和策略轨迹构建世界模型测试集。另从中间状态出发，在 5 个单臂任务中开环执行解码动作。 | [v1 · §3.1、Execution Success Rate，表 2](https://arxiv.org/html/2611.38699v1) |
@@ -81,6 +88,7 @@
 | 2026-10-19 | [HandsOn](https://arxiv.org/abs/2610.26765v1)<br>Tianwei Luo | Tsinghua University | Core-50 中的敲钉、微波炉、点击鼠标、拍照和浇花共 5 项标为 J，明确改编自一代并在 HandsOn 中评测。仅复用资产的 JA 项不计。 | [v1 · 附录 A.1，表 10、11](https://arxiv.org/html/2610.26765v1) |
 | 2026-10-04 | [PhysicalRSI](https://github.com/PhysicalRSI/PhysicalRSI/blob/benchmarks-and-demos/PhysicalRSI_demos/README.md#dexjoco)<br>PhysicalRSI | — | 公开演示为点击鼠标任务提供仿真教师与训练流程。 | [PhysicalRSI_demos · DexJoCo](https://github.com/PhysicalRSI/PhysicalRSI/blob/576deb77ba92adb14da79bcc6e0e629a46333a92/PhysicalRSI_demos/README.md#dexjoco) |
 | 2026-10-02 | [DexJoCo-X](https://arxiv.org/abs/2610.03278v2)<br>Xiangwei Jiang | University of Electronic Science and Technology of China | 在一代基础上构建多手型评测环境，测试 7 种手型与 6 个任务的组合。论文报告的是改造后的跨手型实验。 | [v2 · §III-A，表 I](https://arxiv.org/html/2610.03278v2) |
+| 2026-09-27 | [Robo Use](https://robouse.ai/docs/suites/)<br>BenchFlow AI | — | 0.1.0 发行包已有 DexJoCo 仿真后端和执行进程，后续 RoboHub 公开任务包。 | [0.1.0 发行包](https://pypi.org/project/robouse/0.1.0/) |
 | 2026-09-16 | [DexJoCo in OGBench format](https://github.com/jellyho/dexjoco)<br>jellyho | — | 回放 10 个任务并记录物体状态，转换成适合离线强化学习的 OGBench 格式。 | [数据集说明和仓库 README](https://huggingface.co/datasets/jellyho/dexjoco-ogbench-30hz) |
 | 2026-07-30 | [EgoGenesis](https://arxiv.org/abs/2607.28243v1)<br>Zexuan Yan | Shanghai Jiao Tong University | 训练语料中含 DexJoCo 片段，未找到在该基准上评测的证据。 | [v1 · 训练数据组成](https://arxiv.org/html/2607.28243v1) |
 | 2026-06-12 | [DexJoCo-CRAFT-Teleop](https://github.com/sadmankiba/DexJoCo-CRAFT-Teleop)<br>sadmankiba | — | 修改手模型的拇指旋转轴及手动控制。 | [hand_models.py](https://github.com/sadmankiba/DexJoCo-CRAFT-Teleop/commit/d456e4a1b1f8c786a259f5b53b4b7dc78ebb79fc) |

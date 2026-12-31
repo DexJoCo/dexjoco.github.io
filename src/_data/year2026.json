@@ -1,0 +1,88 @@
+{
+  "months": [
+    {
+      "name": "May",
+      "added": 0,
+      "adopted": 0
+    },
+    {
+      "name": "Jun",
+      "added": 5,
+      "adopted": 1
+    },
+    {
+      "name": "Jul",
+      "added": 3,
+      "adopted": 1
+    },
+    {
+      "name": "Aug",
+      "added": 1,
+      "adopted": 1
+    },
+    {
+      "name": "Sep",
+      "added": 6,
+      "adopted": 5
+    },
+    {
+      "name": "Oct",
+      "added": 16,
+      "adopted": 12
+    },
+    {
+      "name": "Nov",
+      "added": 17,
+      "adopted": 13
+    },
+    {
+      "name": "Dec",
+      "added": 39,
+      "adopted": 34
+    }
+  ],
+  "features": [
+    {
+      "name": "RLinf",
+      "logo": "rlinf.svg",
+      "field": "Training",
+      "copy": "The RLinf adapter supports all 11 tasks. Its watering tutorial walks through SFT and PPO for CNN and π₀.₅ policies.",
+      "url": "https://rlinf.readthedocs.io/en/latest/rst_source/examples/embodied/dexjoco.html"
+    },
+    {
+      "name": "PyRUA-Dex",
+      "logo": "pyrua-dex.svg",
+      "field": "Coding agents",
+      "copy": "Coding agents wrote Python control programs for all 11 tasks, then tested them with randomized objects and scenes.",
+      "url": "https://arxiv.org/abs/2611.33144v2"
+    },
+    {
+      "name": "TouchWAM",
+      "logo": "touchwam.svg",
+      "field": "Tactile feedback",
+      "copy": "After testing all 11 tasks, the team added touch to nine of them to study how a hand recovers its grip.",
+      "url": "https://arxiv.org/abs/2612.09653v1"
+    },
+    {
+      "name": "HWM-0",
+      "logo": "horizon.ico",
+      "field": "World models",
+      "copy": "Horizon Robotics evaluated HWM-0 on all 11 tasks and released checkpoints for single-arm and bimanual manipulation.",
+      "url": "https://arxiv.org/abs/2612.24933v1"
+    },
+    {
+      "name": "DexJoCo-X",
+      "logo": "uestc.png",
+      "field": "Different hands",
+      "copy": "The team adapted six tasks for seven hand designs to study how manipulation policies transfer across hands.",
+      "url": "https://arxiv.org/abs/2610.03278v2"
+    },
+    {
+      "name": "HandsOn",
+      "logo": "tsinghua.png",
+      "field": "Simulation",
+      "copy": "HandsOn adapted five tasks for Isaac Lab, including hammering a nail, taking a photo and watering a plant.",
+      "url": "https://arxiv.org/abs/2610.26765v1"
+    }
+  ]
+}

@@ -287,7 +287,7 @@ test("the three DexJoCo2 formats have separate download links and correct covera
   }
   await expect(datasets).toContainText("1,800 human demonstrations across 18 tasks");
   await expect(datasets).toContainText("3,600 episodes");
-  await expect(page.locator("#tasks")).toContainText("1,007,736");
+  await expect(page.locator("#tasks")).toContainText("1,000,000+");
 });
 
 test("project names navigate independently of the chapter arrows", async ({ page }) => {

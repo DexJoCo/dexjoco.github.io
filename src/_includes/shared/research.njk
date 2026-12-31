@@ -47,20 +47,10 @@
   <header class="directory-heading">
     <a class="text-link" href="index.html#research"><svg class="arrow left" aria-hidden="true"><use href="#right"/></svg>Back to home</a>
     <h1 id="research-title">Research with <span class="research-name">DexJoCo<span class="period"></span></span></h1>
-    <p>Browse <strong>{{ research.works.length }}</strong> papers, reports and projects, including <strong>{{ research.adoptionCount }}</strong> that use or extend DexJoCo. Dates reflect the earliest verified use or citation.</p>
+    <p><a href="#works">Browse <strong>{{ research.works.length }}</strong> papers, reports and projects</a>, including <strong>{{ research.adoptionCount }}</strong> that use or extend DexJoCo. Dates reflect the earliest verified use or citation.</p>
     {{ shareWork() }}
   </header>
-  <nav class="affiliations" aria-labelledby="affiliations-title">
-    <h2 id="affiliations-title">Explore by institution</h2>
-    <div>
-      {% for org in research.affiliations %}
-      <a href="#{{ org.anchor }}" data-institution="{{ org.name | escape }}" title="{{ org.name | escape }}" aria-label="View work from {{ org.name | escape }}">
-        <img src="assets/image/research/{{ org.logo }}" width="42" height="42" alt="">
-        <span>{{ org.label | escape }}</span>
-      </a>
-      {% endfor %}
-    </div>
-  </nav>
+  {% include "shared/institutions.njk" %}
   <div id="works" tabindex="-1">
     <div class="research-tools" hidden>
       <div role="group" aria-label="Filter works by use of DexJoCo">
@@ -79,10 +69,14 @@
         </button>
       </div>
     </div>
-    <span class="sr-only" role="status"></span>
+    <div class="institution-results sr-only">
+      <span role="status"></span>
+      <button type="button" hidden>Clear filter <span aria-hidden="true">×</span></button>
+    </div>
     <ul class="paper-list" id="paper-list">
       {% for work in research.works %}
-      <li{% if work.anchor %} id="{{ work.anchor }}"{% endif %} data-usage="{{ work.usage }}" data-keywords="{{ work.benchmark | escape }} {{ work.label | escape }} {{ work.authors | join(' ') | escape }} {{ work.arxiv }} {{ work.kind }}">
+      <li data-groups="{{ work.groups | join('|') | escape }}" data-usage="{{ work.usage }}" data-keywords="{{ work.benchmark | escape }} {{ work.label | escape }} {{ work.authors | join(' ') | escape }} {{ work.arxiv }} {{ work.kind }} {{ work.affiliationKeywords | join(' ') | escape }} {{ (work.searchAliases or "") | escape }}">
+        {% for anchor in work.anchors %}<span id="{{ anchor }}" class="institution-target" aria-hidden="true"></span>{% endfor %}
         <a href="{{ work.url | escape }}" target="_blank" rel="noopener">
           <div class="work-meta">
             <time datetime="{{ work.evidenceDate }}">{{ work.evidenceDate | replace("-", ".") }}</time>{% if work.evidenceDate != work.submitted %} <small>{{ work.first_evidence_version }}</small>{% endif %}
@@ -100,8 +94,8 @@
             <div class="paper-credit">
               <span>{% if work.team %}{{ work.team | escape }}{% else %}{{ work.authors[0] | escape }}{% if work.authors.length > 1 %} et al.{% endif %}{% endif %}</span>
               {% if work.institution %}
-              <span class="work-institution" title="First-listed institution">
-                <svg viewBox="0 0 20 20" role="img" aria-label="First-listed institution"><path d="M2 7 10 3l8 4v1H2ZM4 10v5m4-5v5m4-5v5m4-5v5M2 17h16"/></svg>
+              <span class="work-institution" title="{{ (work.institutionRole or 'First-listed institution') | escape }}">
+                <svg viewBox="0 0 20 20" role="img" aria-label="{{ (work.institutionRole or 'First-listed institution') | escape }}"><path d="M2 7 10 3l8 4v1H2ZM4 10v5m4-5v5m4-5v5m4-5v5M2 17h16"/></svg>
                 {{ work.institution | escape }}
               </span>
               {% endif %}

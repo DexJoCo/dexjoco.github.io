@@ -1,0 +1,81 @@
+.affiliations { margin-top: clamp(40px, 5vw, 84px); border-top: 1px solid var(--line); }
+.research .affiliations {
+  margin-top: clamp(20px, 2.4vw, 36px);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.directory-heading p a { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.institution-world {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  gap: 4%;
+  align-items: center;
+  padding-block: clamp(24px, 3vw, 48px);
+}
+.institution-world :is(h2,h3) { font-size: clamp(28px, 2.65vw, 42px); letter-spacing: -.045em; }
+.institution-world p { margin-top: 12px; font-size: clamp(16px, 1.25vw, 20px); }
+.institution-world strong { color: var(--ink); font-weight: 650; }
+.institution-filters { margin-top: 20px; }
+.institution-filters [role=group] { display: flex; gap: 7px; flex-wrap: wrap; }
+.institution-filters [role=group] + [role=group] {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.institution-filters button {
+  padding: 9px 10px;
+  font-size: clamp(14px, 1.05vw, 15px);
+  line-height: 1.3;
+  font-weight: 550;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.institution-filters button[aria-pressed=true] { color: white; background: var(--ink); border-color: var(--ink); }
+.institution-filters button:enabled:hover { border-color: var(--orange); }
+.institution-filters b { font-weight: 600; color: #b94500; margin-left: 3px; }
+.institution-filters button[aria-pressed=true] b { color: var(--orange); }
+.institution-map { position: relative; aspect-ratio: 360 / 145; overflow: hidden; }
+.institution-land { position: absolute; inset: 0; transition: transform .35s ease; }
+.institution-land i {
+  position: absolute;
+  width: clamp(5px, .65vw, 10px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  scale: var(--pin-scale, 1);
+  transform-origin: 0 0;
+  background: #ed6205;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ff76172b;
+}
+.institution-land .active { box-shadow: 0 0 0 10px #ff761754; background: var(--ink); z-index: 1; }
+.institution-logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 12px; }
+.institution-logos a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 42px;
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.15;
+  font-weight: 560;
+}
+.institution-logos img { width: clamp(32px, 3vw, 46px); height: clamp(32px, 3vw, 46px); object-fit: contain; flex: none; }
+.institution-logos img[src$="/ubtech.svg"] { filter: brightness(.2); }
+.institution-logos a:is(:hover, :focus-visible) { color: #b94500; }
+.affiliations [hidden], .institution-more[aria-expanded=true] span:first-child,
+.institution-more[aria-expanded=false] span + span { display: none; }
+.institution-more[aria-expanded=true] .arrow { transform: rotate(180deg); }
+.institution-more { margin: 14px auto 0; }
+@media (max-width: 1100px) {
+  .institution-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .institution-world { grid-template-columns: 47% 1fr; }
+}
+@media (max-width: 800px) {
+  .institution-world { grid-template-columns: 1fr; gap: 24px; }
+  .institution-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .institution-filters button { padding: 9px 12px; }
+}
+@media (max-width: 580px) {
+  .institution-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .institution-filters button { padding-inline: 10px; }
+}

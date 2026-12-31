@@ -95,6 +95,14 @@ test("research search combines filters, methods and coauthors", async ({ page })
   await input.fill("DexRUA Lin Shao");
   await expect(entries).toHaveCount(1);
   await expect(entries.first()).toContainText("11 tasks with XHand");
+  await input.fill("Embodied First Exam Northwestern");
+  await expect(entries).toHaveCount(2);
+  await expect(entries.first().locator("h3")).toHaveText("Embodied First Exam");
+  await expect(entries.first().locator(".work-institution")).toHaveText("Northwestern University");
+  await expect(entries.last().locator(".work-scope")).toContainText("Embodied First Exam");
+  await input.clear();
+  const dates = await entries.locator("time").evaluateAll(items => items.map(item => item.dateTime));
+  expect(dates).toEqual([...dates].sort().reverse());
   await input.fill("Coordi-π");
   await expect(entries.first()).toContainText("Coordi-pi");
 });
@@ -119,7 +127,6 @@ test("the directory distinguishes evaluation, reuse and citation across formats"
     ["RLinf", "derived", "Project"],
     ["HWM-0", "evaluated", "Horizon Robotics"],
     ["Code-Guided Hong Kong", "evaluated", "The University of Hong Kong"],
-    ["Embodied First Exam Northwestern", "evaluated", "Northwestern University"],
     ["2610.03278", "derived", "University of Electronic Science and Technology of China"],
     ["DexArena", "cited", "Shanghai Jiao Tong University"]
   ]) {
@@ -138,7 +145,7 @@ test("News highlights milestones and keeps adoption separate from citations", as
   await expect(news.locator(".news-highlight", { hasText: "RLinf" })).toBeVisible();
   await news.locator("summary").click();
   const counts = await news.locator("b").allTextContents();
-  expect(counts).toEqual(expect.arrayContaining(["100,000", "1,800", "18", "300", "3,600", "100"]));
+  expect(counts).toEqual(expect.arrayContaining(["120,000", "1,800", "18", "300", "3,600", "100"]));
   await expect(news.getByRole("listitem").filter({ hasText: "DexJoCo v1.1" }).locator("b")).toHaveCount(0);
 });
 
@@ -191,19 +198,21 @@ test("institution links show only matching affiliations and preserve category fi
   await page.goto(directory);
   const wall = page.locator(".affiliations [data-institution]");
   const names = await wall.evaluateAll(items => items.map(item => item.dataset.institution));
-  expect(new Set(names).size).toBe(12);
+  expect(new Set(names).size).toBe(60);
+  await expect(page.locator(".institution-logos a:visible")).toHaveCount(12);
   for (const name of names) {
-    expect(works.some(work => work.usage !== "cited" && work.institution === name)).toBe(true);
+    expect(works.some(work => work.usage !== "cited" && (work.institution === name || work.coAffiliations?.includes(name)))).toBe(true);
   }
   const search = page.getByRole("searchbox");
   const entries = page.locator(".paper-list li:visible");
   const name = "The University of Hong Kong";
   await page.locator('[data-institution="' + name + '"]').click();
   await expect(search).toHaveValue(name);
-  await expect(entries).toHaveCount(works.filter(w => w.institution === name).length);
+  const matches = works.filter(w => w.usage !== "cited" && (w.institution === name || w.coAffiliations?.includes(name)));
+  await expect(entries).toHaveCount(matches.length);
   await expect(entries.first()).toBeInViewport();
   await page.locator("button[data-usage=evaluated]").click();
-  await expect(entries).toHaveCount(works.filter(w => w.institution === name && w.usage === "evaluated").length);
+  await expect(entries).toHaveCount(matches.filter(w => w.usage === "evaluated").length);
   await search.fill("Ego2Dex");
   await expect(entries).toHaveCount(1);
   await expect(entries).toContainText("Fudan University");
@@ -225,4 +234,54 @@ test("research marks decode locally, including the fallback for unverified ident
       expect(await page.locator(".work-mark img").count()).toBeGreaterThanOrEqual(75);
     }
   }
+});
+
+test("institution preview, filters and grouped company links", async ({ page }) => {
+  await page.goto(directory);
+  const map = page.locator(".affiliations");
+  const logos = map.locator(".institution-logos a:visible");
+  await map.getByRole("button", { name: "Show all 60 institutions" }).click();
+  await expect(logos).toHaveCount(60);
+  await map.getByRole("button", { name: "Show fewer institutions" }).click();
+  await expect(logos).toHaveCount(12);
+  await map.getByRole("button", { name: "Industry 18" }).click();
+  await expect(logos).toHaveCount(18);
+  await expect(map.getByRole("button", { name: "Oceania 0" })).toBeDisabled();
+  await map.getByRole("button", { name: "Asia 16" }).click();
+  await map.locator('[data-institution="Linkerbot"]').click();
+  await expect(page.locator("#works li:visible")).toHaveCount(2);
+  await expect(page.locator("#works li:visible .work-institution")).toHaveText(["Linkerbot EvoLabs", "Linkerbot"]);
+});
+
+test("SenseTime is discoverable under the organization, Chinese name and project", async ({ page }) => {
+  await page.goto(directory);
+  await page.locator('[data-institution="SenseTime"]').click();
+  const result = page.locator("#works li:visible");
+  for (const alias of ["SenseTime", "商汤", "SenseNova-RoboRSI", "Team SenseNova"]) {
+    await page.getByRole("searchbox").fill(alias);
+    await expect(result).toHaveCount(1);
+    await expect(result).toHaveAttribute("data-usage", "evaluated");
+    await expect(result.locator("a")).toHaveAttribute("href", "https://arxiv.org/abs/2610.22471v3");
+    await expect(result.locator(".work-institution")).toHaveText("SenseTime");
+  }
+});
+
+test("coauthor filters keep the first credit and exclude citation-only works", async ({ page }) => {
+  await page.goto(directory);
+  const results = page.locator("#works li:visible");
+  await page.locator('[data-institution="NVIDIA"]').click();
+  await expect(results.locator(".work-institution")).toHaveText([
+    "The University of Texas at Dallas", "Peking University", "Harvard University"
+  ]);
+  await page.getByRole("searchbox").fill("英伟达");
+  await expect(results).toHaveCount(3);
+  await page.locator('[data-institution="University of California, Berkeley"]').click();
+  await expect(results).toHaveCount(2);
+  await expect(results.locator('[href*="2610.22496"]')).toHaveCount(1);
+  await page.locator("button[data-usage=cited]").click();
+  await expect(results).toHaveCount(0);
+  await page.locator('[data-institution="Alibaba Group"]').click();
+  await expect(results).toHaveCount(1);
+  await expect(results).toHaveAttribute("data-usage", "derived");
+  await expect(results).toContainText("EgoGenesis");
 });

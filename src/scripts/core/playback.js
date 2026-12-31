@@ -2,7 +2,7 @@ import { allowAutoplay } from "./media.js";
 
 export function initVideos() {
   const film = document.querySelector("[data-film]");
-  const videos = document.querySelectorAll("video:not([data-intro-video], [data-film] video)");
+  const videos = document.querySelectorAll("video:not([data-comparison], [data-year-clip], [data-intro-video], [data-film] video)");
   const manualPlayback = !allowAutoplay() || !("IntersectionObserver" in window);
 
   let active;
@@ -16,7 +16,7 @@ export function initVideos() {
   // Include the intro and manually started films in the same playback policy.
   document.addEventListener("play", event => {
     const video = event.target;
-    if (!(video instanceof HTMLVideoElement) || video.paused) return;
+    if (!(video instanceof HTMLVideoElement) || video.paused || video.matches("[data-year-clip], [data-comparison]")) return;
     cancelStart();
     if (active && active !== video) active.pause();
     active = video;

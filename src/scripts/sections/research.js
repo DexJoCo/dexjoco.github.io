@@ -9,6 +9,8 @@ export function initResearch() {
   const input = tools.querySelector("input");
   const more = section.querySelector(".paper-toggle");
   const status = section.querySelector("[role=status]");
+  const summary = status.parentElement;
+  const clear = summary.querySelector("button");
   const empty = section.querySelector(".paper-empty");
   const preview = 5;
   let expanded = true;
@@ -18,25 +20,49 @@ export function initResearch() {
   // Include method names and coauthors omitted from the short credit.
   const normalize = value => value.toLowerCase().normalize("NFKD")
     .replace(/π/g, "pi").replace(/[^\p{L}\p{N}]/gu, "");
-  const entries = [...section.querySelectorAll(".paper-list li")].map(row => ({
-    row, institution: row.querySelector(".work-institution")?.textContent.trim(),
+  const list = section.querySelector(".paper-list");
+  const entries = [...list.children].map(row => ({
+    title: normalize(row.querySelector("h3").textContent),
+    row, groups: row.dataset.groups.split("|"),
     keywords: normalize(row.dataset.keywords + row.textContent)
   }));
 
+  let ordered = entries;
+  let promoted;
   function render() {
     const terms = input.value.split(/\s+/).map(normalize).filter(Boolean);
+    // A full title can also be mentioned in another project's summary.
+    const query = terms.join("");
+    const exact = !institution && query
+      ? entries.find(entry => query.startsWith(entry.title) && terms.every(term => entry.keywords.includes(term)))
+      : undefined;
+    if (promoted !== exact) {
+      if (promoted) {
+        const next = entries[entries.indexOf(promoted) + 1];
+        list.insertBefore(promoted.row, next?.row || null);
+      }
+      if (exact) list.prepend(exact.row);
+      ordered = exact ? [exact, ...entries.filter(entry => entry !== exact)] : entries;
+      promoted = exact;
+    }
+    const totals = { all: 0, evaluated: 0, derived: 0, cited: 0 };
     let count = 0;
     let firstExtra;
-    for (const entry of entries) {
-      const { row, keywords } = entry;
-      const match = (category === "all" || category === row.dataset.usage)
-        && (institution ? entry.institution === institution : terms.every(term => keywords.includes(term)));
+    for (const { row, groups, keywords } of ordered) {
+      const included = !institution || groups.includes(institution);
+      if (included) {
+        totals.all++;
+        totals[row.dataset.usage]++;
+      }
+      const match = included && (category === "all" || category === row.dataset.usage)
+        && (institution || terms.every(term => keywords.includes(term)));
       if (match && count === preview) firstExtra = row;
       row.hidden = !match || (!expanded && count >= preview);
       if (match) count++;
     }
     for (const button of filters) {
       button.setAttribute("aria-pressed", String(category === button.dataset.usage));
+      button.querySelector("span").textContent = totals[button.dataset.usage];
     }
     collapse.hidden = !expanded || count <= preview;
     more.hidden = count <= preview;
@@ -46,6 +72,9 @@ export function initResearch() {
     status.textContent = !expanded && count > preview
       ? `Showing ${preview} of ${count} works`
       : count + (count === 1 ? " work" : " works");
+    summary.classList.toggle("sr-only", !institution);
+    clear.hidden = !institution;
+    if (institution) status.textContent += " involving " + institution;
     return firstExtra;
   }
 
@@ -58,22 +87,40 @@ export function initResearch() {
     render();
   }
 
-  // Without JavaScript each mark links to the first qualifying work.
-  for (const link of section.querySelectorAll("[data-institution]")) {
+  const links = [...section.querySelectorAll("[data-institution]")];
+  function selectInstitution(link) {
+    category = "all";
+    institution = link.dataset.institution;
+    input.value = institution;
+    expanded = true;
+    render();
+    works.focus({ preventScroll: true });
+    works.scrollIntoView({ behavior: "instant" });
+  }
+  function clearInstitution() {
+    if (institution && location.hash.startsWith("#institution-")) {
+      history.replaceState(history.state, "", "#works");
+    }
+    institution = "";
+  }
+  function followInstitution() {
+    const link = links.find(item => item.hash === location.hash);
+    if (link) selectInstitution(link);
+    else if (institution) reset();
+    else render();
+  }
+  for (const link of links) {
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      category = "all";
-      institution = link.dataset.institution;
-      input.value = institution;
-      filter();
-      works.focus({ preventScroll: true });
-      works.scrollIntoView({ behavior: "instant" });
+      history.replaceState(history.state, "", link.hash);
+      selectInstitution(link);
     });
   }
+  window.addEventListener("hashchange", followInstitution);
 
   input.addEventListener("input", () => {
-    institution = "";
+    clearInstitution();
     filter();
   });
   for (const button of filters) {
@@ -85,14 +132,17 @@ export function initResearch() {
   function reset() {
     category = "all";
     input.value = "";
-    institution = "";
+    clearInstitution();
     expanded = true;
     render();
   }
-  empty.querySelector("button").addEventListener("click", () => {
+  function clearFilters() {
     reset();
-    input.focus();
-  });
+    input.focus({ preventScroll: true });
+    works.scrollIntoView({ behavior: "instant" });
+  }
+  clear.addEventListener("click", clearFilters);
+  empty.querySelector("button").addEventListener("click", clearFilters);
   function collapseList() {
     expanded = false;
     render();
@@ -108,5 +158,5 @@ export function initResearch() {
     firstExtra.querySelector("a").focus();
   });
   tools.hidden = false;
-  render();
+  followInstitution();
 }

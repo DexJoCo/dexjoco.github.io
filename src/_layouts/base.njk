@@ -17,16 +17,16 @@
   <meta property="og:url" content="{{ site.url | escape }}{% if permalink %}{{ permalink }}{% endif %}">
   <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ (description or site.description) | escape }}">
-  <meta property="og:image" content="{{ site.url | escape }}{{ site.preview | escape }}">
+  <meta property="og:image" content="{{ site.url | escape }}{{ (preview or site.preview) | escape }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="{{ site.previewAlt | escape }}">
+  <meta property="og:image:alt" content="{{ (previewAlt or site.previewAlt) | escape }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ title | escape }}">
   <meta name="twitter:description" content="{{ (description or site.description) | escape }}">
-  <meta name="twitter:image" content="{{ site.url | escape }}{{ site.preview | escape }}">
-  <meta name="twitter:image:alt" content="{{ site.previewAlt | escape }}">
+  <meta name="twitter:image" content="{{ site.url | escape }}{{ (preview or site.preview) | escape }}">
+  <meta name="twitter:image:alt" content="{{ (previewAlt or site.previewAlt) | escape }}">
   <link rel="icon" href="assets/image/icon/dexjoco_mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/image/icon/DexJoCo_logo_D_v1.0_tpbg.png">

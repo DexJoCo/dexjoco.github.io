@@ -1,3 +1,5 @@
+import { initInstitutions } from "./components/institutions.js";
+import { initReview } from "./sections/review.js";
 import { initNotes } from "./components/notes.js";
 import { initIntro } from "./sections/intro.js";
 import { initFilm } from "./sections/film.js";
@@ -27,6 +29,7 @@ initContact();
 initGeneration();
 initDomains();
 initResearch();
+initInstitutions();
 initPlayer();
 initVideos();
 initNavigation();
@@ -34,3 +37,4 @@ initNotes();
 initCarousels();
 initCitation();
 initCommunity();
+initReview();

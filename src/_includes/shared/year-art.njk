@@ -1,0 +1,18 @@
+<div class="year-art" aria-hidden="true">
+  <svg width="0" height="0" class="symbols">
+    <defs>
+      <clipPath id="year-digits" clipPathUnits="objectBoundingBox">
+          {% for offset in [0, 500] %}
+          <path transform="scale(.001 .003125) translate({{ offset }} 0)" d="M3 106C3 39 48 0 119 0C186 0 228 36 228 96C228 148 194 176 143 216L105 246H231V315H3V257L103 171C137 142 150 126 150 102C150 81 138 67 116 67C93 67 81 84 81 106Z"/>
+          {% endfor %}
+          <path transform="scale(.001 .003125)" clip-rule="evenodd" d="M366 0Q490 0 490 160T366 320T242 160T366 0ZM366 69Q322 69 322 160T366 251T410 160T366 69Z"/>
+          <path transform="scale(.001 .003125)" clip-rule="evenodd" d="M992 92H915C911 74 899 64 879 64C844 64 828 95 827 141C843 123 866 110 899 110C956 110 998 150 998 211C998 275 948 320 880 320C793 320 749 265 749 165C749 57 795 0 881 0C945 0 985 38 992 92ZM877 171A42 42 0 1 0 877 255A42 42 0 1 0 877 171Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+  {% for id in ["card_swiping", "hammer_nail", "unlock_phone", "pipette_transfer"] %}
+  <span><img src="assets/image/video-posters/dexjoco2/{{ id }}_ego_tactile_960x1080.webp" alt="">{% if id == "hammer_nail" %}
+    <video muted playsinline preload="none" tabindex="-1" data-year-clip src="assets/video/dexjoco2/hammer_nail_ego_tactile_960x1080.mp4" hidden></video>
+  {% endif %}</span>
+  {% endfor %}
+</div>

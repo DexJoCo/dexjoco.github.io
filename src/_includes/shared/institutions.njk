@@ -1,0 +1,54 @@
+{% set directory = sectionPage == "research" %}
+{% set places = research.affiliations if directory else research.reviewAffiliations %}
+<section class="affiliations" aria-labelledby="affiliations-title">
+  <div class="institution-world">
+    <div>
+      {% if directory %}
+      <h2 id="affiliations-title">Research teams working with DexJoCo</h2>
+      {% else %}
+      <h3 id="affiliations-title">Research teams working with DexJoCo</h3>
+      {% endif %}
+      <p>Researchers from <strong>{{ places.length }} selected institutions</strong> contributed to work that evaluated or extended DexJoCo. Select a logo to see all related evaluations and extensions, including coauthored studies.</p>
+      <div class="institution-filters" hidden>
+        <div role="group" aria-label="Filter by region" data-filter="region">
+          <button type="button" data-value="" aria-pressed="true">World <b></b></button>
+          {% for region in research.regions %}
+          <button type="button" data-value="{{ region.name }}" data-lat="{{ region.lat }}" data-lon="{{ region.lon }}" data-zoom="{{ region.zoom }}" aria-pressed="false">{{ region.name }} <b></b></button>
+          {% endfor %}
+        </div>
+        <div role="group" aria-label="Filter by sector" data-filter="sector">
+          <button type="button" data-value="" aria-pressed="true">All sectors <b></b></button>
+          {% for sector in research.sectors %}
+          <button type="button" data-value="{{ sector }}" aria-pressed="false">{{ sector }} <b></b></button>
+          {% endfor %}
+        </div>
+        <span class="sr-only" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="institution-map" aria-hidden="true">
+      <div class="institution-land">
+        <img src="assets/image/2026/land.svg" loading="lazy" alt="">
+        {% for place in places %}
+        <i style="left:{{ (180 + place.lon) / 360 * 100 }}%;top:{{ (85 - place.lat) / 145 * 100 }}%"></i>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="institution-logos" id="institution-logos">
+    {% for place in places %}
+    <a data-region="{{ place.region }}" data-sector="{{ place.sector }}"
+       href="{% if not directory %}research.html{% endif %}#{{ place.anchor }}" data-institution="{{ place.institution | escape }}"
+       {% if not directory and place.poster %}data-poster-logo{% endif %}
+       aria-label="View research involving {{ place.institution | escape }}"
+       title="{{ place.institution | escape }} · {{ place.city | escape }} · {{ place.count }} {{ 'work' if place.count == 1 else 'works' }}">
+      <img loading="lazy" src="assets/image/research/{{ place.logo }}" width="40" height="40" alt="">{{ place.short | escape }}
+    </a>
+    {% endfor %}
+  </div>
+  {% if directory %}
+  <button type="button" class="institution-more text-link" aria-expanded="false" aria-controls="institution-logos" hidden>
+    <span>Show all {{ places.length }} institutions</span><span>Show fewer institutions</span>
+    <svg class="arrow" aria-hidden="true"><use href="#down"/></svg>
+  </button>
+  {% endif %}
+</section>

@@ -49,7 +49,7 @@ function visit(node, ids, links) {
   for (const child of node.content?.childNodes ?? node.childNodes ?? []) visit(child, ids, links);
 }
 
-for (const file of ["index.html", "dexjoco.html", "research.html"]) {
+for (const file of ["index.html", "dexjoco.html", "research.html", "2026.html"]) {
   const ids = new Set();
   const links = new Set();
   visit(parse(readFileSync("dist/" + file, "utf8")), ids, links);

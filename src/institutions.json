@@ -1,0 +1,659 @@
+{
+  "regions": [
+    {
+      "name": "North America",
+      "lon": -96,
+      "lat": 40,
+      "zoom": 4
+    },
+    {
+      "name": "Europe",
+      "lon": 1,
+      "lat": 50,
+      "zoom": 8
+    },
+    {
+      "name": "Asia",
+      "lon": 116,
+      "lat": 24,
+      "zoom": 2.7
+    },
+    {
+      "name": "Oceania",
+      "lon": 143,
+      "lat": -31,
+      "zoom": 3
+    }
+  ],
+  "places": [
+    {
+      "institution": "Massachusetts Institute of Technology",
+      "short": "MIT",
+      "sector": "Universities",
+      "city": "Cambridge",
+      "lat": 42.36,
+      "lon": -71.09,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2610.25632v1",
+      "poster": true
+    },
+    {
+      "institution": "Stanford University",
+      "short": "Stanford",
+      "sector": "Universities",
+      "city": "Stanford",
+      "lat": 37.43,
+      "lon": -122.17,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2610.25632v1",
+      "keywords": "斯坦福大学"
+    },
+    {
+      "institution": "University of California, Berkeley",
+      "short": "UC Berkeley",
+      "sector": "Universities",
+      "city": "Berkeley",
+      "lat": 37.87,
+      "lon": -122.26,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2610.22496v1",
+      "keywords": "加州大学伯克利分校"
+    },
+    {
+      "institution": "Harvard University",
+      "short": "Harvard",
+      "sector": "Universities",
+      "city": "Cambridge",
+      "lat": 42.38,
+      "lon": -71.12,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2610.22496v1"
+    },
+    {
+      "institution": "Carnegie Mellon University",
+      "short": "CMU",
+      "sector": "Universities",
+      "city": "Pittsburgh",
+      "lat": 40.44,
+      "lon": -79.94,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2611.26613v1",
+      "poster": true
+    },
+    {
+      "institution": "NVIDIA",
+      "short": "NVIDIA",
+      "sector": "Industry",
+      "city": "Santa Clara",
+      "lat": 37.37,
+      "lon": -121.96,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2611.33144v2",
+      "keywords": "英伟达"
+    },
+    {
+      "institution": "Tsinghua University",
+      "short": "Tsinghua",
+      "sector": "Universities",
+      "city": "Beijing",
+      "lat": 40,
+      "lon": 116.33,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.26765v1"
+    },
+    {
+      "institution": "Peking University",
+      "short": "PKU",
+      "sector": "Universities",
+      "city": "Beijing",
+      "lat": 39.99,
+      "lon": 116.31,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2611.33144v2",
+      "poster": true
+    },
+    {
+      "institution": "The University of Hong Kong",
+      "short": "HKU",
+      "sector": "Universities",
+      "city": "Hong Kong",
+      "lat": 22.28,
+      "lon": 114.14,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.46251v1",
+      "poster": true
+    },
+    {
+      "institution": "SenseTime",
+      "short": "SenseTime",
+      "sector": "Industry",
+      "city": "Shanghai",
+      "lat": 31.18,
+      "lon": 121.4,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.22471v3"
+    },
+    {
+      "institution": "Alibaba Group",
+      "short": "Alibaba",
+      "sector": "Industry",
+      "city": "Hangzhou",
+      "lat": 30.28,
+      "lon": 120.02,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2607.28243v1",
+      "keywords": "阿里巴巴 阿里集团"
+    },
+    {
+      "institution": "National University of Singapore",
+      "short": "NUS",
+      "sector": "Universities",
+      "city": "Singapore",
+      "lat": 1.3,
+      "lon": 103.77,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.10606v2",
+      "poster": true
+    },
+    {
+      "institution": "Princeton University",
+      "short": "Princeton",
+      "sector": "Universities",
+      "city": "Princeton",
+      "lat": 40.34,
+      "lon": -74.65,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2610.25632v1"
+    },
+    {
+      "institution": "University of Pennsylvania",
+      "short": "Penn",
+      "sector": "Universities",
+      "city": "Philadelphia",
+      "lat": 39.95,
+      "lon": -75.19,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2612.10606v2",
+      "keywords": "UPenn"
+    },
+    {
+      "institution": "Cornell University",
+      "short": "Cornell",
+      "sector": "Universities",
+      "city": "Ithaca",
+      "lat": 42.45,
+      "lon": -76.48,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2610.29716v1"
+    },
+    {
+      "institution": "Imperial College London",
+      "short": "Imperial",
+      "sector": "Universities",
+      "city": "London",
+      "lat": 51.5,
+      "lon": -0.17,
+      "region": "Europe",
+      "review2026": "https://arxiv.org/abs/2612.30343v2",
+      "poster": true
+    },
+    {
+      "institution": "EPFL",
+      "short": "EPFL",
+      "sector": "Universities",
+      "city": "Lausanne",
+      "lat": 46.52,
+      "lon": 6.57,
+      "region": "Europe",
+      "review2026": "https://arxiv.org/abs/2611.32654v2",
+      "keywords": "École polytechnique fédérale de Lausanne"
+    },
+    {
+      "institution": "University of Chicago",
+      "short": "UChicago",
+      "sector": "Universities",
+      "city": "Chicago",
+      "lat": 41.79,
+      "lon": -87.6,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2611.33144v2"
+    },
+    {
+      "institution": "Technical University of Munich",
+      "short": "TUM",
+      "sector": "Universities",
+      "city": "Munich",
+      "lat": 48.15,
+      "lon": 11.57,
+      "region": "Europe",
+      "review2026": "https://arxiv.org/abs/2602.05513v4"
+    },
+    {
+      "institution": "Bosch Research North America",
+      "short": "Bosch",
+      "sector": "Industry",
+      "city": "Pittsburgh",
+      "lat": 40.45,
+      "lon": -79.95,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2611.26613v1",
+      "keywords": "博世 Bosch Center for Artificial Intelligence"
+    },
+    {
+      "institution": "JD Explore Academy",
+      "short": "JD Explore",
+      "sector": "Industry",
+      "city": "Beijing",
+      "lat": 39.79,
+      "lon": 116.56,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.08770v2",
+      "keywords": "京东探索研究院 JD.com"
+    },
+    {
+      "institution": "Beijing Academy of Artificial Intelligence",
+      "short": "BAAI",
+      "sector": "Research institutes",
+      "city": "Beijing",
+      "lat": 40.01,
+      "lon": 116.32,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2602.05513v4",
+      "keywords": "智源 北京智源人工智能研究院"
+    },
+    {
+      "institution": "Horizon Robotics",
+      "short": "Horizon",
+      "sector": "Industry",
+      "city": "Beijing",
+      "lat": 39.9,
+      "lon": 116.41,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.24933v1"
+    },
+    {
+      "institution": "Li Auto",
+      "short": "Li Auto",
+      "sector": "Industry",
+      "city": "Beijing",
+      "lat": 39.9,
+      "lon": 116.41,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2609.21449v2"
+    },
+    {
+      "institution": "KAIST",
+      "short": "KAIST",
+      "sector": "Universities",
+      "city": "Daejeon",
+      "lat": 36.37,
+      "lon": 127.36,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.01035v1",
+      "poster": true
+    },
+    {
+      "institution": "Shanghai Jiao Tong University",
+      "short": "SJTU",
+      "sector": "Universities",
+      "city": "Shanghai",
+      "lat": 31.03,
+      "lon": 121.43,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.19753v1"
+    },
+    {
+      "institution": "Fudan University",
+      "short": "Fudan",
+      "sector": "Universities",
+      "city": "Shanghai",
+      "lat": 31.3,
+      "lon": 121.5,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.39252v1",
+      "poster": true
+    },
+    {
+      "institution": "Zhejiang University",
+      "short": "Zhejiang",
+      "sector": "Universities",
+      "city": "Hangzhou",
+      "lat": 30.31,
+      "lon": 120.08,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.34384v1"
+    },
+    {
+      "institution": "Inria",
+      "short": "Inria",
+      "sector": "Research institutes",
+      "city": "Le Chesnay-Rocquencourt",
+      "lat": 48.84,
+      "lon": 2.1,
+      "region": "Europe",
+      "review2026": "https://arxiv.org/abs/2611.31535v1"
+    },
+    {
+      "institution": "Robbyant",
+      "short": "Robbyant",
+      "sector": "Industry",
+      "city": "Shanghai",
+      "lat": 31.23,
+      "lon": 121.47,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.39252v1",
+      "keywords": "灵波科技 蚂蚁灵波"
+    },
+    {
+      "institution": "Sharpa Robotics",
+      "short": "Sharpa",
+      "sector": "Industry",
+      "city": "Shanghai",
+      "lat": 31.23,
+      "lon": 121.47,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.35449v2"
+    },
+    {
+      "institution": "Galbot",
+      "short": "Galbot",
+      "sector": "Industry",
+      "city": "Beijing",
+      "lat": 39.98,
+      "lon": 116.32,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2609.38537v1"
+    },
+    {
+      "institution": "University of Washington",
+      "short": "UW",
+      "sector": "Universities",
+      "city": "Seattle",
+      "lat": 47.65,
+      "lon": -122.31,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2612.38661v1",
+      "poster": true
+    },
+    {
+      "institution": "University of California, San Diego",
+      "short": "UC San Diego",
+      "sector": "Universities",
+      "city": "San Diego",
+      "lat": 32.88,
+      "lon": -117.24,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2612.06259v1",
+      "poster": true
+    },
+    {
+      "institution": "Northwestern University",
+      "short": "Northwestern",
+      "sector": "Universities",
+      "city": "Evanston",
+      "lat": 42.06,
+      "lon": -87.68,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2611.12177v1"
+    },
+    {
+      "institution": "The Hong Kong University of Science and Technology",
+      "short": "HKUST",
+      "sector": "Universities",
+      "city": "Hong Kong",
+      "lat": 22.34,
+      "lon": 114.27,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.08995v1"
+    },
+    {
+      "institution": "The Chinese University of Hong Kong",
+      "short": "CUHK",
+      "sector": "Universities",
+      "city": "Hong Kong",
+      "lat": 22.42,
+      "lon": 114.21,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.32395v1"
+    },
+    {
+      "institution": "The University of Sydney",
+      "short": "Sydney",
+      "sector": "Universities",
+      "city": "Sydney",
+      "lat": -33.89,
+      "lon": 151.19,
+      "region": "Oceania",
+      "review2026": "https://arxiv.org/abs/2612.12561v1",
+      "poster": true
+    },
+    {
+      "institution": "University of Science and Technology of China",
+      "short": "USTC",
+      "sector": "Universities",
+      "city": "Hefei",
+      "lat": 31.82,
+      "lon": 117.27,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.34092v1"
+    },
+    {
+      "institution": "Nanjing University",
+      "short": "Nanjing",
+      "sector": "Universities",
+      "city": "Nanjing",
+      "lat": 32.06,
+      "lon": 118.78,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.20857v1"
+    },
+    {
+      "institution": "Shanghai AI Laboratory",
+      "short": "Shanghai AI Lab",
+      "sector": "Research institutes",
+      "city": "Shanghai",
+      "lat": 31.19,
+      "lon": 121.47,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.02556v2"
+    },
+    {
+      "institution": "Institute of Computing Technology, Chinese Academy of Sciences",
+      "short": "ICT, CAS",
+      "sector": "Research institutes",
+      "city": "Beijing",
+      "lat": 39.98,
+      "lon": 116.32,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2611.30477v1"
+    },
+    {
+      "institution": "UBTECH",
+      "short": "UBTECH",
+      "sector": "Industry",
+      "city": "Shenzhen",
+      "lat": 22.55,
+      "lon": 113.93,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.18668v4"
+    },
+    {
+      "institution": "Linkerbot",
+      "short": "Linkerbot",
+      "sector": "Industry",
+      "city": "Beijing",
+      "lat": 39.9,
+      "lon": 116.41,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.25986v1",
+      "aliases": [
+        "Linkerbot EvoLabs"
+      ]
+    },
+    {
+      "institution": "Harbin Institute of Technology",
+      "short": "HIT",
+      "sector": "Universities",
+      "city": "Harbin",
+      "lat": 45.75,
+      "lon": 126.63,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2609.37398v1"
+    },
+    {
+      "institution": "Beihang University",
+      "short": "Beihang",
+      "sector": "Universities",
+      "city": "Beijing",
+      "lat": 39.98,
+      "lon": 116.35,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.41909v1"
+    },
+    {
+      "institution": "Harbin Institute of Technology, Shenzhen",
+      "short": "HIT Shenzhen",
+      "sector": "Universities",
+      "city": "Shenzhen",
+      "lat": 22.59,
+      "lon": 113.97,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.09653v1"
+    },
+    {
+      "institution": "POSTECH",
+      "short": "POSTECH",
+      "sector": "Universities",
+      "city": "Pohang",
+      "lat": 36.01,
+      "lon": 129.32,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.02840v1"
+    },
+    {
+      "institution": "The University of Texas at Dallas",
+      "short": "UT Dallas",
+      "sector": "Universities",
+      "city": "Richardson",
+      "lat": 32.99,
+      "lon": -96.75,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2612.17667v1"
+    },
+    {
+      "institution": "Tianjin University",
+      "short": "Tianjin",
+      "sector": "Universities",
+      "city": "Tianjin",
+      "lat": 39.11,
+      "lon": 117.17,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.37438v2"
+    },
+    {
+      "institution": "Sun Yat-sen University",
+      "short": "SYSU",
+      "sector": "Universities",
+      "city": "Guangzhou",
+      "lat": 23.1,
+      "lon": 113.3,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.13212v2"
+    },
+    {
+      "institution": "Huazhong University of Science and Technology",
+      "short": "HUST",
+      "sector": "Universities",
+      "city": "Wuhan",
+      "lat": 30.51,
+      "lon": 114.42,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.34453v1"
+    },
+    {
+      "institution": "University of Electronic Science and Technology of China",
+      "short": "UESTC",
+      "sector": "Universities",
+      "city": "Chengdu",
+      "lat": 30.75,
+      "lon": 103.93,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.03278v2",
+      "poster": true
+    },
+    {
+      "institution": "XYZ Embodied AI",
+      "short": "XYZ Embodied AI",
+      "sector": "Industry",
+      "city": "Beijing",
+      "lat": 39.98,
+      "lon": 116.32,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2602.05513v4"
+    },
+    {
+      "institution": "University of North Carolina at Chapel Hill",
+      "short": "UNC",
+      "sector": "Universities",
+      "city": "Chapel Hill",
+      "lat": 35.91,
+      "lon": -79.05,
+      "region": "North America",
+      "review2026": "https://arxiv.org/abs/2611.12177v1"
+    },
+    {
+      "institution": "RLWRLD",
+      "short": "RLWRLD",
+      "sector": "Industry",
+      "city": "Seoul",
+      "lat": 37.5,
+      "lon": 127.04,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.25961v2"
+    },
+    {
+      "institution": "INFIFORCE",
+      "short": "INFIFORCE",
+      "sector": "Industry",
+      "city": "Hangzhou",
+      "lat": 30.29,
+      "lon": 120.01,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.46251v1",
+      "keywords": "原力无限"
+    },
+    {
+      "institution": "Phanes AI",
+      "short": "PHANES AI",
+      "sector": "Industry",
+      "city": "Shanghai",
+      "lat": 31.23,
+      "lon": 121.47,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2612.09653v1",
+      "keywords": "破晓晨曦"
+    },
+    {
+      "institution": "Yinwang Intelligent Technology",
+      "short": "Yinwang",
+      "sector": "Industry",
+      "city": "Shenzhen",
+      "lat": 22.7,
+      "lon": 114.04,
+      "region": "Asia",
+      "review2026": "https://arxiv.org/abs/2610.13212v2",
+      "keywords": "引望"
+    },
+    {
+      "institution": "COCOMatrix",
+      "short": "COCOMatrix",
+      "sector": "Industry",
+      "city": "Shanghai",
+      "lat": 31.23,
+      "lon": 121.47,
+      "region": "Asia",
+      "review2026": "https://yuankjing.github.io/Drill-project-page/",
+      "keywords": "可可矩阵"
+    }
+  ]
+}

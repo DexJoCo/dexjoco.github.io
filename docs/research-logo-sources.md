@@ -4,6 +4,23 @@ The directory uses these marks to identify author affiliations, projects and tea
 
 | Local file | Source |
 | --- | --- |
+| [benchflow.png](../assets/image/research/benchflow.png) | [github.com](<https://github.com/benchflow-ai.png?size=100>) |
+| [stanford.ico](../assets/image/research/stanford.ico) | [www.stanford.edu](<https://www.stanford.edu/favicon.ico>) |
+| [nvidia.ico](../assets/image/research/nvidia.ico) | [www.nvidia.com](<https://www.nvidia.com/favicon.ico>) |
+| [alibaba.jpeg](../assets/image/research/alibaba.jpeg) | [static.alibabagroup.com](<https://static.alibabagroup.com/static/favicon.ico>) |
+| [princeton.ico](../assets/image/research/princeton.ico) | [www.princeton.edu](<https://www.princeton.edu/favicon.ico>) |
+| [upenn.ico](../assets/image/research/upenn.ico) | [www.upenn.edu](<https://www.upenn.edu/themes/custom/penn_global/assets/img/simplified-shield.ico>) |
+| [uchicago.ico](../assets/image/research/uchicago.ico) | [www.uchicago.edu](<https://www.uchicago.edu/dist/intranet/favicon.ico>) |
+| [epfl.ico](../assets/image/research/epfl.ico) | [www.epfl.ch](<https://www.epfl.ch/favicon.ico>) |
+| [tum.ico](../assets/image/research/tum.ico) | [www.tum.de](<https://www.tum.de/favicon.ico>) |
+| [baai.png](../assets/image/research/baai.png) | [www.baai.ac.cn](<https://www.baai.ac.cn/Upfile/File/2025-02-26/c843bcbb-5278-418d-bda6-f199bd9797f9..png>) |
+| [jd.ico](../assets/image/research/jd.ico) | [www.jd.com](<https://www.jd.com/favicon.ico>) |
+| [bosch.ico](../assets/image/research/bosch.ico) | [www.bosch.us](<https://www.bosch.us/media/tech/tech_images/favicon.ico>) |
+| [robbyant.ico](../assets/image/research/robbyant.ico) | [mdn.alipayobjects.com](<https://mdn.alipayobjects.com/huamei_u94ywh/afts/img/xEyrTpmj4LUAAAAAQEAAAAgADkxfAQFr/original>) |
+| [rlwrld.webp](../assets/image/research/rlwrld.webp) | [www.rlwrld.ai](<https://www.rlwrld.ai/uploads/meta/69eabef4e838e4.34557471.png>) |
+| [infiforce.ico](../assets/image/research/infiforce.ico) | [elu-static.oss-cn-hangzhou.aliyuncs.com](<https://elu-static.oss-cn-hangzhou.aliyuncs.com/infiforce-website/favicon.ico>) |
+| [yinwang.png](../assets/image/research/yinwang.png) | [www.yinwang.com](<https://www.yinwang.com/favicon.ico>) |
+| [cocomatrix.png](../assets/image/research/cocomatrix.png) | [github.com](<https://github.com/CoCoMatrix.png?size=100>) |
 | [ace.svg](../assets/image/research/ace.svg) | [www.acerobotics.com](<https://www.acerobotics.com/en/images/logo.svg>) |
 | [beihang.svg](../assets/image/research/beihang.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/en/f/f4/Beihang_University_logo.svg>) |
 | [berkeley.png](../assets/image/research/berkeley.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Seal_of_University_of_California%2C_Berkeley.svg/250px-Seal_of_University_of_California%2C_Berkeley.svg.png>) |
@@ -39,6 +56,7 @@ The directory uses these marks to identify author affiliations, projects and tea
 | [primotion.svg](../assets/image/research/primotion.svg) | [primotion-ai.github.io](<https://primotion-ai.github.io/Paidex/assets/figures/mark.svg>) |
 | [pyrua-dex.svg](../assets/image/research/pyrua-dex.svg) | [vme0522.github.io](<https://vme0522.github.io/PyRUA-Dex/static/images/favicon.svg?v=3>) |
 | [rlinf.svg](../assets/image/research/rlinf.svg) | [raw.githubusercontent.com](<https://raw.githubusercontent.com/RLinf/RLinf/main/docs/source-en/_static/svg/logo.svg>) |
+| [sensetime.png](../assets/image/research/sensetime.png) | [SenseTime](<https://oss.sensetime.com/strapi/uploads/logo_835f19fe4e.png>) |
 | [sensenova.png](../assets/image/research/sensenova.png) | [www.sensenova.ai](<https://www.sensenova.ai/icon.png>) |
 | [shanghai-ai.png](../assets/image/research/shanghai-ai.png) | [www.shlab.org.cn](<http://www.shlab.org.cn/static/asset/img/share-logo.png>) |
 | [sharpa.jpeg](../assets/image/research/sharpa.jpeg) | [www.sharpa.com](<https://www.sharpa.com/cdn/shop/files/favicon.jpg>) |
