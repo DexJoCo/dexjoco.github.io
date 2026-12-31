@@ -76,3 +76,20 @@ figcaption { text-align: center; }
   .robot-grid, .vision-strip { column-gap: 12px; row-gap: 18px; }
   .vision-card h3, figcaption { font-size: 17px; margin-top: 12px; }
 }
+
+.benchmark-intro .actions { gap: 8px clamp(13px, 1.4vw, 24px); }
+.benchmark-intro .action { padding-inline: 20px; }
+@media (min-width: 801px) and (max-width: 1399px), (max-width: 579px) {
+  .benchmark-intro .actions:has([href="dexjoco.html"]) {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    column-gap: 24px;
+    justify-content: start;
+  }
+  .benchmark-intro .actions .action[href="dexjoco.html"] { grid-column: 1 / -1; }
+}
+@media (max-width: 360px), (min-width: 801px) and (max-width: 900px) {
+  .benchmark-intro .actions { column-gap: 10px; }
+  .benchmark-intro .actions a { font-size: 14px; gap: 3px; }
+  .benchmark-intro .action { padding-inline: 12px; }
+}

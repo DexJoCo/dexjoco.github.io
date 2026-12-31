@@ -143,6 +143,7 @@
   {
     "arxiv": "2612.37438",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-12-22",
     "version_date": "2026-12-23",
     "label": "Roll-JEPA",
@@ -195,6 +196,7 @@
   {
     "arxiv": "2612.35449",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-12-21",
     "version_date": "2026-12-23",
     "label": "DexWLA",
@@ -328,6 +330,7 @@
   {
     "arxiv": "2612.30343",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-12-18",
     "version_date": "2026-12-21",
     "label": "Factored Q-Chunking",
@@ -447,6 +450,7 @@
   {
     "arxiv": "2612.24999",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-12-15",
     "version_date": "2026-12-17",
     "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
@@ -591,6 +595,7 @@
   {
     "arxiv": "2612.18668",
     "version": "v4",
+    "first_evidence_version": "v1",
     "submitted": "2026-12-11",
     "version_date": "2026-12-21",
     "label": "Thinker-RSI",
@@ -675,6 +680,7 @@
   {
     "arxiv": "2612.10606",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-12-07",
     "version_date": "2026-12-15",
     "label": "DexRUA-Zero",
@@ -766,6 +772,7 @@
   {
     "arxiv": "2612.08770",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-12-05",
     "version_date": "2026-12-12",
     "label": "TopoDex",
@@ -876,6 +883,7 @@
   {
     "arxiv": "2612.02556",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-12-01",
     "version_date": "2026-12-08",
     "label": "SageVLA-D0",
@@ -1014,6 +1022,7 @@
   {
     "arxiv": "2611.33144",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-11-24",
     "version_date": "2026-12-09",
     "label": "PyRUA-Dex",
@@ -1053,6 +1062,7 @@
   {
     "arxiv": "2611.32654",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-11-24",
     "version_date": "2026-12-01",
     "label": "DexWAC",
@@ -1253,6 +1263,7 @@
   {
     "arxiv": "2611.18359",
     "version": "v3",
+    "first_evidence_version": "v1",
     "submitted": "2026-11-13",
     "version_date": "2026-12-06",
     "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
@@ -1366,6 +1377,7 @@
   {
     "arxiv": "2611.11166",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-11-08",
     "version_date": "2026-11-10",
     "label": "DexForesight",
@@ -1413,6 +1425,7 @@
   {
     "arxiv": "2611.02629",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-11-02",
     "version_date": "2026-11-03",
     "title": "DexArena: A Unified Benchmark for Long-Horizon Dexterous Manipulation",
@@ -1536,6 +1549,7 @@
   {
     "arxiv": "2610.25961",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-10-19",
     "version_date": "2026-10-21",
     "label": "PaceVLA",
@@ -1597,6 +1611,7 @@
   {
     "arxiv": "2610.25459",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-10-18",
     "version_date": "2026-10-27",
     "title": "BiDex-100: A Comprehensive Benchmark for Bimanual Dexterous Manipulation Across 100+ Simulation Tasks",
@@ -1621,6 +1636,7 @@
   {
     "arxiv": "2610.23479",
     "version": "v4",
+    "first_evidence_version": "v4",
     "submitted": "2026-10-16",
     "version_date": "2026-12-17",
     "label": "HexaShell",
@@ -1695,6 +1711,7 @@
   {
     "arxiv": "2610.22471",
     "version": "v3",
+    "first_evidence_version": "v1",
     "submitted": "2026-10-15",
     "version_date": "2026-11-26",
     "label": "Team SenseNova · GPT-6-Astra",
@@ -1777,6 +1794,7 @@
   {
     "arxiv": "2610.22342",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-10-15",
     "version_date": "2026-12-22",
     "title": "Spark-0: Scaling Spatially Aligned Tactile Pretraining for Robot Dexterous Manipulation",
@@ -1817,6 +1835,7 @@
   {
     "arxiv": "2610.21180",
     "version": "v4",
+    "first_evidence_version": "v1",
     "submitted": "2026-10-15",
     "version_date": "2026-12-02",
     "title": "Evo-DexBench: Benchmarking Generalization across Related Tasks for Dexterous Manipulation",
@@ -1874,6 +1893,7 @@
   {
     "arxiv": "2610.13643",
     "version": "v4",
+    "first_evidence_version": "v1",
     "submitted": "2026-10-09",
     "version_date": "2026-10-16",
     "title": "DexBioLab: Benchmarking Dexterous Manipulation with Dynamic Experimental Phenomena in Realistic Laboratories",
@@ -1903,6 +1923,7 @@
   {
     "arxiv": "2610.13212",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-10-09",
     "version_date": "2026-10-12",
     "label": "AFCE",
@@ -1949,6 +1970,7 @@
   {
     "arxiv": "2610.03278",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-10-02",
     "version_date": "2026-10-12",
     "label": "DexJoCo-X",
@@ -2076,6 +2098,7 @@
   {
     "arxiv": "2609.21449",
     "version": "v2",
+    "first_evidence_version": "v1",
     "submitted": "2026-09-18",
     "version_date": "2026-09-21",
     "label": "ME-Dex 1.0",
@@ -2228,6 +2251,7 @@
   {
     "arxiv": "2607.04434",
     "version": "v3",
+    "first_evidence_version": "v1",
     "submitted": "2026-07-05",
     "version_date": "2026-07-08",
     "title": "RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies",
@@ -2290,6 +2314,7 @@
   {
     "arxiv": "2606.31037",
     "version": "v3",
+    "first_evidence_version": "v1",
     "submitted": "2026-06-30",
     "version_date": "2026-12-21",
     "title": "Labimus: A Simulation and Benchmark for Humanoid Dexterous Manipulation in Chemical Laboratories",
@@ -2403,6 +2428,7 @@
   {
     "arxiv": "2602.05513",
     "version": "v4",
+    "first_evidence_version": "v4",
     "submitted": "2026-02-05",
     "version_date": "2026-08-17",
     "label": "DECO",

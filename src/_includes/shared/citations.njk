@@ -1,6 +1,7 @@
 <section class="wrap citation-block" id="citation" aria-labelledby="publication">
   <h2 id="publication">Citation<span class="period"></span></h2>
   <div class="citation-list">
+    {% if sectionPage != "dexjoco" %}
     <article id="cite-dexjoco2" aria-labelledby="dexjoco2-reference">
       <h3 class="publication-title" id="dexjoco2-reference">DexJoCo2: A Benchmark and Toolkit for Visuotactile Dexterous Manipulation</h3>
       <div class="citation-meta">
@@ -10,7 +11,7 @@
       {% set bibtex = citations.dexjoco2 %}
       {% include "shared/bibtex.njk" %}
     </article>
-
+    {% endif %}
     <article id="cite-dexjoco" aria-labelledby="dexjoco-reference">
       <h3 class="publication-title" id="dexjoco-reference"><a href="https://arxiv.org/pdf/2605.16257v2" target="_blank" rel="noopener">DexJoCo: A Benchmark and Toolkit for Task-Oriented Dexterous Manipulation on MuJoCo<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
       <div class="authors">

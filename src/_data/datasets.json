@@ -1,11 +1,12 @@
 {
   "stats": {
     "demonstrations": "1,800",
-    "frames": "1,007,526",
+    "frames": "1,007,736",
     "variants": "2,538",
     "demosPerTask": 100
   },
-  "raw": 46.85,
+  "raw": 46.89,
+  "oxt": 288,
   "streams": [
     {
       "id": "rgb",
@@ -30,6 +31,6 @@
     "randomized rgb": 16.29,
     "rgb tactile": 11.53,
     "randomized tactile": 11.57,
-    "randomized rgb tactile": 19.32
+    "randomized rgb tactile": 19.33
   }
 }

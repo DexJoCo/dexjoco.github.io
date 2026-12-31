@@ -10,7 +10,7 @@
 - **衍生**（`derived`）有具体的任务或环境改造、流程集成、训练数据复用，或使用了明确源自 DexJoCo 的衍生基准。仅在 DexJoCo-X 上测试的工作注明所用版本。
 - **仅引用**（`cited`）可核实文献引用、背景介绍或基准属性对比，尚未找到作者自己运行或改造 DexJoCo 的证据。
 - 合并同一工作的多版本、配套代码和数据。未改动的 fork、待办事项和转引其他方法的分数均不作为采用证据。不汇总分数，不要求与官方榜单协议一致，未独立复现实验。
-- 日期取 arXiv 首次投稿日、公开记录或文章日期、项目相关提交或文档日期。按日期倒序排列，版本更新可能晚于首次投稿。
+- 按最早能核实该类使用、扩展或引用的公开版本日期倒序排列。多版本 arXiv 记录用 `first_evidence_version` 标明这一版，保留首次投稿日期和所链接版本的日期。条目仍链接到核查实验细节的版本。项目取相关提交或文档日期。公开日期不代表实验实际发生时间。
 - 署名取第一作者或集体署名，项目使用公开维护者或仓库所有者。机构取公开版本首页首列的机构，必要时简写至大学或组织名称。编号顺序和首位作者的单位可能不同。仅有团队署名或未明确列出机构时留空，不据邮箱猜测。
 - 点击工作名可查看原始来源，点击证据列可核对表格、章节、仓库文件或实验记录。英文 `scope` 用于概述评测或衍生工作。
 
@@ -65,20 +65,20 @@
 | 2026-09-29 | [Galbot Team · GPT-6 Astra](https://arxiv.org/abs/2609.38537v1)<br>Galbot Team | Galbot | 在双臂 Hanoi 任务中测试根据视觉反馈修正策略动作，包含经验引导的试验。 | [v1 · §4.2，Hanoi](https://arxiv.org/html/2609.38537v1) |
 | 2026-09-29 | [DEWO](https://arxiv.org/abs/2609.37398v1)<br>Xiangcheng Zhan | Harbin Institute of Technology | 浇花、折眼镜、敲钉子、提桶和夹钳 5 项任务，比较世界动作模型的优化方法。 | [v1 · §3.1，表 1，附录 A.1](https://arxiv.org/html/2609.37398v1) |
 | 2026-09-18 | [ME-Dex 1.0](https://arxiv.org/abs/2609.21449v2)<br>Xuancheng Zhang | Li Auto | 6 个单臂和 5 个双臂任务，多任务策略。作者从仿真传感器补充触觉信号，使用的是一代。 | [v2 · §4.2.2，表 3](https://arxiv.org/html/2609.21449v2) |
-| 2026-02-05 | [DECO](https://arxiv.org/abs/2602.05513v4)<br>Xukun Li | XYZ Embodied AI | 11 个任务，分别在 rand-obj 和 rand-full 下评测。这里核对的是 8 月修订版，不能据首发日期推断采用时间。 | [v4 · 附录 C.4，表 25、26](https://arxiv.org/html/2602.05513v4) |
+| 2026-08-17 | [DECO](https://arxiv.org/abs/2602.05513v4)<br>Xukun Li | XYZ Embodied AI | 11 个任务，分别在 rand-obj 和 rand-full 下评测。这里核对的是 8 月修订版，不能据首发日期推断采用时间。 | [v4 · 附录 C.4，表 25、26](https://arxiv.org/html/2602.05513v4) |
 
 ## 衍生（13 项）
 
 | 日期 | 工作与署名 | 首列机构 | 依据 | 原文证据 |
 |---|---|---|---|---|
 | 2026-12-28 | [Paidex](https://arxiv.org/abs/2612.44304v1)<br>Primotion Team | Primotion | §3.5.2、表 17–18 使用 DexJoCo-X Training v1，未找到单独在原版上的评测。 | [v1 · §3.5.2，表 17–18](https://arxiv.org/html/2612.44304v1) |
+| 2026-12-17 | [HexaShell](https://arxiv.org/abs/2610.23479v4)<br>Hongcheng Gao | HexaFuture | 以 Wuji 手在衍生基准 DexJoCo-X 的 6 个任务上测试。 | [v4 · 附录 B.4](https://arxiv.org/pdf/2610.23479v4#page=27) |
 | 2026-12-07 | [DexRUA-Zero](https://arxiv.org/abs/2612.10606v2)<br>Yijie Liao | National University of Singapore | 作者将一代手型改为 XHand，称为 DexJoCo-XHand，在 6 个单臂和 5 个双臂任务上测试。与独立的 DexJoCo-X 基准有别。 | [v2 · 第 V 节，表 I](https://arxiv.org/html/2612.10606v2) |
 | 2026-12-03 | [L2D](https://arxiv.org/abs/2612.06259v1)<br>Kehlani Fay | University of California, San Diego | 作者将注明来自 DexJoCo 的 Hammer 敲钉任务用于 Panda 夹爪的形态与控制联合设计，比较改造前后的机器人。未将仅注明场景来源的 USB 任务计入。 | [v1 · 正文实验，附录 A.1、A.5](https://arxiv.org/html/2612.06259v1) |
 | 2026-11-28 | [DexWM-Bench](https://arxiv.org/abs/2611.38699v1)<br>Xinyi Chen | Fudan University | 使用一代演示和策略轨迹构建世界模型测试集。另从中间状态出发，在 5 个单臂任务中开环执行解码动作。 | [v1 · §3.1、Execution Success Rate，表 2](https://arxiv.org/html/2611.38699v1) |
 | 2026-11-24 | [RLinf](https://rlinf.readthedocs.io/en/latest/rst_source/examples/embodied/dexjoco.html)<br>RLinf | — | RLinf 的环境适配器支持 DexJoCo 全部 11 个单臂和双臂任务。官方教程以 WaterPlant 为例，展示 CNN 和 π₀.₅ 策略的 SFT、PPO 和评测结果。 | [环境集成](https://github.com/RLinf/RLinf/pull/1755) · [实测结果](https://rlinf.readthedocs.io/en/latest/rst_source/examples/embodied/dexjoco.html#visualization-and-results) |
 | 2026-11-08 | [uni-robot-agent](https://github.com/Open-RUA/uni-robot-agent/blob/main/docs/dexjoco.md)<br>Open-RUA | — | 为 Pick Bucket 提供 π₀.₅ 控制适配器，仅列通路检查。 | [docs/dexjoco.md](https://github.com/Open-RUA/uni-robot-agent/blob/b9aadb3690702859fa2d9cee32e019f3471ce614/docs/dexjoco.md) |
 | 2026-10-19 | [HandsOn](https://arxiv.org/abs/2610.26765v1)<br>Tianwei Luo | Tsinghua University | Core-50 中的敲钉、微波炉、点击鼠标、拍照和浇花共 5 项标为 J，明确改编自一代并在 HandsOn 中评测。仅复用资产的 JA 项不计。 | [v1 · 附录 A.1，表 10、11](https://arxiv.org/html/2610.26765v1) |
-| 2026-10-16 | [HexaShell](https://arxiv.org/abs/2610.23479v4)<br>Hongcheng Gao | HexaFuture | 以 Wuji 手在衍生基准 DexJoCo-X 的 6 个任务上测试。 | [v4 · 附录 B.4](https://arxiv.org/pdf/2610.23479v4#page=27) |
 | 2026-10-04 | [PhysicalRSI](https://github.com/PhysicalRSI/PhysicalRSI/blob/benchmarks-and-demos/PhysicalRSI_demos/README.md#dexjoco)<br>PhysicalRSI | — | 公开演示为点击鼠标任务提供仿真教师与训练流程。 | [PhysicalRSI_demos · DexJoCo](https://github.com/PhysicalRSI/PhysicalRSI/blob/576deb77ba92adb14da79bcc6e0e629a46333a92/PhysicalRSI_demos/README.md#dexjoco) |
 | 2026-10-02 | [DexJoCo-X](https://arxiv.org/abs/2610.03278v2)<br>Xiangwei Jiang | University of Electronic Science and Technology of China | 在一代基础上构建多手型评测环境，测试 7 种手型与 6 个任务的组合。论文报告的是改造后的跨手型实验。 | [v2 · §III-A，表 I](https://arxiv.org/html/2610.03278v2) |
 | 2026-09-16 | [DexJoCo in OGBench format](https://github.com/jellyho/dexjoco)<br>jellyho | — | 回放 10 个任务并记录物体状态，转换成适合离线强化学习的 OGBench 格式。 | [数据集说明和仓库 README](https://huggingface.co/datasets/jellyho/dexjoco-ogbench-30hz) |

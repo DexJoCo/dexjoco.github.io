@@ -3,7 +3,7 @@
     "date": "2026-12",
     "headline": "Research with DexJoCo",
     "researchSummary": true,
-    "links": { "Explore research": "#research" }
+    "links": { "Explore research": "research.html" }
   },
   {
     "date": "2026-12",
@@ -17,7 +17,8 @@
     "links": {
       "Code": "https://github.com/brave-eai/dexjoco/tree/main/dexjoco2",
       "Raw": "https://huggingface.co/datasets/DexJoCo/DexJoCo2-Raw",
-      "LeRobot": "https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot"
+      "LeRobot": "https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot",
+      "OXT": "https://huggingface.co/datasets/DexJoCo/DexJoCo2_OXT"
     }
   },
   {
@@ -46,8 +47,8 @@
   },
   {
     "date": "2026-11",
-    "headline": "DexJoCo2 for Open-X-Tactile",
-    "text": "includes 2,200 trajectories across 10 tasks.",
+    "headline": "DexJoCo2",
+    "text": "joined Open-X-Tactile. The latest release includes 3,600 episodes across all 18 tasks.",
     "links": {
       "Project": "https://open-x-tactile.github.io/",
       "Dataset": "https://huggingface.co/datasets/DexJoCo/DexJoCo2_OXT"

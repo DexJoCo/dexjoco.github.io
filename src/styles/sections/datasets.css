@@ -11,13 +11,14 @@
   gap: 6%;
   margin-top: clamp(30px, 3.3vw, 54px);
 }
+.releases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.6%; }
 .releases article, .download {
   padding-top: clamp(24px, 2.6vw, 40px);
   border-top: 1px solid var(--line);
 }
 .releases article { display: flex; flex-direction: column; align-items: start; }
-.releases h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
-.releases h3 span { color: #ac4300; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.releases h3 { font-size: clamp(20px, 1.9vw, 30px); display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.releases h3 span { color: #ac4300; font-size: clamp(13px, 1.08vw, 15px); font-weight: 600; letter-spacing: -.01em; }
 .releases p, .download p { margin: 12px 0 0; font-size: clamp(16px, 1.25vw, 19px); text-wrap: pretty; }
 .datasets .release-size {
   margin: 20px 0 2px;
@@ -61,11 +62,19 @@
   .download-chart .bar { transition: width .25s ease; }
 }
 
+@media (min-width: 801px) and (max-width: 1199px) {
+  .releases h3 { min-height: 2.3em; align-content: flex-start; }
+}
+
 @media (max-width: 800px) {
   .datasets { padding-block: 40px; max-width: 550px; }
   .datasets .dataset-heading { margin-bottom: 14px; }
   .releases, .download { grid-template-columns: 1fr; gap: 28px; }
-  .releases h3 span { font-size: 14px; }
+  .releases h3 span { font-size: 13px; }
+  .releases article { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: baseline; }
+  .releases .release-size { font-size: clamp(23px, 6.5vw, 33px); margin: 0; }
+  .releases article p:last-of-type, .releases article a { grid-column: 1 / -1; }
+  .releases article a { justify-self: start; }
   .releases article p:last-of-type { margin-bottom: 14px; }
   .releases article a { min-height: 46px; }
   .download { gap: 16px; }
@@ -75,3 +84,21 @@
   .download-chart dl div, .download-chart dd { gap: 8px; }
   .download-chart > p { font-size: 14px; }
 }
+
+.download-estimator { border-top: 1px solid var(--line); margin-top: clamp(26px, 3vw, 44px); }
+.download-estimator summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-top: 22px;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 570;
+  letter-spacing: -.025em;
+}
+.download-estimator summary::-webkit-details-marker { display: none; }
+.download-estimator summary .arrow { color: #b94500; }
+.download-estimator summary .arrow:last-child { margin-left: auto; }
+.download-estimator[open] summary .arrow:last-child { transform: rotate(180deg); }
+.download-estimator .download { border-top: 0; margin-top: 0; }

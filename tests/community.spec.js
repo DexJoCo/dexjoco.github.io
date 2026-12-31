@@ -62,10 +62,10 @@ test("WeChat switches to email at expiry, including on a fresh visit", async ({ 
   await expect(dialog.locator("img")).not.toHaveAttribute("src");
 });
 
-test("benchmark footers open locally with an email fallback on image failure", async ({ page }) => {
+test("subpage footers open locally with an email fallback on image failure", async ({ page }) => {
   await page.clock.setFixedTime(expiry - 60000);
   await page.route("**/wechat.png*", route => route.abort());
-  for (const name of ["leaderboard", "submit", "evaluation-protocol", "tactile-analysis"]) {
+  for (const name of ["leaderboard", "submit", "evaluation-protocol", "tactile-analysis", "dexjoco", "research"]) {
     await page.goto(local(name));
     const footer = page.locator("footer");
     await expect(footer.getByRole("link", { name: "Discord" })).toBeVisible();

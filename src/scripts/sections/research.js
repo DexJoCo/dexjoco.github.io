@@ -1,6 +1,7 @@
 export function initResearch() {
   const section = document.querySelector("#research");
-  if (!section) return;
+  const works = section?.querySelector("#works");
+  if (!works) return;
 
   const tools = section.querySelector(".research-tools");
   const filters = [...tools.querySelectorAll("[data-usage]")];
@@ -9,25 +10,27 @@ export function initResearch() {
   const more = section.querySelector(".paper-toggle");
   const status = section.querySelector("[role=status]");
   const empty = section.querySelector(".paper-empty");
-  const works = section.querySelector("#works");
   const preview = 5;
-  let expanded = location.hash === "#works";
+  let expanded = true;
   let category = "all";
+  let institution = "";
 
   // Include method names and coauthors omitted from the short credit.
   const normalize = value => value.toLowerCase().normalize("NFKD")
     .replace(/π/g, "pi").replace(/[^\p{L}\p{N}]/gu, "");
   const entries = [...section.querySelectorAll(".paper-list li")].map(row => ({
-    row, keywords: normalize(row.dataset.keywords + row.textContent)
+    row, institution: row.querySelector(".work-institution")?.textContent.trim(),
+    keywords: normalize(row.dataset.keywords + row.textContent)
   }));
 
   function render() {
     const terms = input.value.split(/\s+/).map(normalize).filter(Boolean);
     let count = 0;
     let firstExtra;
-    for (const { row, keywords } of entries) {
+    for (const entry of entries) {
+      const { row, keywords } = entry;
       const match = (category === "all" || category === row.dataset.usage)
-        && terms.every(term => keywords.includes(term));
+        && (institution ? entry.institution === institution : terms.every(term => keywords.includes(term)));
       if (match && count === preview) firstExtra = row;
       row.hidden = !match || (!expanded && count >= preview);
       if (match) count++;
@@ -55,7 +58,24 @@ export function initResearch() {
     render();
   }
 
-  input.addEventListener("input", filter);
+  // Without JavaScript each mark links to the first qualifying work.
+  for (const link of section.querySelectorAll("[data-institution]")) {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      category = "all";
+      institution = link.dataset.institution;
+      input.value = institution;
+      filter();
+      works.focus({ preventScroll: true });
+      works.scrollIntoView({ behavior: "instant" });
+    });
+  }
+
+  input.addEventListener("input", () => {
+    institution = "";
+    filter();
+  });
   for (const button of filters) {
     button.addEventListener("click", () => {
       category = button.dataset.usage;
@@ -65,6 +85,7 @@ export function initResearch() {
   function reset() {
     category = "all";
     input.value = "";
+    institution = "";
     expanded = true;
     render();
   }
@@ -72,9 +93,6 @@ export function initResearch() {
     reset();
     input.focus();
   });
-  for (const link of section.querySelectorAll('a[href="#works"]')) {
-    link.addEventListener("click", reset);
-  }
   function collapseList() {
     expanded = false;
     render();

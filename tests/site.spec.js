@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { rankResults, resultsFor } from "../src/scripts/core/ranking.js";
 
 const home = pathToFileURL("dist/index.html").href;
+const original = pathToFileURL("dist/dexjoco.html").href;
 test.beforeEach(async ({ page }) => {
   // Keep analytics and third-party traffic out of local and CI runs.
   await page.route(/^https?:/, route => route.abort());
@@ -123,6 +124,9 @@ test("task filters, keyboard selection and on-demand demo controls", async ({ pa
   await expect(active.locator(".demo-player")).toHaveCount(1);
   await page.locator("[data-task-next]").click();
   await expect(previews.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#benchmark")).toHaveCount(0);
+  await page.getByRole("link", { name: "Explore DexJoCo", exact: true }).click();
+  await expect(page).toHaveURL(original);
   await page.locator("#benchmark").scrollIntoViewIfNeeded();
   await expect(page.locator("[data-carousel-item]").first().locator(".demo-toggle")).toBeVisible();
   const carousel = page.locator("[data-carousel]").first();
@@ -139,8 +143,11 @@ test("all stream combinations keep their estimates if the markup is reordered", 
   });
   await page.goto(home);
   const readout = page.locator("[data-size]");
+  await expect(readout).toBeHidden();
+  await page.locator("#download-estimator summary").press("Enter");
+  await expect(readout).toBeVisible();
   await expect(readout).toHaveText("11.53");
-  const sizes = ["—", "8.49", "8.53", "16.29", "3.77", "11.53", "11.57", "19.32"];
+  const sizes = ["—", "8.49", "8.53", "16.29", "3.77", "11.53", "11.57", "19.33"];
   const ids = ["rgb", "randomized", "tactile"];
   for (const [mask, size] of sizes.entries()) {
     for (const [i, id] of ids.entries()) {
@@ -159,8 +166,10 @@ test("interactive measurements, chapters and domain choice", async ({ page }) =>
   await expect(depth).toBeVisible();
   await depth.press("ArrowLeft");
   await expect(page.locator("[data-depth-reading]")).toHaveText("1.99 mm");
+  await page.getByRole("tab", { name: "Task generation" }).click();
   await page.locator('[data-start="4.2"]').click();
   await expect(page.locator('[data-start="4.2"]')).toHaveAttribute("aria-current", "step");
+  await page.getByRole("tab", { name: "Domain randomization" }).click();
   await page.locator("[data-domain-next]").click();
   await expect(page.locator("[data-domain-video]")).toHaveAttribute("src", /02-relative-layout.mp4$/);
   await expect(page.locator("[data-generation-video]")).toHaveJSProperty("paused", true);
@@ -170,6 +179,8 @@ test("generation and domain players recover from a failed request", async ({ pag
   await page.goto(home);
   for (const [selector, button] of [["[data-generation]", ".generation-play"], ["[data-domains]", "[data-domain-play]"]]) {
     const section = page.locator(selector);
+    const id = await section.getAttribute("id");
+    await page.locator(`[role="tab"][aria-controls="${id}"]`).click();
     await page.route("**/*.mp4", route => route.abort(), { times: 1 });
     await section.locator(button).click();
     const retry = section.getByRole("button", { name: "Retry" });
@@ -225,5 +236,88 @@ test("native content and controls work with scripting disabled", async ({ browse
   await expect(page.locator("[data-film-link]")).toHaveAttribute("href", /film-1920.mp4$/);
   await expect(page.locator("[data-size]")).toHaveText("11.53");
   await expect(page.locator("[data-bibtex]")).toHaveCount(2);
+  await expect(page.locator("#highlights > section:visible")).toHaveCount(3);
+  await page.locator("#download-estimator summary").click();
+  await expect(page.locator("[data-size]")).toBeVisible();
+  await page.goto(original);
+  await expect(page.locator("#benchmark")).toBeVisible();
   await page.close();
+});
+
+test("technical highlights support deep links, keyboard navigation and playback changes", async ({ page }) => {
+  await page.goto(home + "#task-generation");
+  const tabs = page.locator(".highlight-tabs");
+  await expect(tabs).toBeInViewport();
+  await expect(page.locator("#task-generation")).toBeVisible();
+  await page.locator(".generation-play").click();
+  await expect(page.locator("[data-generation-video]")).toHaveJSProperty("paused", false);
+  await tabs.getByRole("tab", { name: "Task generation" }).press("ArrowRight");
+  await expect(page.locator("#domain-randomization")).toBeVisible();
+  await expect(page.locator("[data-generation-video]")).toHaveJSProperty("paused", true);
+  await expect(page).toHaveURL(home + "#domain-randomization");
+  await page.keyboard.press("Home");
+  await expect(page.locator("#fingertip-contact")).toBeVisible();
+  await expect(page.getByRole("tabpanel")).toHaveCount(1);
+  await page.goto(home + "#domain-randomization");
+  await expect(page.locator("#domain-randomization")).toBeInViewport();
+});
+
+test("old bookmarks and navigation still lead to the right project and section", async ({ page }) => {
+  await page.goto(home + "?from=paper#toolkit");
+  await expect(page).toHaveURL(original + "?from=paper#toolkit");
+  await expect(page.locator("#toolkit")).toBeInViewport();
+  await expect(page.locator("[data-bibtex]")).toHaveCount(1);
+  const toggle = page.locator("[data-nav-toggle]");
+  if (await toggle.isVisible()) await toggle.click();
+  await page.locator(".chapters summary").first().press("Enter");
+  await page.getByRole("link", { name: "Task generation" }).click();
+  await expect(page).toHaveURL(home + "#task-generation");
+  await expect(page.locator("#task-generation")).toBeInViewport();
+});
+
+
+test("the three DexJoCo2 formats have separate download links and correct coverage", async ({ page }) => {
+  await page.goto(home + "#datasets");
+  const datasets = page.locator("#datasets");
+  await expect(datasets.locator(".releases .release-size")).toHaveText(["19.33 GB", "46.89 GB", "288 GB"]);
+  const formats = ["DexJoCo2-LeRobot", "DexJoCo2-Raw", "DexJoCo2_OXT"];
+  for (const format of formats) {
+    const article = datasets.getByRole("article").filter({ hasText: format });
+    await expect(article.getByRole("link")).toHaveAttribute("href", "https://huggingface.co/datasets/DexJoCo/" + format);
+  }
+  await expect(datasets).toContainText("1,800 human demonstrations across 18 tasks");
+  await expect(datasets).toContainText("3,600 episodes");
+  await expect(page.locator("#tasks")).toContainText("1,007,736");
+});
+
+test("project names navigate independently of the chapter arrows", async ({ page }) => {
+  await page.goto(home + "#news");
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  const toggle = nav.locator("[data-nav-toggle]");
+  const current = nav.getByRole("link", { name: "DexJoCo2", exact: true });
+  const legacy = nav.getByRole("link", { name: "DexJoCo", exact: true });
+  const chapters = nav.locator(".chapters").last();
+  const arrow = chapters.locator("summary");
+  if (await toggle.isVisible()) await toggle.click();
+  await arrow.click();
+  await expect(chapters).toHaveJSProperty("open", true);
+  await expect(page).toHaveURL(home + "#news");
+  await arrow.click();
+  await expect(chapters).toHaveJSProperty("open", false);
+  if (!await toggle.isVisible()) {
+    await legacy.hover();
+    await expect(chapters).toHaveJSProperty("open", true);
+  }
+  await legacy.click();
+  await expect(page).toHaveURL(original);
+  await expect(page.locator("#dexjoco-title")).toBeInViewport();
+  if (await toggle.isVisible()) await toggle.click();
+  await current.press("ArrowDown");
+  await expect(nav.locator(".chapters").first().getByRole("link").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await current.click();
+  await expect(page).toHaveURL(home + "#dexjoco2");
+  await expect(page.locator("#dataset-title")).toBeInViewport();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(nav.locator("details[open]")).toHaveCount(0);
 });

@@ -1,0 +1,61 @@
+# Research with DexJoCo logo sources
+
+The directory uses these marks to identify author affiliations, projects and teams. Inclusion does not imply endorsement or partnership. Original marks belong to their respective owners.
+
+| Local file | Source |
+| --- | --- |
+| [ace.svg](../assets/image/research/ace.svg) | [www.acerobotics.com](<https://www.acerobotics.com/en/images/logo.svg>) |
+| [beihang.svg](../assets/image/research/beihang.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/en/f/f4/Beihang_University_logo.svg>) |
+| [berkeley.png](../assets/image/research/berkeley.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Seal_of_University_of_California%2C_Berkeley.svg/250px-Seal_of_University_of_California%2C_Berkeley.svg.png>) |
+| [cmu.png](../assets/image/research/cmu.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Carnegie_Mellon_University_seal.svg/250px-Carnegie_Mellon_University_seal.svg.png>) |
+| [cornell.svg](../assets/image/research/cornell.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/commons/4/47/Cornell_University_seal.svg>) |
+| [cuhk.png](../assets/image/research/cuhk.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Emblem_of_CU.png/250px-Emblem_of_CU.png>) |
+| [fudan.svg](../assets/image/research/fudan.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/commons/4/44/Fudan_University_Logo.svg>) |
+| [galbot.gif](../assets/image/research/galbot.gif) | [www.galbot.com](<https://www.galbot.com/favicon.ico>) |
+| [grid.webp](../assets/image/research/grid.webp) | [cdn-avatars.huggingface.co](<https://cdn-avatars.huggingface.co/v1/production/uploads/6524d665ab1416594149e07e/dFc123VsUoxptKjQ43qhC.png>) |
+| [harvard.png](../assets/image/research/harvard.png) | [www.harvard.edu](<https://www.harvard.edu/wp-content/uploads/2020/10/cropped-logo-branding-compressed.png?w=192>) |
+| [hexafuture.jpeg](../assets/image/research/hexafuture.jpeg) | [avatars.githubusercontent.com](<https://avatars.githubusercontent.com/u/334551732?v=4>) |
+| [hit.gif](../assets/image/research/hit.gif) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/en/5/50/Harbin_Institute_of_Technology_%28crest%29.gif>) |
+| [hku.png](../assets/image/research/hku.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/5/5e/University_of_Hong_Kong_coat_of_arms.png/250px-University_of_Hong_Kong_coat_of_arms.png>) |
+| [hkust.ico](../assets/image/research/hkust.ico) | [hkust.edu.hk](<https://hkust.edu.hk/themes/custom/hkust/favicon.ico>) |
+| [horizon.ico](../assets/image/research/horizon.ico) | [www.horizon.auto](<https://www.horizon.auto/favicon.png>) |
+| [hust.png](../assets/image/research/hust.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Huazhong_University_of_Science_and_Technology_logo.png/250px-Huazhong_University_of_Science_and_Technology_logo.png>) |
+| [ict.png](../assets/image/research/ict.png) | [asg.ict.ac.cn](<https://asg.ict.ac.cn/images/logo.png>) |
+| [imperial.svg](../assets/image/research/imperial.svg) | [www.imperial.ac.uk](<https://www.imperial.ac.uk/assets/website/images/favicon/favicon.svg>) |
+| [inria.svg](../assets/image/research/inria.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/commons/9/95/Inr_logo_rouge.svg>) |
+| [kaist.png](../assets/image/research/kaist.png) | [www.kaist.ac.kr](<https://www.kaist.ac.kr/common/img/apple-touch-icon.png>) |
+| [li-auto.svg](../assets/image/research/li-auto.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/commons/1/17/Li_Auto_English_logo.svg>) |
+| [linkerbot.ico](../assets/image/research/linkerbot.ico) | [linkerbot.cn](<https://linkerbot.cn/favicon.ico>) |
+| [mit.svg](../assets/image/research/mit.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/commons/b/b8/MIT_2023_red_logo.svg>) |
+| [nanjing.svg](../assets/image/research/nanjing.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/en/6/6a/Nanjing_University_Logo.svg>) |
+| [northwestern.png](../assets/image/research/northwestern.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Northwestern_University_seal.svg/250px-Northwestern_University_seal.svg.png>) |
+| [ntu.png](../assets/image/research/ntu.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/f/f8/Nanyang_Technological_University_coat_of_arms_vector.svg/250px-Nanyang_Technological_University_coat_of_arms_vector.svg.png>) |
+| [nus.png](../assets/image/research/nus.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/b/b9/NUS_coat_of_arms.svg/250px-NUS_coat_of_arms.svg.png>) |
+| [open-rua.png](../assets/image/research/open-rua.png) | [avatars.githubusercontent.com](<https://avatars.githubusercontent.com/u/347421520?v=4>) |
+| [peking.png](../assets/image/research/peking.png) | [www.pku.edu.cn](<https://www.pku.edu.cn/pku_logo_red.png>) |
+| [phanes.ico](../assets/image/research/phanes.ico) | [www.phanes-ai.com](<https://www.phanes-ai.com/favicon.ico?v=0c9820bee6fb>) |
+| [physicalrsi.png](../assets/image/research/physicalrsi.png) | [avatars.githubusercontent.com](<https://avatars.githubusercontent.com/u/337751207?v=4>) |
+| [postech.png](../assets/image/research/postech.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/POSTECH_emblem.svg/250px-POSTECH_emblem.svg.png>) |
+| [primotion.svg](../assets/image/research/primotion.svg) | [primotion-ai.github.io](<https://primotion-ai.github.io/Paidex/assets/figures/mark.svg>) |
+| [pyrua-dex.svg](../assets/image/research/pyrua-dex.svg) | [vme0522.github.io](<https://vme0522.github.io/PyRUA-Dex/static/images/favicon.svg?v=3>) |
+| [rlinf.svg](../assets/image/research/rlinf.svg) | [raw.githubusercontent.com](<https://raw.githubusercontent.com/RLinf/RLinf/main/docs/source-en/_static/svg/logo.svg>) |
+| [sensenova.png](../assets/image/research/sensenova.png) | [www.sensenova.ai](<https://www.sensenova.ai/icon.png>) |
+| [shanghai-ai.png](../assets/image/research/shanghai-ai.png) | [www.shlab.org.cn](<http://www.shlab.org.cn/static/asset/img/share-logo.png>) |
+| [sharpa.jpeg](../assets/image/research/sharpa.jpeg) | [www.sharpa.com](<https://www.sharpa.com/cdn/shop/files/favicon.jpg>) |
+| [sjtu.png](../assets/image/research/sjtu.png) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/en/d/da/Sjtu-logo-standard-red.png>) |
+| [sydney.png](../assets/image/research/sydney.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/University_of_Sydney_coat_of_arms.png/250px-University_of_Sydney_coat_of_arms.png>) |
+| [sysu.png](../assets/image/research/sysu.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/f/fb/Sun_Yat-sen_University_Logo.png/250px-Sun_Yat-sen_University_Logo.png>) |
+| [tianjin.png](../assets/image/research/tianjin.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/TJU_logo.png/250px-TJU_logo.png>) |
+| [touchwam.svg](../assets/image/research/touchwam.svg) | [www.phanes-ai.com](<https://www.phanes-ai.com/touchwam/assets/v5/wordmark.svg>) |
+| [tsinghua.png](../assets/image/research/tsinghua.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Tsinghua_University_Logo.svg/250px-Tsinghua_University_Logo.svg.png>) |
+| [ubtech.svg](../assets/image/research/ubtech.svg) | [owebsite-cdn.ubtrobot.com](<https://owebsite-cdn.ubtrobot.com/en/uploadfiles/logo.svg>) |
+| [ucsd.png](../assets/image/research/ucsd.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Seal_of_the_University_of_California%2C_San_Diego.svg/250px-Seal_of_the_University_of_California%2C_San_Diego.svg.png>) |
+| [uestc.png](../assets/image/research/uestc.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/6/6c/UESTC_xiaohui.png/250px-UESTC_xiaohui.png>) |
+| [unc.png](../assets/image/research/unc.png) | [www.unc.edu](<https://www.unc.edu/wp-content/themes/unc/assets/images/favicon/apple-touch-icon.png?v=jwLzlQrBRl>) |
+| [ustc.png](../assets/image/research/ustc.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/3/3c/Logo_of_University_of_Science_and_Technology_of_China.svg/250px-Logo_of_University_of_Science_and_Technology_of_China.svg.png>) |
+| [ut-dallas.svg](../assets/image/research/ut-dallas.svg) | [upload.wikimedia.org](<https://upload.wikimedia.org/wikipedia/en/1/17/University_of_Texas_at_Dallas_seal.svg>) |
+| [washington.png](../assets/image/research/washington.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/5/58/University_of_Washington_seal.svg/250px-University_of_Washington_seal.svg.png>) |
+| [xjtu.png](../assets/image/research/xjtu.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/3/3d/Xi%27an_Jiaotong_University.png/250px-Xi%27an_Jiaotong_University.png>) |
+| [xspark.png](../assets/image/research/xspark.png) | [xsparkai.com](<https://xsparkai.com/icon.png?icon.06604919.png>) |
+| [xyz.ico](../assets/image/research/xyz.ico) | [xyz-eai.com](<https://xyz-eai.com/favicon.ico>) |
+| [zhejiang.png](../assets/image/research/zhejiang.png) | [thumb.wikimedia.org](<https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Zhejiang_University_Logo.svg/250px-Zhejiang_University_Logo.svg.png>) |

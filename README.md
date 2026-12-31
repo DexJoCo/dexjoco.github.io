@@ -11,8 +11,10 @@ Run `npm run dev` and open the URL printed in the terminal.
 
 | To change | Edit |
 | --- | --- |
-| Section order | [src/index.njk](src/index.njk) |
-| Research | Add each verified work once to [the collection](docs/research-with-dexjoco.json). Set `kind` to `Paper`, `Report` or `Project` and `usage` to `evaluated`, `derived` or `cited`. Include the first-listed `institution` when available, a public `url`, evidence and a short English `scope` for evaluations and extensions. Omit scores. See the [research notes](docs/research-with-dexjoco.md). |
+| Homepage | [Section order](src/index.njk) and [technical highlights](src/_includes/dexjoco2/highlights.njk) |
+| Original benchmark | [dexjoco.html](src/dexjoco.njk) shares its introduction with the homepage. Edit [the original project sections](src/_includes/dexjoco/). |
+| Research directory | [research.html](src/research.njk) and the [homepage research summary](src/_includes/shared/research.njk) share the same collection. Edit the featured projects and selected affiliations in [src/_data/research.js](src/_data/research.js). Map exact institution or project names to local files in [research-logos.json](src/research-logos.json) and record [logo sources](docs/research-logo-sources.md). |
+| Research | Add each verified work once to [the collection](docs/research-with-dexjoco.json). Set `kind` to `Paper`, `Report` or `Project` and `usage` to `evaluated`, `derived` or `cited`. Include the first-listed `institution` when available, a public `url`, evidence and a short English `scope` for evaluations and extensions. For revised arXiv papers, set `first_evidence_version` to the earliest verified version supporting the listed usage. Include `first_evidence_date` for an intermediate revision. Omit scores. See the [research notes](docs/research-with-dexjoco.md). |
 | News | Add entries to the top of [src/_data/news.json](src/_data/news.json) using `YYYY-MM`. The first five are visible by default. Standalone counts are highlighted automatically. Set `highlightHeadline` to emphasize a name. The entry with `researchSummary` uses live collection counts. |
 | Leaderboard | [Published results](src/_data/submissions.json), [ranking and analysis](src/scripts/benchmark.js), [ranking rules](src/evaluation-protocol.njk), [submission guide](src/submit.njk) |
 | Page content and layout | [Templates](src/_includes/) and [base layout](src/_layouts/base.njk) |
@@ -24,7 +26,7 @@ Keep original footage in `assets_raw/`. The build generates `dist/` automaticall
 
 ## Community invitations
 
-The homepage and benchmark footers share [community.json](src/_data/community.json).
+The homepage and subpage footers share [community.json](src/_data/community.json).
 To renew WeChat, replace [wechat.png](assets/image/wechat.png) with a QR-only PNG
 and set `wechat.expiresAt` to the first invalid instant, including the time zone.
 For example, “before January 5” means `2027-01-05T00:00:00+08:00` in Beijing.

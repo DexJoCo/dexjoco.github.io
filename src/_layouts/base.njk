@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#e8e6e0">
   <meta name="format-detection" content="telephone=no">
-  {% set title = site.title %}
+  {% set title = pageTitle or site.title %}
   {% if benchmark %}
   {% set title = benchmark + " · DexJoCo2" %}
   <meta name="robots" content="noindex">
@@ -14,7 +14,7 @@
   <meta name="description" content="{{ (description or site.description) | escape }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DexJoCo">
-  <meta property="og:url" content="{{ site.url | escape }}{% if benchmark %}{{ permalink }}{% endif %}">
+  <meta property="og:url" content="{{ site.url | escape }}{% if permalink %}{{ permalink }}{% endif %}">
   <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ (description or site.description) | escape }}">
   <meta property="og:image" content="{{ site.url | escape }}{{ site.preview | escape }}">
@@ -39,7 +39,7 @@
   {% include "shared/icons.njk" %}
   <a class="skip-link" href="#top">Skip to content</a>
   {% include "shared/navigation.njk" %}
-  {% if not benchmark %}{% include "shared/video-player.njk" %}{% endif %}
+  {% if not benchmark and sectionPage != "research" %}{% include "shared/video-player.njk" %}{% endif %}
   <main id="top">
     {% if benchmark %}{% include "benchmark/heading.njk" %}{% endif %}
     {{ content | safe }}
