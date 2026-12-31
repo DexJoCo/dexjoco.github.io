@@ -28,7 +28,7 @@ The [GitHub repository](https://api.github.com/repos/brave-eai/dexjoco) recorded
 
 ## Release dates and homepage promotion
 
-October was a dataset preview. The DexJoCo2 code release was in December. The date of a preview should never be used as the code release date. The homepage shortcut is shown through January 21, 2027 (Shanghai time). The December news link and the archive URL remain available.
+October was a dataset preview. The DexJoCo2 code release was in December. The date of a preview should never be used as the code release date. The homepage shortcut and full-width banner above the leaderboard are shown through January 21, 2027 (Shanghai time). The December news link and the archive URL remain available.
 
 ## Updating the images
 

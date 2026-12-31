@@ -60,8 +60,9 @@ function countUp(node) {
 }
 
 export function initReview() {
-  const button = document.querySelector("[data-review-until]");
-  if (button) button.hidden = Date.now() >= Date.parse(button.dataset.reviewUntil);
+  for (const entry of document.querySelectorAll("[data-review-until]")) {
+    entry.hidden = Date.now() >= Date.parse(entry.dataset.reviewUntil);
+  }
   const clip = document.querySelector("[data-year-clip]");
   if (!clip) return;
   if (allowAutoplay() && "IntersectionObserver" in window) {

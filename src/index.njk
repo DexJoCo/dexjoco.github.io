@@ -1,8 +1,19 @@
 ---
 layout: base.njk
 ---
+{% set reviewUntil = "2027-01-22T00:00:00+08:00" %}
 {% include "dexjoco2/hero.njk" %}
 {% include "shared/news.njk" %}
+<section class="wrap home-preview year-preview" id="year-in-review" aria-labelledby="year-preview-title" data-review-until="{{ reviewUntil }}" hidden>
+  <a class="ridge-banner" href="2026.html" aria-labelledby="view-year" aria-describedby="year-preview-summary">
+    <header>
+      <h2 id="year-preview-title"><span class="sr-only">2026 </span>Year in Review<span class="period"></span></h2>
+      <p id="year-preview-summary"><span>Two generations of DexJoCo, 29 tasks and more than 120,000 dataset downloads.</span><span>29 tasks · 120,000+ downloads</span></p>
+      <span class="action" id="view-year">Explore 2026<svg class="arrow" aria-hidden="true"><use href="#right"/></svg></span>
+    </header>
+    <div class="year-preview-art">{% include "shared/year-art.njk" %}</div>
+  </a>
+</section>
 {% include "dexjoco2/leaderboard.njk" %}
 {% include "dexjoco2/tasks.njk" %}
 {% include "dexjoco2/trajectory.njk" %}

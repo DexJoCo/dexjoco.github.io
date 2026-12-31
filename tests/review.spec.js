@@ -60,10 +60,34 @@ test("cover animation stops and leaves the final figures in place", async ({ pag
   await expect(video).toHaveJSProperty("paused", true, { timeout: 7000 });
 });
 
-test("the temporary home button retires while the news link stays available", async ({ page }) => {
+test("home review banner matches the leaderboard and links from the artwork", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-31T08:00:00Z"));
+  await page.goto(home);
+  const banner = page.locator("#year-in-review");
+  const link = banner.getByRole("link", { name: "Explore 2026" });
+  await expect(link).toHaveAttribute("href", "2026.html");
+  await expect(banner.locator("video")).toHaveCount(0);
+  for (const width of [320, 390, 650, 760, 850, 1024, 1110, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const review = await link.boundingBox();
+    const board = await page.locator("#leaderboard .ridge-banner").boundingBox();
+    expect(review.width).toBe(board.width);
+    expect(review.height).toBeCloseTo(board.height, 0);
+    expect(review.y + review.height).toBeLessThan(board.y);
+    const button = await banner.locator(".action").boundingBox();
+    const art = await banner.locator(".year-art").boundingBox();
+    expect(button.y + button.height <= art.y || button.x + button.width <= art.x).toBe(true);
+    expect(art.y + art.height).toBeLessThanOrEqual(review.y + review.height);
+  }
+  await banner.locator(".year-preview-art").click();
+  await expect(page).toHaveURL(year);
+});
+
+test("the temporary home promotions retire while the news link stays available", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-01-22T00:00:00+08:00"));
   await page.goto(home);
   await expect(page.locator(".year-button")).toBeHidden();
+  await expect(page.locator("#year-in-review")).toBeHidden();
   await expect(page.locator('#news a[href="2026.html"]')).toBeVisible();
 });
 

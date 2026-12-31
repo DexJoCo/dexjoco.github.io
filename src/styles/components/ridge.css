@@ -123,7 +123,7 @@ svg.baseline-mark {
   .ridge-banner h2 { font-size: clamp(30px, 8cqw, 40px); }
   .ridge-banner p { margin-top: 6px; font-size: clamp(15px, 4cqw, 17px); }
   .ridge-banner .action { margin-top: 16px; padding: 12px 18px; }
-  .ridge-banner .ascent-scene { aspect-ratio: auto; height: clamp(100cqw / 3, 220px, 50cqw); }
+  .ridge-banner :is(.ascent-scene, .year-preview-art) { aspect-ratio: auto; height: clamp(100cqw / 3, 220px, 50cqw); }
   .ridge-banner .ascent-scene > img { mask-image: linear-gradient(transparent, black 26%); }
   .ridge-banner .ascent-pin {
     --mark-size: clamp(20px, 6.4cqw, 31px);

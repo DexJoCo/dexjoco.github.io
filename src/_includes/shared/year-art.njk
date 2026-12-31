@@ -11,7 +11,7 @@
     </defs>
   </svg>
   {% for id in ["card_swiping", "hammer_nail", "unlock_phone", "pipette_transfer"] %}
-  <span><img src="assets/image/video-posters/dexjoco2/{{ id }}_ego_tactile_960x1080.webp" alt="">{% if id == "hammer_nail" %}
+  <span><img{% if not sectionPage %} loading="lazy"{% endif %} src="assets/image/video-posters/dexjoco2/{{ id }}_ego_tactile_960x1080.webp" alt="">{% if sectionPage == "review" and id == "hammer_nail" %}
     <video muted playsinline preload="none" tabindex="-1" data-year-clip src="assets/video/dexjoco2/hammer_nail_ego_tactile_960x1080.mp4" hidden></video>
   {% endif %}</span>
   {% endfor %}

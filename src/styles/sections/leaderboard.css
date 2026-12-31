@@ -1,11 +1,11 @@
 @import "../components/ridge.css";
 
-.leaderboard-preview {
+.home-preview {
   margin-top: clamp(36px, 4.2vw, 70px);
   container-type: inline-size;
 }
-.leaderboard-preview .arrow { transition: transform .2s ease; }
+.home-preview .arrow { transition: transform .2s ease; }
 @media (hover: hover) {
-  .leaderboard-preview a:hover .action { background: #ff8b3c; transform: translateY(-2px); }
-  .leaderboard-preview a:hover .arrow { transform: translateX(3px); }
+  .home-preview a:hover .action { background: #ff8b3c; transform: translateY(-2px); }
+  .home-preview a:hover .arrow { transform: translateX(3px); }
 }
