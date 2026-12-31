@@ -141,12 +141,19 @@ thead th { font-size: 14px; font-weight: 560; padding-block: 13px; background: #
 thead th:first-child { border-radius: 10px 0 0 10px; }
 thead th:last-child { border-radius: 0 10px 10px 0; }
 tbody :is(th, td) { border-bottom: 1px solid #dfdfd9; }
-.ranks thead th:first-child, .ranks .result > :first-child { text-align: center; width: 7%; }
+.ranks thead th:first-child, .ranks .result > :first-child { width: 7%; text-align: center; }
+.ranks thead th { text-align: center; }
+@media (min-width: 721px) {
+  .ranks .result > td { text-align: center; }
+  .ranks .result th { width: 1%; }
+  .result .team { width: max-content; }
+  .result .capability-bars, .result td:last-child svg { margin-inline: auto; }
+  .origin .status { justify-content: center; }
+}
 .ranks tbody td:first-child { color: var(--secondary); }
 .result { cursor: pointer; }
-.result th { font-size: 1.1em; width: 17%; }
+.result th { font-size: 1.1em; }
 .ranks { --mark-size: clamp(30px, 3vw, 40px); --mark-gap: 10px; }
-.ranks thead th:nth-child(2) { text-indent: calc(var(--mark-size) + var(--mark-gap)); }
 .result th button {
   display: grid;
   grid-template-columns: var(--mark-size) auto;
@@ -189,7 +196,7 @@ tbody :is(th, td) { border-bottom: 1px solid #dfdfd9; }
 .method[data-method^="agent"] { background: #e2e9ef; color: #334e65; }
 .vision { color: #696960; }
 .status { gap: 5px; font-size: .92em; }
-.origin small { display: block; margin: 2px 0 0 12px; font-size: 13px; color: var(--secondary); }
+.origin small { display: block; margin: 2px 0 0; font-size: 13px; color: var(--secondary); }
 .origin .open-badge {
   display: inline-flex;
   align-items: center;
@@ -456,7 +463,6 @@ html:has(.task-demo[open]) { overflow: hidden; }
   :root { --gutter: 4vw; }
   #analysis .picker select { padding-left: 10px; padding-right: 28px; }
   th, td { padding-inline: 6px; }
-  .result th { width: auto; }
   .expanded > ul { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 970px) {
