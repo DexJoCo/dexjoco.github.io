@@ -239,6 +239,181 @@
           }
         }
       }
+    },
+    {
+      "name": "ACT",
+      "team": "DexJoCo",
+      "method_type": "il",
+      "access": "Closed",
+      "version": "600K-a30",
+      "submitted_at": "2027-01-01",
+      "tier": "Core",
+      "source": "Official",
+      "baseline": true,
+      "policy_scope": "single_frozen",
+      "delivered_hz": {},
+      "used_hz": {},
+      "external_data": [],
+      "async_settings": {
+        "chunk_origin": "observation_step",
+        "clock": "measured_monotonic_ns",
+        "concurrency": 1,
+        "idle": "stop_process_group",
+        "max_parts": 64,
+        "min_delay_steps": 1,
+        "observations": "latest",
+        "overlap": "linear_so3",
+        "replan_ratio": 0.8,
+        "reset": "reuse_process",
+        "single_action_origin": "ready_step",
+        "tactile_windows": 8
+      },
+      "comparison_id": "DexJoCo-ACT-600K-a30",
+      "comparison_type": "modality",
+      "comparison_notes": "Separate 600K checkpoints. ACT uses vision without tactile input. ACT-Deform adds 30 Hz deformation maps. Both use n_action_steps=30.",
+      "rt": [
+        [6, 2, 5, 1, 0, 17, 5, 0, 0, 35, 0, 0, 0, 4, 1, 0, 10, 23]
+      ],
+      "metrics": {
+        "rt": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.16, "randomized": 0.08},
+              "power_screwdriving": {"standard": 0.04, "randomized": 0.04},
+              "card_swiping": {"standard": 0.04, "randomized": 0.16},
+              "insert_usb": {"standard": 0.04, "randomized": 0.0},
+              "childproof_bottle": {"standard": 0.0, "randomized": 0.0},
+              "cabinet_retrieval": {"standard": 0.4, "randomized": 0.28},
+              "weigh_boxes": {"standard": 0.12, "randomized": 0.08},
+              "microwave_cook": {"standard": 0.0, "randomized": 0.0},
+              "assembly": {"standard": 0.0, "randomized": 0.0},
+              "water_plant": {"standard": 0.72, "randomized": 0.68},
+              "unlock_phone": {"standard": 0.0, "randomized": 0.0},
+              "hanoi": {"standard": 0.0, "randomized": 0.0},
+              "photograph": {"standard": 0.0, "randomized": 0.0},
+              "safe_unlocking": {"standard": 0.16, "randomized": 0.0},
+              "fold_glasses": {"standard": 0.04, "randomized": 0.0},
+              "click_mouse": {"standard": 0.0, "randomized": 0.0},
+              "pick_bucket": {"standard": 0.2, "randomized": 0.2},
+              "hammer_nail": {"standard": 0.52, "randomized": 0.4}
+            },
+            "by_condition": {
+              "standard": {
+                "episodes": 450,
+                "success": 61,
+                "failure": 389,
+                "mean": 0.13555555555555557
+              },
+              "randomized": {
+                "episodes": 450,
+                "success": 48,
+                "failure": 402,
+                "mean": 0.10666666666666667
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 21.534493108302026,
+              "p50": 20.389123,
+              "p95": 25.993177,
+              "p99": 30.541111
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ACT-Deform",
+      "baseline_label": "ACT-D",
+      "team": "DexJoCo",
+      "method_type": "il",
+      "access": "Closed",
+      "version": "600K-a30",
+      "submitted_at": "2026-12-31",
+      "tier": "Core",
+      "source": "Official",
+      "baseline": true,
+      "policy_scope": "single_frozen",
+      "delivered_hz": {
+        "deform_map": 30
+      },
+      "used_hz": {
+        "deform_map": 30
+      },
+      "deform_format": {
+        "compression": "none",
+        "encoding": "tacmap_uint8_v1"
+      },
+      "external_data": [],
+      "async_settings": {
+        "chunk_origin": "observation_step",
+        "clock": "measured_monotonic_ns",
+        "concurrency": 1,
+        "idle": "stop_process_group",
+        "max_parts": 64,
+        "min_delay_steps": 1,
+        "observations": "latest",
+        "overlap": "linear_so3",
+        "replan_ratio": 0.8,
+        "reset": "reuse_process",
+        "single_action_origin": "ready_step",
+        "tactile_windows": 8
+      },
+      "comparison_id": "DexJoCo-ACT-600K-a30",
+      "comparison_type": "modality",
+      "comparison_notes": "Separate 600K checkpoints. ACT uses vision without tactile input. ACT-Deform adds 30 Hz deformation maps. Both use n_action_steps=30.",
+      "rt": [
+        [4, 0, 3, 1, 0, 20, 4, 1, 1, 22, 0, 1, 0, 9, 1, 2, 6, 24]
+      ],
+      "metrics": {
+        "rt": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.08, "randomized": 0.08},
+              "power_screwdriving": {"standard": 0.0, "randomized": 0.0},
+              "card_swiping": {"standard": 0.12, "randomized": 0.0},
+              "insert_usb": {"standard": 0.04, "randomized": 0.0},
+              "childproof_bottle": {"standard": 0.0, "randomized": 0.0},
+              "cabinet_retrieval": {"standard": 0.44, "randomized": 0.36},
+              "weigh_boxes": {"standard": 0.12, "randomized": 0.04},
+              "microwave_cook": {"standard": 0.04, "randomized": 0.0},
+              "assembly": {"standard": 0.0, "randomized": 0.04},
+              "water_plant": {"standard": 0.48, "randomized": 0.4},
+              "unlock_phone": {"standard": 0.0, "randomized": 0.0},
+              "hanoi": {"standard": 0.0, "randomized": 0.04},
+              "photograph": {"standard": 0.0, "randomized": 0.0},
+              "safe_unlocking": {"standard": 0.32, "randomized": 0.04},
+              "fold_glasses": {"standard": 0.0, "randomized": 0.04},
+              "click_mouse": {"standard": 0.04, "randomized": 0.04},
+              "pick_bucket": {"standard": 0.16, "randomized": 0.08},
+              "hammer_nail": {"standard": 0.6, "randomized": 0.36}
+            },
+            "by_condition": {
+              "standard": {
+                "episodes": 450,
+                "success": 61,
+                "failure": 389,
+                "mean": 0.13555555555555557
+              },
+              "randomized": {
+                "episodes": 450,
+                "success": 38,
+                "failure": 412,
+                "mean": 0.08444444444444445
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 50.87396124830462,
+              "p50": 49.523237,
+              "p95": 58.146905,
+              "p99": 73.308012
+            }
+          }
+        }
+      }
     }
   ]
 }
