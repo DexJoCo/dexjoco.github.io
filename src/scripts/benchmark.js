@@ -79,7 +79,8 @@ function conditionRate(entry, task, key) {
   return Number.isFinite(value) ? number(value * 100) : null;
 }
 const score = entry => entry.mean.toFixed(1) + "%";
-const versionLabel = version => /^\d+(?:\.\d+)*$/.test(version) ? "v" + version : version;
+const versionLabel = ({ version, version_label }) =>
+  version_label || (/^\d+(?:\.\d+)*$/.test(version) ? "v" + version : version);
 const signed = n => (n > 0 ? "+" : "") + number(n);
 const frequencies = hz => [hz.finger_wrench && `Wrench ${hz.finger_wrench} Hz`,
   hz.deform_map && `Deform ${hz.deform_map} Hz`].filter(Boolean).join(" + ");
@@ -151,6 +152,7 @@ function submissionDate(entry) {
 }
 
 const sourceLabel = entry => isBaseline(entry) ? "Official baseline" : escapeHTML(entry.source);
+const pendingCheckpoint = entry => entry.checkpoint_pending && !entry.checkpoint;
 
 function details(entry, history, groups) {
   const group = groups.find(rows => rows.includes(entry));
@@ -158,14 +160,15 @@ function details(entry, history, groups) {
   const query = new URLSearchParams({ mode, model: baseline.name, team: baseline.team, version: entry.version,
     tier: entry.tier, comparison: entry.comparison_id, config: entry.config });
   const options = history.map((row, index) => `<option value="${index}" ${row === entry ? "selected" : ""}>
-    ${escapeHTML(versionLabel(row.version))} · ${inputLabel(row)} · ${row.tier} · ${score(row)} · ${sourceLabel(row)}</option>`);
+    ${escapeHTML(versionLabel(row))} · ${inputLabel(row)} · ${row.tier} · ${score(row)} · ${sourceLabel(row)}</option>`);
   return `<div class="expanded">
     <div class="run-header">
       <div>
-        <div class="run-title"><strong>${escapeHTML(entry.name)} <span>${escapeHTML(versionLabel(entry.version))}</span></strong>
+        <div class="run-title"><strong>${escapeHTML(entry.name)} <span>${escapeHTML(versionLabel(entry))}</span></strong>
           ${tierLabel(entry)}</div>
         <div class="run-meta"><span>${entry.touch === "Vision" ? "Vision only" : entry.touch} · ${protocol()} · ${sourceLabel(entry)}</span>
           ${submissionDate(entry)}</div>
+        ${pendingCheckpoint(entry) ? '<div class="run-meta">The team plans to release the evaluated checkpoint.</div>' : ""}
       </div>
       ${runLinks(entry)}
     </div>
@@ -200,7 +203,7 @@ function rowMarkup(entry, index) {
     <td class="method-column"><span class="method" data-method="${entry.method_type}">${method}</span></td>
     <td>${touch === "Vision" ? '<span class="vision">Vision only</span>' : touch}</td>
     <td class="origin"><span class="status ${escapeHTML(source)}">${escapeHTML(source)}</span>
-      ${access === "Open" ? `<small class="open-badge" title="Public code, instructions and any required weights">
+      ${access === "Open" ? `<small class="open-badge" title="${pendingCheckpoint(entry) ? "Public code · Evaluated checkpoint pending" : "Public code, instructions and any required weights"}">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="7.5" width="10" height="7" rx="1.8"/>
           <path d="M8.5 7.5V4.6a3 3 0 0 1 6 0V6M6.5 10.5v1.2"/></svg>Open</small>` : `<small>${escapeHTML(access)}</small>`}</td>
     <td><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></td>
@@ -369,7 +372,7 @@ function initAnalysis() {
     groups = comparisonGroups(results[mode]);
     picker.replaceChildren();
     for (const [row] of groups) {
-      picker.add(new Option(`${row.name} · ${row.team} · ${versionLabel(row.version)} · ${row.tier} · ${row.comparison_id}`, row.name));
+      picker.add(new Option(`${row.name} · ${row.team} · ${versionLabel(row)} · ${row.tier} · ${row.comparison_id}`, row.name));
     }
     document.querySelector("#analysis .no-results").hidden = !!groups.length;
     picker.disabled = !groups.length;

@@ -325,6 +325,20 @@ test("versions appear in details only, with a v prefix for numeric versions", as
   ]);
 });
 
+test("a display label and pending checkpoint appear on the selected open run", async ({ page }) => {
+  const entry = { ...preview.entries[0], version: "internal-40k", version_label: "Single-View Ego RGB · step-40k",
+    access: "Open", checkpoint_pending: true, checkpoint: undefined };
+  await withSampleResults(page, { ...preview, entries: [entry, preview.entries[0]] });
+  await page.goto(local("leaderboard"));
+  await page.locator(".result button").click();
+  await expect(page.locator(".run-title strong span")).toHaveText(entry.version_label);
+  await expect(page.getByLabel("Versions and configurations").locator("option").first()).toContainText(entry.version_label);
+  await expect(page.locator(".expanded")).not.toContainText(entry.version);
+  await expect(page.locator(".open-badge")).toHaveAttribute("title", /checkpoint pending/);
+  await expect(page.locator(".expanded")).toContainText("plans to release the evaluated checkpoint");
+  await expect(page.locator(".run-links").getByText("Checkpoint")).toHaveCount(0);
+});
+
 test("Full only recomputes winners and preserves all versions in details", async ({ page }) => {
   await withSampleResults(page);
   await page.goto(local("leaderboard"));

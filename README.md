@@ -55,6 +55,8 @@ Use one suite per dataset. Each entry records `team`, `name`, `version`, `tier`
 (Core or Full), `source`, `access`, `policy_scope` and the evaluator's
 [method_type](src/_data/methods.json). Copy `delivered_hz`, `used_hz` and, for
 maps, `deform_format` from the validated run.
+Use the optional `version_label` for a team-provided display name. Keep the
+submitted `version` for ranking, comparison links and CSV exports.
 
 Tactile comparisons are optional. Publish eligible standalone runs even when
 there is no vision baseline or comparison ID. For Tactile Analysis, copy the

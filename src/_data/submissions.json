@@ -94,6 +94,85 @@
       }
     },
     {
+      "name": "Ego2Dex",
+      "team": "Robbyant",
+      "logo": "Robbyant-Research.svg",
+      "method_type": "wam",
+      "access": "Open",
+      "checkpoint_pending": true,
+      "version": "verify01-step-40000",
+      "version_label": "Single-View Ego RGB · step-40k",
+      "submitted_at": "2027-01-01",
+      "tier": "Full",
+      "source": "Community",
+      "policy_scope": "single_frozen",
+      "delivered_hz": {},
+      "used_hz": {},
+      "external_data": [
+        "EgoDex (WAM and Articulation VAE)",
+        "Non-public egocentric corpus (WAM and Articulation VAE)",
+        "Bench2Dex (Articulation VAE only)",
+        "DexJoCo v1 (Allegro, Articulation VAE only)",
+        "DexJoCo-X (Wuji, Articulation VAE only)",
+        "Additional Sharpa trajectories (Articulation VAE only)"
+      ],
+      "code": "https://github.com/robbyant-research/Ego2Dex",
+      "project_url": "https://robbyant-research.github.io/Ego2Dex/",
+      "sync": [
+        [14, 0, 9, 0, 1, 23, 20, 21, 1, 38, 0, 14, 9, 19, 5, 20, 14, 32],
+        [9, 3, 7, 1, 1, 12, 26, 14, 1, 39, 0, 17, 12, 16, 4, 17, 19, 32],
+        [11, 1, 12, 0, 0, 14, 19, 20, 3, 39, 2, 18, 8, 15, 5, 21, 20, 35]
+      ],
+      "metrics": {
+        "sync": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.3466666666666667, "randomized": 0.10666666666666667},
+              "power_screwdriving": {"standard": 0.04, "randomized": 0.013333333333333334},
+              "card_swiping": {"standard": 0.30666666666666664, "randomized": 0.06666666666666667},
+              "insert_usb": {"standard": 0.013333333333333334, "randomized": 0.0},
+              "childproof_bottle": {"standard": 0.013333333333333334, "randomized": 0.013333333333333334},
+              "cabinet_retrieval": {"standard": 0.36, "randomized": 0.29333333333333333},
+              "weigh_boxes": {"standard": 0.38666666666666666, "randomized": 0.48},
+              "microwave_cook": {"standard": 0.56, "randomized": 0.17333333333333334},
+              "assembly": {"standard": 0.05333333333333334, "randomized": 0.013333333333333334},
+              "water_plant": {"standard": 0.8266666666666667, "randomized": 0.72},
+              "unlock_phone": {"standard": 0.02666666666666667, "randomized": 0.0},
+              "hanoi": {"standard": 0.44, "randomized": 0.21333333333333335},
+              "photograph": {"standard": 0.28, "randomized": 0.10666666666666667},
+              "safe_unlocking": {"standard": 0.52, "randomized": 0.14666666666666667},
+              "fold_glasses": {"standard": 0.16, "randomized": 0.02666666666666667},
+              "click_mouse": {"standard": 0.49333333333333335, "randomized": 0.28},
+              "pick_bucket": {"standard": 0.4, "randomized": 0.30666666666666664},
+              "hammer_nail": {"standard": 0.7733333333333333, "randomized": 0.5466666666666666}
+            },
+            "by_condition": {
+              "randomized": {
+                "episodes": 1350,
+                "failure": 1087,
+                "mean": 0.1948148148148148,
+                "success": 263
+              },
+              "standard": {
+                "episodes": 1350,
+                "failure": 900,
+                "mean": 0.3333333333333333,
+                "success": 450
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 510.0864030208781,
+              "p50": 498.758695,
+              "p95": 569.274193,
+              "p99": 653.432144
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "ACT",
       "team": "DexJoCo",
       "method_type": "il",
