@@ -502,6 +502,313 @@
           }
         }
       }
+    },
+    {
+      "name": "DP-Deform",
+      "baseline_label": "DP-D",
+      "team": "DexJoCo",
+      "method_type": "il",
+      "access": "Closed",
+      "version": "Full-600K",
+      "version_label": "600K",
+      "submitted_at": "2027-01-02",
+      "tier": "Core",
+      "source": "Official",
+      "baseline": true,
+      "policy_scope": "single_frozen",
+      "delivered_hz": {
+        "deform_map": 30
+      },
+      "used_hz": {
+        "deform_map": 30
+      },
+      "deform_format": {
+        "compression": "none",
+        "encoding": "tacmap_uint8_v1"
+      },
+      "external_data": [],
+      "sync": [
+        [6, 2, 9, 0, 0, 17, 17, 3, 0, 35, 0, 1, 7, 12, 3, 14, 10, 28]
+      ],
+      "metrics": {
+        "sync": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.16, "randomized": 0.08},
+              "power_screwdriving": {"standard": 0.04, "randomized": 0.04},
+              "card_swiping": {"standard": 0.28, "randomized": 0.08},
+              "insert_usb": {"standard": 0.0, "randomized": 0.0},
+              "childproof_bottle": {"standard": 0.0, "randomized": 0.0},
+              "cabinet_retrieval": {"standard": 0.24, "randomized": 0.44},
+              "weigh_boxes": {"standard": 0.36, "randomized": 0.32},
+              "microwave_cook": {"standard": 0.04, "randomized": 0.08},
+              "assembly": {"standard": 0.0, "randomized": 0.0},
+              "water_plant": {"standard": 0.8, "randomized": 0.6},
+              "unlock_phone": {"standard": 0.0, "randomized": 0.0},
+              "hanoi": {"standard": 0.0, "randomized": 0.04},
+              "photograph": {"standard": 0.16, "randomized": 0.12},
+              "safe_unlocking": {"standard": 0.32, "randomized": 0.16},
+              "fold_glasses": {"standard": 0.08, "randomized": 0.04},
+              "click_mouse": {"standard": 0.36, "randomized": 0.2},
+              "pick_bucket": {"standard": 0.2, "randomized": 0.2},
+              "hammer_nail": {"standard": 0.64, "randomized": 0.48}
+            },
+            "by_condition": {
+              "standard": {
+                "episodes": 450,
+                "success": 92,
+                "failure": 358,
+                "mean": 0.20444444444444446
+              },
+              "randomized": {
+                "episodes": 450,
+                "success": 72,
+                "failure": 378,
+                "mean": 0.16
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 24.58902901762593,
+              "p50": 6.519601,
+              "p95": 9.546191,
+              "p99": 574.234155
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DP-C",
+      "team": "DexJoCo",
+      "method_type": "il",
+      "access": "Closed",
+      "version": "Full-600K-DDPM30",
+      "version_label": "600K-DDPM30",
+      "submitted_at": "2027-01-02",
+      "tier": "Core",
+      "source": "Official",
+      "baseline": true,
+      "policy_scope": "single_frozen",
+      "delivered_hz": {},
+      "used_hz": {},
+      "external_data": [],
+      "async_settings": {
+        "chunk_origin": "observation_step",
+        "clock": "measured_monotonic_ns",
+        "concurrency": 1,
+        "idle": "stop_process_group",
+        "max_parts": 64,
+        "min_delay_steps": 1,
+        "observations": "latest",
+        "overlap": "linear_so3",
+        "replan_ratio": 0.8,
+        "reset": "reuse_process",
+        "single_action_origin": "ready_step",
+        "tactile_windows": 8
+      },
+      "rt": [
+        [0, 0, 3, 0, 0, 5, 13, 0, 0, 13, 0, 0, 0, 0, 0, 13, 5, 16]
+      ],
+      "metrics": {
+        "rt": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.0, "randomized": 0.0},
+              "power_screwdriving": {"standard": 0.0, "randomized": 0.0},
+              "card_swiping": {"standard": 0.0, "randomized": 0.12},
+              "insert_usb": {"standard": 0.0, "randomized": 0.0},
+              "childproof_bottle": {"standard": 0.0, "randomized": 0.0},
+              "cabinet_retrieval": {"standard": 0.12, "randomized": 0.08},
+              "weigh_boxes": {"standard": 0.28, "randomized": 0.24},
+              "microwave_cook": {"standard": 0.0, "randomized": 0.0},
+              "assembly": {"standard": 0.0, "randomized": 0.0},
+              "water_plant": {"standard": 0.28, "randomized": 0.24},
+              "unlock_phone": {"standard": 0.0, "randomized": 0.0},
+              "hanoi": {"standard": 0.0, "randomized": 0.0},
+              "photograph": {"standard": 0.0, "randomized": 0.0},
+              "safe_unlocking": {"standard": 0.0, "randomized": 0.0},
+              "fold_glasses": {"standard": 0.0, "randomized": 0.0},
+              "click_mouse": {"standard": 0.36, "randomized": 0.16},
+              "pick_bucket": {"standard": 0.08, "randomized": 0.12},
+              "hammer_nail": {"standard": 0.32, "randomized": 0.32}
+            },
+            "by_condition": {
+              "standard": {
+                "episodes": 450,
+                "success": 36,
+                "failure": 414,
+                "mean": 0.08
+              },
+              "randomized": {
+                "episodes": 450,
+                "success": 32,
+                "failure": 418,
+                "mean": 0.07111111111111111
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 193.03280443956282,
+              "p50": 191.074667,
+              "p95": 212.3313,
+              "p99": 218.543606
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GPT-6.3 Astra",
+      "baseline_label": "GPT",
+      "team": "DexJoCo",
+      "method_type": "agent",
+      "access": "Closed",
+      "version": "6.3-xhigh",
+      "version_label": "xhigh",
+      "submitted_at": "2027-01-02",
+      "tier": "Core",
+      "source": "Official",
+      "baseline": true,
+      "policy_scope": "single_frozen",
+      "delivered_hz": {},
+      "used_hz": {},
+      "external_data": [],
+      "sync": [
+        [3, 11, 1, 1, 11, 4, 45, 26, 3, 10, 43, 46, 7, 50, 27, 18, 37, 38]
+      ],
+      "metrics": {
+        "sync": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.08, "randomized": 0.04},
+              "power_screwdriving": {"standard": 0.28, "randomized": 0.16},
+              "card_swiping": {"standard": 0.0, "randomized": 0.04},
+              "insert_usb": {"standard": 0.04, "randomized": 0.0},
+              "childproof_bottle": {"standard": 0.28, "randomized": 0.16},
+              "cabinet_retrieval": {"standard": 0.12, "randomized": 0.04},
+              "weigh_boxes": {"standard": 0.92, "randomized": 0.88},
+              "microwave_cook": {"standard": 0.64, "randomized": 0.4},
+              "assembly": {"standard": 0.0, "randomized": 0.12},
+              "water_plant": {"standard": 0.24, "randomized": 0.16},
+              "unlock_phone": {"standard": 0.92, "randomized": 0.8},
+              "hanoi": {"standard": 0.92, "randomized": 0.92},
+              "photograph": {"standard": 0.2, "randomized": 0.08},
+              "safe_unlocking": {"standard": 1.0, "randomized": 1.0},
+              "fold_glasses": {"standard": 0.48, "randomized": 0.6},
+              "click_mouse": {"standard": 0.36, "randomized": 0.36},
+              "pick_bucket": {"standard": 0.76, "randomized": 0.72},
+              "hammer_nail": {"standard": 0.8, "randomized": 0.72}
+            },
+            "by_condition": {
+              "standard": {
+                "episodes": 450,
+                "success": 201,
+                "failure": 249,
+                "mean": 0.44666666666666666
+              },
+              "randomized": {
+                "episodes": 450,
+                "success": 180,
+                "failure": 270,
+                "mean": 0.4
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 2096.732495589433,
+              "p50": 10.500234,
+              "p95": 290.239391,
+              "p99": 52974.464167
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GPT-6.3 Astra",
+      "baseline_label": "GPT",
+      "team": "DexJoCo",
+      "method_type": "agent",
+      "access": "Closed",
+      "version": "6.3-xhigh",
+      "version_label": "xhigh",
+      "submitted_at": "2027-01-02",
+      "tier": "Core",
+      "source": "Official",
+      "baseline": true,
+      "policy_scope": "single_frozen",
+      "delivered_hz": {},
+      "used_hz": {},
+      "external_data": [],
+      "async_settings": {
+        "chunk_origin": "observation_step",
+        "clock": "measured_monotonic_ns",
+        "concurrency": 1,
+        "idle": "stop_process_group",
+        "max_parts": 64,
+        "min_delay_steps": 1,
+        "observations": "latest",
+        "overlap": "linear_so3",
+        "replan_ratio": 0.8,
+        "reset": "reuse_process",
+        "single_action_origin": "ready_step",
+        "tactile_windows": 8
+      },
+      "rt": [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      ],
+      "metrics": {
+        "rt": {
+          "breakdown": {
+            "by_task": {
+              "pipette_transfer": {"standard": 0.0, "randomized": 0.0},
+              "power_screwdriving": {"standard": 0.0, "randomized": 0.0},
+              "card_swiping": {"standard": 0.0, "randomized": 0.0},
+              "insert_usb": {"standard": 0.0, "randomized": 0.0},
+              "childproof_bottle": {"standard": 0.0, "randomized": 0.0},
+              "cabinet_retrieval": {"standard": 0.0, "randomized": 0.0},
+              "weigh_boxes": {"standard": 0.0, "randomized": 0.0},
+              "microwave_cook": {"standard": 0.0, "randomized": 0.0},
+              "assembly": {"standard": 0.0, "randomized": 0.0},
+              "water_plant": {"standard": 0.0, "randomized": 0.0},
+              "unlock_phone": {"standard": 0.0, "randomized": 0.0},
+              "hanoi": {"standard": 0.0, "randomized": 0.0},
+              "photograph": {"standard": 0.0, "randomized": 0.0},
+              "safe_unlocking": {"standard": 0.0, "randomized": 0.0},
+              "fold_glasses": {"standard": 0.0, "randomized": 0.0},
+              "click_mouse": {"standard": 0.0, "randomized": 0.0},
+              "pick_bucket": {"standard": 0.0, "randomized": 0.0},
+              "hammer_nail": {"standard": 0.0, "randomized": 0.0}
+            },
+            "by_condition": {
+              "standard": {
+                "episodes": 450,
+                "success": 0,
+                "failure": 450,
+                "mean": 0.0
+              },
+              "randomized": {
+                "episodes": 450,
+                "success": 0,
+                "failure": 450,
+                "mean": 0.0
+              }
+            }
+          },
+          "performance": {
+            "latency_ms": {
+              "mean": 2873.1606438115905,
+              "p50": 12.202673,
+              "p95": 25513.968807,
+              "p99": 47369.61769
+            }
+          }
+        }
+      }
     }
   ]
 }
