@@ -102,6 +102,7 @@
       "checkpoint_pending": true,
       "version": "verify01-step-40000",
       "version_label": "Single-View Ego RGB · step-40k",
+      "highlights": ["Ego-View Only"],
       "submitted_at": "2027-01-01",
       "tier": "Full",
       "source": "Community",

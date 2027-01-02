@@ -3,6 +3,9 @@
     <div class="kicker">DexJoCo2</div>
     <h1>{{ benchmark }}<i></i></h1>
     <p>{{ description }}</p>
+    {% if benchmark == "Submit" %}
+    <p class="submission-welcome"><strong>We welcome results at all performance levels.</strong> Every submission contributes to a more complete picture of progress in dexterous manipulation.</p>
+    {% endif %}
     <canvas width="1200" height="440" aria-hidden="true"></canvas>
   </div>
 </div>

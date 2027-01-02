@@ -325,6 +325,22 @@ test("versions appear in details only, with a v prefix for numeric versions", as
   ]);
 });
 
+test("highlights describe only the evaluated camera configuration", async ({ page }) => {
+  const run = preview.entries[0];
+  const tagged = { ...run, version: "ego", highlights: ["Ego-View Only"] };
+  await withSampleResults(page, { ...preview, entries: [tagged, run, { ...run, name: "Untagged" }] });
+  await page.goto(local("leaderboard"));
+  const tag = page.locator(".result .highlight");
+  await expect(tag).toBeVisible();
+  await expect(tag).toHaveText("Ego-View Only");
+  await expect(tag).toHaveAttribute("title", /without wrist or external camera views/);
+  await expect(page.locator(".result").filter({ hasText: "Untagged" }).locator(".highlights")).toHaveText("—");
+  await tag.click();
+  await expect(page.locator(".expanded")).toContainText("Uses only the egocentric camera");
+  await page.getByLabel("Versions and configurations").selectOption({ index: 1 });
+  await expect(page.locator(".expanded")).not.toContainText("egocentric camera");
+});
+
 test("a display label and pending checkpoint appear on the selected open run", async ({ page }) => {
   const entry = { ...preview.entries[0], version: "internal-40k", version_label: "Single-View Ego RGB · step-40k",
     access: "Open", checkpoint_pending: true, checkpoint: undefined };

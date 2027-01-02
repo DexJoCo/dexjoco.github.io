@@ -27,6 +27,8 @@
 h1 { margin: 14px 0 12px; font-size: clamp(42px, 5.65vw, 86px); letter-spacing: -.065em; line-height: 1; font-weight: 540; }
 h1 i { display: inline-block; width: .13em; height: .13em; border-radius: 50%; background: var(--orange); margin-left: .06em; }
 .board-heading p { font-size: clamp(17px, 1.44vw, 22px); letter-spacing: -.026em; }
+.submission-welcome { max-width: 52%; text-wrap: pretty; }
+.submission-welcome strong { color: var(--ink); font-weight: 600; }
 .board, .guide { padding-bottom: var(--space); }
 .board { font-variant-numeric: tabular-nums; container-type: inline-size; }
 .board-controls, .filters, .task-heading, .run-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -143,7 +145,7 @@ thead th:last-child { border-radius: 0 10px 10px 0; }
 tbody :is(th, td) { border-bottom: 1px solid #dfdfd9; }
 .ranks thead th:first-child, .ranks .result > :first-child { width: 7%; text-align: center; }
 .ranks thead th { text-align: center; }
-@media (min-width: 721px) {
+@media (min-width: 971px) {
   .ranks .result > td { text-align: center; }
   .ranks .result th { width: 1%; }
   .result .team { width: max-content; }
@@ -191,6 +193,19 @@ tbody :is(th, td) { border-bottom: 1px solid #dfdfd9; }
   vertical-align: middle;
 }
 .ascent-detail .team { font-size: .9em; }
+.highlights { color: #85857c; }
+.highlight {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #eeeee9;
+  color: #4a4a44;
+  font-size: 13px;
+  font-weight: 560;
+}
+.highlight + .highlight { margin-top: 4px; }
 .method { font-size: .86em; font-weight: 560; border-radius: 6px; background: #e8e8e2; padding: 4px 10px; }
 .method[data-method^="vlm_"] { background: #f8e7d8; color: #854217; }
 .method[data-method^="agent"] { background: #e2e9ef; color: #334e65; }
@@ -474,8 +489,6 @@ html:has(.task-demo[open]) { overflow: hidden; }
   .site-nav { gap: 18px; }
   .site-nav a { font-size: 16px; }
   .site-nav .action { padding: 10px 14px; }
-  .capability-bars { width: 96px; }
-  .ranks .origin, .ranks .method-column { font-size: 14px; }
   .filters { font-size: 14px; }
   .export { padding-inline: 9px; }
   .guide section { grid-template-columns: 1fr; gap: 24px; }
@@ -483,7 +496,6 @@ html:has(.task-demo[open]) { overflow: hidden; }
 @media (min-width: 721px) and (max-width: 770px) {
   .site-nav { gap: 14px; }
   .site-nav a { font-size: 15px; }
-  .ranks :is(th,td) { padding-inline: 4px; }
 }
 @media (max-width: 800px) {
   .board-controls { flex-direction: column; align-items: stretch; gap: 10px; }
@@ -491,8 +503,6 @@ html:has(.task-demo[open]) { overflow: hidden; }
   .execution { align-self: start; order: -1; }
   .filters { padding-block: 14px; }
   .result th { font-size: 15px; }
-  .ranks :is(th,td) { font-size: 14px; }
-  .ranks .score { font-size: 16px; }
   .board-heading p { max-width: 58%; }
   .comparisons > * { padding: 16px; }
 }
@@ -513,6 +523,8 @@ html:has(.task-demo[open]) { overflow: hidden; }
   .views { gap: 6px; }
   .views button { padding: 14px 0; font-size: clamp(15px, 4.3vw, 19px); }
   .search input { font-size: 16px; }
+}
+@media (max-width: 970px) {
   .ranks thead { display: none; }
   .ranks, .ranks tbody, .ranks td[colspan], .ranks tr:not([hidden]) { display: block; }
   .ranks tbody { border-top: 1px solid var(--line); }
@@ -529,9 +541,21 @@ html:has(.task-demo[open]) { overflow: hidden; }
   .origin .open-badge { padding: 1px 5px; font-size: 11px; gap: 2px; }
   .origin small:not(.open-badge)::before { content: "·"; margin-right: 6px; }
   .ranks .result .capability-column { display: block; grid-area: 2 / 5 / 3 / -1; justify-self: end; }
+  .ranks .result .highlights { display: none; }
+  .ranks .result .highlights:has(.highlight) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    grid-area: 2 / 2 / 3 / -1;
+    padding-left: calc(var(--mark-size) + var(--mark-gap));
+  }
+  .ranks .result:has(.highlight) .capability-column { grid-row: 3; }
+  .highlights .highlight { margin: 0; font-size: 12px; padding: 2px 6px; }
   .capability-bars { width: 72px; font-size: 0; }
   .capability-bars > span::before { height: 20px; margin-bottom: 0; border-radius: 2px; }
   .method { font-size: 12px; padding: 2px 5px; }
+}
+@media (max-width: 720px) {
   .expanded { padding: 16px 10px; }
   .expanded > ul { grid-template-columns: 1fr; }
   #analysis .board-controls { gap: 12px; padding-top: 16px; }

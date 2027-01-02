@@ -57,6 +57,9 @@ Use one suite per dataset. Each entry records `team`, `name`, `version`, `tier`
 maps, `deform_format` from the validated run.
 Use the optional `version_label` for a team-provided display name. Keep the
 submitted `version` for ranking, comparison links and CSV exports.
+For up to two verified features of a specific run, set `highlights` on that entry
+(e.g. `["Ego-View Only"]`). Define any new labels in `highlightDescriptions` in
+[benchmark.js](src/scripts/benchmark.js). Omit the field for untagged runs.
 
 Tactile comparisons are optional. Publish eligible standalone runs even when
 there is no vision baseline or comparison ID. For Tactile Analysis, copy the

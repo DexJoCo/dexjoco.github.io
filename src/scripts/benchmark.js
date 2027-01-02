@@ -154,6 +154,20 @@ function submissionDate(entry) {
 const sourceLabel = entry => isBaseline(entry) ? "Official baseline" : escapeHTML(entry.source);
 const pendingCheckpoint = entry => entry.checkpoint_pending && !entry.checkpoint;
 
+const highlightDescriptions = {
+  "Ego-View Only": "Uses only the egocentric camera, without wrist or external camera views."
+};
+
+function highlights(entry, expanded = false) {
+  return (entry.highlights ?? []).filter(label => Object.hasOwn(highlightDescriptions, label))
+    .slice(0, 2).map(label => {
+      const description = escapeHTML(highlightDescriptions[label]);
+      return expanded
+        ? `<div class="run-meta">${description}</div>`
+        : `<span class="highlight" title="${description}">${escapeHTML(label)}</span>`;
+    }).join("");
+}
+
 function details(entry, history, groups) {
   const group = groups.find(rows => rows.includes(entry));
   const baseline = group?.[0] ?? entry;
@@ -168,6 +182,7 @@ function details(entry, history, groups) {
           ${tierLabel(entry)}</div>
         <div class="run-meta"><span>${entry.touch === "Vision" ? "Vision only" : entry.touch} · ${protocol()} · ${sourceLabel(entry)}</span>
           ${submissionDate(entry)}</div>
+        ${highlights(entry, true)}
         ${pendingCheckpoint(entry) ? '<div class="run-meta">The team plans to release the evaluated checkpoint.</div>' : ""}
       </div>
       ${runLinks(entry)}
@@ -206,8 +221,9 @@ function rowMarkup(entry, index) {
       ${access === "Open" ? `<small class="open-badge" title="${pendingCheckpoint(entry) ? "Public code · Evaluated checkpoint pending" : "Public code, instructions and any required weights"}">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="7.5" width="10" height="7" rx="1.8"/>
           <path d="M8.5 7.5V4.6a3 3 0 0 1 6 0V6M6.5 10.5v1.2"/></svg>Open</small>` : `<small>${escapeHTML(access)}</small>`}</td>
+    <td class="highlights">${highlights(entry) || "—"}</td>
     <td><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></td>
-  </tr><tr id="details-${index}" hidden><td colspan="8"></td></tr>`;
+  </tr><tr id="details-${index}" hidden><td colspan="9"></td></tr>`;
 }
 
 function exportRows(rows, view) {
