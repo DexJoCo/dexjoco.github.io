@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import preview from "./fixtures/preview-results.json" with { type: "json" };
 import tasks from "../src/_data/tasks.json" with { type: "json" };
+import updates from "../src/_data/leaderboardUpdates.json" with { type: "json" };
 
 const local = page => pathToFileURL("dist/" + page + ".html").href;
 test.beforeEach(async ({ page }) => {
@@ -29,6 +30,28 @@ test("the benchmark header offers a direct route home without opening the menu",
     await back.click();
     await expect(page).toHaveURL(local("index"));
   }
+});
+
+test("leaderboard updates keep earlier dates accessible across modes and filters", async ({ page }) => {
+  await page.goto(local("leaderboard"));
+  const section = page.getByRole("region", { name: "Updates" });
+  const dates = updates.map(day => day.date);
+  expect(dates).toEqual([...new Set(dates)].sort().reverse());
+  const visible = section.locator("time:visible");
+  const labels = dates.map(date => date.replaceAll("-", "."));
+  await expect(visible).toHaveText(labels.slice(0, 2));
+  const toggle = section.locator("summary");
+  await toggle.press("Enter");
+  await expect(visible).toHaveText(labels);
+  await expect(section.locator("article p")).toHaveText(
+    updates.flatMap(day => day.items.map(item => item.replaceAll("**", "")))
+  );
+  await page.locator('[data-mode="rt"]').click();
+  await page.getByRole("searchbox").fill("no matches");
+  await expect(page.locator(".no-results")).toBeVisible();
+  await expect(visible).toHaveText(labels);
+  await toggle.click();
+  await expect(visible).toHaveText(labels.slice(0, 2));
 });
 
 test("the ranking graphic shows ties and opens the selected configuration", async ({ page }) => {

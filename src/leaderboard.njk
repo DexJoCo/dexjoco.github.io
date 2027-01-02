@@ -71,3 +71,6 @@ results: true
   <p class="board-note">Each model appears once per view. Select a model to explore versions, capabilities and task scores. Full only recalculates ranks. Other filters keep them. <a href="evaluation-protocol.html">How we rank →</a></p>
   </div>
 </section>
+{% if leaderboardUpdates.length %}
+  {% include "benchmark/updates.njk" %}
+{% endif %}

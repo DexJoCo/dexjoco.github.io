@@ -51,6 +51,14 @@ until eligible results are published. Only add validated public results to
 [the submissions file](src/_data/submissions.json). The fictional data in
 [tests/fixtures](tests/fixtures/) is only used in automated tests.
 
+Maintain [Updates](src/_data/leaderboardUpdates.json) alongside published results.
+Use one group per publication date (`YYYY-MM-DD`, newest first), distinct from the
+ZIP receipt date. The leaderboard shows the latest two dates and folds older ones
+under **Earlier updates**. Add short sentences to `items` for new results,
+replacements, corrections, withdrawals and protocol changes. State which modes
+or tiers changed and whether earlier scores still apply. Use `**model name**`
+for emphasis. Preserve earlier entries when a result is superseded.
+
 Use one suite per dataset. Each entry records `team`, `name`, `version`, `tier`
 (Core or Full), `source`, `access`, `policy_scope` and the evaluator's
 [method_type](src/_data/methods.json). Copy `delivered_hz`, `used_hz` and, for

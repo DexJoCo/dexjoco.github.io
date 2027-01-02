@@ -1,0 +1,32 @@
+{% macro updateDays(days) %}
+  {% for day in days %}
+  <article>
+    <time datetime="{{ day.date | escape }}">{{ day.date | replace("-", ".") | escape }}</time>
+    <div>
+      {% for item in day.items %}
+      <p>{{ item | escape | replace(r/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') | safe }}</p>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+{% endmacro %}
+
+{% set limit = 2 %}
+<section class="wrap updates" id="updates" aria-labelledby="updates-title">
+  <header>
+    <h2 id="updates-title">Updates</h2>
+    <p>All views and modes</p>
+  </header>
+  <div>
+    {{ updateDays(leaderboardUpdates.slice(0, limit)) }}
+    {% if leaderboardUpdates.length > limit %}
+    <details>
+      <summary class="text-link">
+        <span>Earlier updates</span><span>Hide earlier updates</span>
+        <svg class="arrow" aria-hidden="true"><use href="#down"/></svg>
+      </summary>
+      {{ updateDays(leaderboardUpdates.slice(limit)) }}
+    </details>
+    {% endif %}
+  </div>
+</section>

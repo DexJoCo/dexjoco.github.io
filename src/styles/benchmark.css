@@ -5,6 +5,7 @@
 @import "./components/navigation.css";
 @import "./sections/citations.css";
 @import "./components/community.css";
+@import "./sections/updates.css";
 
 .back-home {
   margin-inline: clamp(16px, 2vw, 32px) auto;

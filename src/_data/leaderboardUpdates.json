@@ -1,0 +1,34 @@
+[
+  {
+    "date": "2027-01-02",
+    "items": [
+      "New Core baselines include **DP** (Async), **DP-Deform** (Sync) and **GPT-6.3 Astra** (both modes).",
+      "Full results for **ACT** and **ACT-Deform** replaced their Core results in both modes."
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "items": [
+      "Robbyant’s **Ego2Dex** joined the leaderboard with a Full Sync result.",
+      "DexJoCo added Core Async baselines for **ACT** and **ACT-Deform**."
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "items": [
+      "DexJoCo added Core Sync baselines for **ACT** and **ACT-Deform**."
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "items": [
+      "Primotion’s **Paidex** joined the leaderboard with a Full Sync result."
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "items": [
+      "The **DexJoCo2 leaderboard** opened for submissions."
+    ]
+  }
+]
